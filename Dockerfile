@@ -1,9 +1,12 @@
 FROM node:14.17.4-alpine as builder
 
+ENV NG_CLI_ANALYTICS=false
+
 WORKDIR /app
 
 COPY . .
 
+RUN npm install -g npm@8
 RUN npm ci
 
 ARG IMAGE_BASE_URL
