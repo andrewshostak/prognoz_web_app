@@ -15,6 +15,10 @@ jobs:
           key: node-modules-{{ checksum "package.json" }}-{{ checksum "package-lock.json" }}
 
       - run:
+          name: upgrade npm (bundled npm 6 can't read lockfileVersion 3)
+          command: sudo npm install -g npm@8
+
+      - run:
           name: install dependencies if no cache
           command: "[ ! -d node_modules ] && npm ci --loglevel warn --yes || echo package.json and package-lock.json unchanged. Using cache."
 

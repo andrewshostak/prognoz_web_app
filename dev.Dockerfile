@@ -1,10 +1,13 @@
 FROM node:14.17.4-alpine as builder
 
-RUN npm install @angular/cli@10.2.1 -g
+ENV NG_CLI_ANALYTICS=false
+
+RUN npm install -g npm@8
+RUN npm install -g @angular/cli@11.2.19
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package*.json .npmrc ./
 
 RUN npm ci
 
