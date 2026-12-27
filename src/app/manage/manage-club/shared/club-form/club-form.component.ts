@@ -6,7 +6,7 @@ import { ClubService } from '@services/api/v2/club.service';
 import { FormValidatorService } from '@services/form-validator.service';
 import { SettingsService } from '@services/settings.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { trim } from 'lodash';
 import { merge, Observable, of, Subject } from 'rxjs';
 import { catchError, debounceTime, distinctUntilChanged, filter, map, switchMap, tap } from 'rxjs/operators';

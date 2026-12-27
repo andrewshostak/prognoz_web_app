@@ -4,7 +4,7 @@ import { ActivatedRoute, Params } from '@angular/router';
 import { CupStageState } from '@enums/cup-stage-state.enum';
 import { Sequence } from '@enums/sequence.enum';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { Subscription } from 'rxjs';
 import { CupStageService } from '@services/api/v2/cup/cup-stage.service';
 import { CupStage } from '@models/v2/cup/cup-stage.model';

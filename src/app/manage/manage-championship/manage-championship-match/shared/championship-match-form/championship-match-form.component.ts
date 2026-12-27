@@ -13,7 +13,7 @@ import { ChampionshipMatchService } from '@services/api/v2/championship/champion
 import { CompetitionService } from '@services/api/v2/competition.service';
 import { PaginationService } from '@services/pagination.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { Observable } from 'rxjs';
 
 @Component({

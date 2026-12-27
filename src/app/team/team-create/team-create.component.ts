@@ -5,7 +5,7 @@ import { Team } from '@models/v2/team/team.model';
 import { User } from '@models/v2/user.model';
 import { CurrentStateService } from '@services/current-state.service';
 import { TeamCompetitionService } from '@services/team-competition.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { get } from 'lodash';
 
 @Component({

@@ -8,7 +8,7 @@ import { TeamParticipantSearch } from '@models/search/team/team-participant-sear
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TeamParticipantService } from '@services/api/v2/team/team-participant.service';
 import { PaginationService } from '@services/pagination.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { remove } from 'lodash';
 import { Subscription } from 'rxjs';
 

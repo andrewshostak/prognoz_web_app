@@ -4,7 +4,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 
 import { CurrentStateService } from '@services/current-state.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { TitleService } from '@services/title.service';
 import { Comment } from '@models/v2/comment.model';
 import { CommentService } from '@app/news/shared/comment.service';

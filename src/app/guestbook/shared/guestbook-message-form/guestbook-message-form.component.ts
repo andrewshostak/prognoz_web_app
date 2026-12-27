@@ -4,7 +4,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { GuestbookMessage } from '@models/v2/guestbook-message.model';
 import { User } from '@models/v2/user.model';
 import { CurrentStateService } from '@services/current-state.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { GuestbookMessageService } from '@app/guestbook/shared/guestbook-message.service';
 import { trim } from 'lodash';
 

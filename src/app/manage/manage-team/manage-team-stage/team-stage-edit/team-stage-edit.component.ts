@@ -14,7 +14,7 @@ import { TeamStageService } from '@services/api/v2/team/team-stage.service';
 import { PaginationService } from '@services/pagination.service';
 import { CompetitionService } from '@services/api/v2/competition.service';
 import { TeamStageTypeService } from '@services/api/v2/team/team-stage-type.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { UtilsService } from '@services/utils.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { pick, uniqBy } from 'lodash';

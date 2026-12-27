@@ -15,7 +15,7 @@ import { TeamParticipantService } from '@services/api/v2/team/team-participant.s
 import { UserService } from '@services/api/v2/user.service';
 import { PaginationService } from '@services/pagination.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { uniqBy } from 'lodash';
 
 @Component({

@@ -7,7 +7,7 @@ RUN npm install -g @angular/cli@12.2.18
 
 WORKDIR /app
 
-COPY package*.json .npmrc ./
+COPY package*.json ./
 
 RUN npm ci
 

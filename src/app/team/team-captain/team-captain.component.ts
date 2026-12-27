@@ -22,7 +22,7 @@ import { TeamMatchService } from '@services/api/v1/team-match.service';
 import { TeamPredictionService } from '@services/api/v2/team/team-prediction.service';
 import { PaginationService } from '@services/pagination.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { filter, map, mergeMap, tap } from 'rxjs/operators';
 import { forkJoin, of } from 'rxjs';
 import { isEqual, sortBy } from 'lodash';

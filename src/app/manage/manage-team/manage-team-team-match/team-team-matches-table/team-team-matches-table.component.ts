@@ -10,7 +10,7 @@ import { OpenedModal } from '@models/opened-modal.model';
 import { TeamTeamMatchService } from '@services/api/v2/team/team-team-match.service';
 import { PaginationService } from '@services/pagination.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { Subscription } from 'rxjs';
 import { remove } from 'lodash';
 

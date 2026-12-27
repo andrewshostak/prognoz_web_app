@@ -6,7 +6,7 @@ import { User } from '@models/v2/user.model';
 import { CupPredictionService } from '@services/api/v2/cup/cup-prediction.service';
 import { SettingsService } from '@services/settings.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 
 @Component({
    selector: 'app-cup-prediction-form',

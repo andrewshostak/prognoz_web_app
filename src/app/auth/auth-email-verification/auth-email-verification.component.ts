@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@services/api/v2/auth.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { get, values } from 'lodash';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 
 @Component({
    selector: 'app-auth-email-verification',

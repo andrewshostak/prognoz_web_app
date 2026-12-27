@@ -9,7 +9,7 @@ import { CupCupMatchService } from '@services/api/v2/cup/cup-cup-match.service';
 import { CupStageService } from '@services/api/v2/cup/cup-stage.service';
 import { UserService } from '@services/api/v2/user.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { CupStageSearch } from '@models/search/cup/cup-stage-search.model';
 import { PaginationService } from '@services/pagination.service';
 import { Sequence } from '@enums/sequence.enum';

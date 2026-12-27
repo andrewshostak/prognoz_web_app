@@ -15,7 +15,7 @@ import { CupStageType } from '@models/v2/cup/cup-stage-type.model';
 import { CupStageTypeService } from '@services/api/v2/cup/cup-stage-type.service';
 import { CupStageService } from '@services/api/v2/cup/cup-stage.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { UtilsService } from '@services/utils.service';
 import { CupMatchSearch } from '@models/search/cup/cup-match-search.model';
 import { MatchState } from '@enums/match-state.enum';

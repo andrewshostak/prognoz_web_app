@@ -12,7 +12,7 @@ import { ChampionshipCompetitionService } from '@services/championship-competiti
 import { ChampionshipMatchService } from '@services/api/v2/championship/championship-match.service';
 import { PaginationService } from '@services/pagination.service';
 import { TitleService } from '@services/title.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 
 @Component({
    selector: 'app-championship-predictions',

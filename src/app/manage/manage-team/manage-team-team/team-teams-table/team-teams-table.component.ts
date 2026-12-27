@@ -8,7 +8,7 @@ import { TeamSearch } from '@models/search/team/team-search.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TeamService } from '@services/api/v2/team/team.service';
 import { PaginationService } from '@services/pagination.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { remove } from 'lodash';
 import { Subscription } from 'rxjs';
 

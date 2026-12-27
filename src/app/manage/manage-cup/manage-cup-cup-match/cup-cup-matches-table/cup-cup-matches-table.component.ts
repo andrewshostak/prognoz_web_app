@@ -3,7 +3,7 @@ import { ActivatedRoute, Params } from '@angular/router';
 
 import { CupCupMatchState } from '@enums/cup-cup-match-state.enum';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { Subscription } from 'rxjs';
 import { UtilsService } from '@services/utils.service';
 import { CupCupMatchService } from '@services/api/v2/cup/cup-cup-match.service';
