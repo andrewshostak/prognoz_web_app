@@ -5,7 +5,7 @@ import { ActivatedRoute, Params, Router } from '@angular/router';
 import { User } from '@models/v2/user.model';
 import { AuthService } from '@services/api/v2/auth.service';
 import { TitleService } from '@services/title.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { CurrentStateService } from '@services/current-state.service';
 
 @Component({

@@ -3,7 +3,7 @@ import { Injectable, Injector } from '@angular/core';
 
 import { AuthService } from '@services/api/v2/auth.service';
 import { environment } from '@env';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { get } from 'lodash';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';

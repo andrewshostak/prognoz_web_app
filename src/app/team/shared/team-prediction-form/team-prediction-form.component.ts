@@ -5,7 +5,7 @@ import { TeamPrediction as TeamPredictionV1 } from '@models/v1/team-prediction.m
 import { TeamPrediction } from '@models/v2/team/team-prediction.model';
 import { TeamPredictionService } from '@services/api/v2/team/team-prediction.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { SettingsService } from '@services/settings.service';
 
 @Component({

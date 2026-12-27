@@ -5,7 +5,7 @@ import { CommentService } from '@app/news/shared/comment.service';
 import { Comment } from '@models/v2/comment.model';
 import { CurrentStateService } from '@services/current-state.service';
 import { User } from '@models/v2/user.model';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { trim } from 'lodash';
 
 @Component({

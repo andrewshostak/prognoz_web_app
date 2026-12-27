@@ -11,7 +11,7 @@ import { UtilsService } from '@services/utils.service';
 import { PaginationService } from '@services/pagination.service';
 import { TeamStageService } from '@services/api/v2/team/team-stage.service';
 import { TeamTeamMatchService } from '@services/api/v2/team/team-team-match.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 
 @Component({
    selector: 'app-team-team-match-create',

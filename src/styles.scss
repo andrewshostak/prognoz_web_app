@@ -1,6 +1,8 @@
 @import '../node_modules/bootswatch/dist/sandstone/_variables.scss';
 @import '../node_modules/bootstrap/scss/bootstrap.scss';
 @import '../node_modules/bootswatch/dist/sandstone/_bootswatch.scss';
+// uses bootstrap/bootswatch theme colors ($success/$danger/$info/...), must come after the imports above
+@import '~ngx-toastr/toastr-bs4-alert';
 @import '~@ng-select/ng-select/themes/default.theme.css';
 
 html,
@@ -222,16 +224,6 @@ body {
    }
 }
 
-// to rewrite default notification colors. other methods are not used
-.simple-notification.success {
-   background-color: $success !important;
-}
-.simple-notification.info {
-   background-color: $info !important;
-}
-.simple-notification.error {
-   background-color: $danger !important;
-}
 .ng-select-container {
    padding-left: 6px;
    cursor: pointer !important;

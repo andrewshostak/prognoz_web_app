@@ -4,7 +4,7 @@ import { AbstractControl, FormControl, FormGroup, Validators } from '@angular/fo
 import { Match } from '@models/v2/match.model';
 import { MatchService } from '@services/api/v2/match.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { isNull } from 'lodash';
 import * as moment from 'moment';
 

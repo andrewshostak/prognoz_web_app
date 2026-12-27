@@ -10,7 +10,7 @@ import { TeamStageService } from '@services/api/v2/team/team-stage.service';
 import { TeamTeamMatchService } from '@services/api/v2/team/team-team-match.service';
 import { PaginationService } from '@services/pagination.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { times } from 'lodash';
 
 @Component({

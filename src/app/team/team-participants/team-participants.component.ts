@@ -20,7 +20,7 @@ import { TeamService } from '@services/api/v2/team/team.service';
 import { TeamParticipantService } from '@services/api/v2/team/team-participant.service';
 import { PaginationService } from '@services/pagination.service';
 import { TitleService } from '@services/title.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { forkJoin, Observable, ObservableInput, of, Subject } from 'rxjs';
 import { filter, map, mergeMap, takeUntil } from 'rxjs/operators';
 

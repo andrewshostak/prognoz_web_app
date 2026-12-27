@@ -14,7 +14,7 @@ import { SeasonService } from '@services/api/v2/season.service';
 import { PaginationService } from '@services/pagination.service';
 import { TournamentService } from '@services/api/v2/tournament.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 
 @Component({
    selector: 'app-competition-form',

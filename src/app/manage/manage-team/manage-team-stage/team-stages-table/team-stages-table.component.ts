@@ -14,7 +14,7 @@ import { TeamStageState } from '@enums/team-stage-state.enum';
 import { OpenedModal } from '@models/opened-modal.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { findIndex } from 'lodash';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 
 @Component({
    selector: 'app-team-stages-table',

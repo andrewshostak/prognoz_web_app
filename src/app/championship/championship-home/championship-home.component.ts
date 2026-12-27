@@ -15,7 +15,7 @@ import { ChampionshipMatchService } from '@services/api/v2/championship/champion
 import { PaginationService } from '@services/pagination.service';
 import { TitleService } from '@services/title.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { get } from 'lodash';
 import { iif, Observable, of } from 'rxjs';
 import { mergeMap } from 'rxjs/operators';

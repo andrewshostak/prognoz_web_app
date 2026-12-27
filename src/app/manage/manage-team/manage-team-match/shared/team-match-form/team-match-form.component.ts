@@ -15,7 +15,7 @@ import { TeamMatchService } from '@services/api/v2/team/team-match.service';
 import { TeamStageService } from '@services/api/v2/team/team-stage.service';
 import { PaginationService } from '@services/pagination.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { Observable } from 'rxjs';
 
 @Component({

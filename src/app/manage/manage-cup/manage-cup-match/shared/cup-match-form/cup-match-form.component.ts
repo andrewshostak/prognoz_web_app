@@ -12,7 +12,7 @@ import { CupStageService } from '@services/api/v2/cup/cup-stage.service';
 import { CupMatchService } from '@services/api/v2/cup/cup-match.service';
 import { PaginationService } from '@services/pagination.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { Observable } from 'rxjs';
 import { Sequence } from '@enums/sequence.enum';
 import { CupStageSearch } from '@models/search/cup/cup-stage-search.model';

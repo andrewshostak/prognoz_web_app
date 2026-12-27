@@ -3,7 +3,7 @@ import { AbstractControl, FormControl, FormGroup, Validators } from '@angular/fo
 import { Router } from '@angular/router';
 
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { QuillEditorComponent } from 'ngx-quill';
 import { NewsService } from '@services/api/v2/news.service';
 import { News } from '@models/v2/news.model';

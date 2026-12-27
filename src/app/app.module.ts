@@ -16,10 +16,10 @@ import { InitService } from '@app/init.service';
 import { NewsModule } from '@app/news/news.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { SimpleNotificationsModule } from 'angular2-notifications';
 import { NgProgressModule } from 'ngx-progressbar';
 import { NgProgressHttpModule } from 'ngx-progressbar/http';
 import { QuillModule } from 'ngx-quill';
+import { ToastrModule } from 'ngx-toastr';
 
 @NgModule({
    bootstrap: [AppComponent],
@@ -38,7 +38,11 @@ import { QuillModule } from 'ngx-quill';
       NewsModule,
       NgProgressModule,
       NgProgressHttpModule,
-      SimpleNotificationsModule.forRoot(),
+      ToastrModule.forRoot({
+         timeOut: 5000,
+         progressBar: false,
+         positionClass: 'toast-bottom-right'
+      }),
       QuillModule.forRoot(),
       SharedModule
    ],

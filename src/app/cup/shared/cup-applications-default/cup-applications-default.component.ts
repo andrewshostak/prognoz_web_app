@@ -9,7 +9,7 @@ import { User } from '@models/v2/user.model';
 import { CupApplicationService } from '@services/api/v2/cup/cup-application.service';
 import { CurrentStateService } from '@services/current-state.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 
 @Component({
    selector: 'app-cup-applications-default',

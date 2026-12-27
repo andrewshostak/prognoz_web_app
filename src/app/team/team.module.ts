@@ -28,7 +28,6 @@ import { TeamRoutingModule } from '@team/team-routing.module';
 import { TeamRulesComponent } from '@team/team-rules/team-rules.component';
 import { TeamScorersRatingComponent } from '@team/shared/team-scorers-rating/team-scorers-rating.component';
 import { TeamComponent } from '@team/team.component';
-import { SimpleNotificationsModule } from 'angular2-notifications';
 import { NgSelectModule } from '@ng-select/ng-select';
 
 @NgModule({
@@ -37,7 +36,6 @@ import { NgSelectModule } from '@ng-select/ng-select';
       FormsModule,
       ReactiveFormsModule,
       SharedModule,
-      SimpleNotificationsModule,
       TeamRoutingModule,
       NgbCollapseModule,
       NgbNavModule,

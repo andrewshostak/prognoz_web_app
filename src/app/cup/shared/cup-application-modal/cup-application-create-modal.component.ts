@@ -9,7 +9,7 @@ import { DeviceService } from '@services/device.service';
 import { CurrentStateService } from '@services/current-state.service';
 import { UserService } from '@services/api/v2/user.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 import { from, of } from 'rxjs';
 import { catchError, mergeMap } from 'rxjs/operators';
 

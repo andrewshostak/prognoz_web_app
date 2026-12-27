@@ -7,7 +7,7 @@ import { User } from '@models/v2/user.model';
 import { FormValidatorService } from '@services/form-validator.service';
 import { TeamService } from '@services/api/v2/team/team.service';
 import { UtilsService } from '@services/utils.service';
-import { NotificationsService } from 'angular2-notifications';
+import { NotificationsService } from '@services/notifications.service';
 
 @Component({
    selector: 'app-team-form',
