@@ -1,60 +1,41 @@
 <div *ngIf="teamMatches" class="card shadow mb-2">
    <form novalidate [formGroup]="teamGoalkeeperForm" (ngSubmit)="onSubmit()" class="p-2">
-      <div
-         *ngFor="let teamMatch of predictionsFormArray.controls; let i = index"
-         class="form-check"
-         [ngClass]="{ 'table-danger': teamMatch.value }"
-      >
-         <label
-            formArrayName="predictions"
-            class="form-check-label w-100"
-            [ngClass]="teamMatch.enabled ? 'cursor-pointer' : 'cursor-not-allowed'"
-         >
-            <input class="form-check-input" type="checkbox" [formControlName]="i" (ngModelChange)="updateDisabledStatus()" />
-            <!-- xs screens -->
-            <div class="d-block d-sm-none mb-1">
-               <input class="form-check-input" type="checkbox" [formControlName]="i" (ngModelChange)="updateDisabledStatus()" />
-               <div>{{ teamMatches[i].teamMatch.match.started_at | time : 'D MMMM HH:mm' }}</div>
-               <div class="fw-bold">
-                  {{ teamMatches[i].teamMatch.match.club_home.title }} - {{ teamMatches[i].teamMatch.match.club_away.title }}
-               </div>
-            </div>
-            <!-- sm-md screens -->
-            <div class="d-none d-sm-block d-lg-none mb-1">
-               <div class="d-flex">
-                  <div class="col-4">{{ teamMatches[i].teamMatch.match.started_at | time : 'D MMMM HH:mm' }}</div>
-                  <div class="col-3 text-end fw-bold align-items-center">
-                     {{ teamMatches[i].teamMatch.match.club_home.title }}
-                  </div>
-                  <div class="col-2 text-nowrap">
-                     <app-club-logo [club]="teamMatches[i].teamMatch.match.club_home"></app-club-logo>
-                     <app-club-logo [club]="teamMatches[i].teamMatch.match.club_away"></app-club-logo>
-                  </div>
-                  <div class="col-3 fw-bold align-items-center">
-                     {{ teamMatches[i].teamMatch.match.club_away.title }}
-                  </div>
-               </div>
-            </div>
-            <!-- lg xl screens -->
-            <div class="d-none d-lg-block mb-1 mt-1">
-               <div class="d-flex">
-                  <div class="col-3">{{ teamMatches[i].teamMatch.match.started_at | time : 'D MMMM HH:mm' }}</div>
-                  <div class="col-4 fw-bold text-end">
-                     {{ teamMatches[i].teamMatch.match.club_home.title }}
-                     <app-club-logo [club]="teamMatches[i].teamMatch.match.club_home"></app-club-logo>
-                  </div>
-                  <div class="col-1 text-center">
-                     <i *ngIf="teamMatch.value" class="fa fa-lock text-danger"></i>
-                     <span *ngIf="!teamMatch.value">-</span>
-                  </div>
-                  <div class="col-4 fw-bold">
-                     <app-club-logo [club]="teamMatches[i].teamMatch.match.club_away"></app-club-logo>
-                     {{ teamMatches[i].teamMatch.match.club_away.title }}
-                  </div>
-               </div>
-            </div>
-         </label>
-      </div>
+      <table class="table table-bordered table-striped table-hover table-sm mb-2">
+         <tbody formArrayName="predictions">
+            <tr
+               *ngFor="let teamMatch of predictionsFormArray.controls; let i = index"
+               [ngClass]="{
+                  'table-danger': teamMatch.value,
+                  'cursor-pointer': teamMatch.enabled,
+                  'cursor-not-allowed': !teamMatch.enabled
+               }"
+               (click)="onRowClick(i, $event)"
+            >
+               <td class="text-center align-middle">
+                  <input class="form-check-input m-0" type="checkbox" [formControlName]="i" (ngModelChange)="updateDisabledStatus()" />
+               </td>
+               <td class="align-middle text-nowrap">
+                  <small>{{ teamMatches[i].teamMatch.match.started_at | time : 'D MMMM HH:mm' }}</small>
+               </td>
+               <td class="d-none d-lg-table-cell align-middle text-end fw-bold">
+                  {{ teamMatches[i].teamMatch.match.club_home.title }}
+               </td>
+               <td class="align-middle text-center">
+                  <app-club-logo [club]="teamMatches[i].teamMatch.match.club_home"></app-club-logo>
+               </td>
+               <td class="align-middle text-center">
+                  <i *ngIf="teamMatch.value" class="fa fa-lock text-danger"></i>
+                  <span *ngIf="!teamMatch.value">-</span>
+               </td>
+               <td class="align-middle text-center">
+                  <app-club-logo [club]="teamMatches[i].teamMatch.match.club_away"></app-club-logo>
+               </td>
+               <td class="d-none d-lg-table-cell align-middle fw-bold">
+                  {{ teamMatches[i].teamMatch.match.club_away.title }}
+               </td>
+            </tr>
+         </tbody>
+      </table>
       <div>
          <span
             *ngIf="predictionsFormArray.controls.length && teamGoalkeeperForm.enabled && numberOfCurrentlyBlocked < properties.blocksCount"
@@ -71,7 +52,7 @@
          >
             <i class="fa fa-check-circle-o"></i> Змінити
          </button>
-         <button [hidden]="!spinnerButton" class="btn w-100 btn-primary" type="button">
+         <button [hidden]="!spinnerButton" class="btn w-100 btn-primary mt-2" type="button">
             <i class="fa fa-spinner fa-spin fa-fw"></i> Зачекайте
          </button>
       </div>
