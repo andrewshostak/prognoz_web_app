@@ -1,7 +1,7 @@
 <div class="card cursor-pointer list-group-item-action" (click)="toggleDetailsVisibility()">
    <div class="card-body">
       <div class="row" title="Натисніть для більш детальної інформації">
-         <div class="col-4 col-sm-5 text-right">
+         <div class="col-4 col-sm-5 text-end">
             <strong class="d-none d-sm-inline">{{ teamTeamMatch.home_team.name }}</strong>
             <small class="d-sm-none">{{ teamTeamMatch.home_team.name }}</small>
             <div class="d-none d-sm-inline ml-1">
@@ -16,7 +16,7 @@
             <i [hidden]="!detailsExpanded || spinnerTeamMatches" class="fa fa-chevron-up fa-lg text-primary d-sm-none"></i>
             <i [hidden]="!spinnerTeamMatches" class="fa fa-spinner fa-spin fa-lg text-primary d-sm-none"></i>
          </div>
-         <div class="col-4 col-sm-5 text-left">
+         <div class="col-4 col-sm-5 text-start">
             <div class="d-none d-sm-inline mr-1">
                <app-team-logo [team]="teamTeamMatch.away_team"></app-team-logo>
             </div>
@@ -84,7 +84,7 @@
                      <small class="d-none d-sm-inline">Гравець</small>
                      <small class="d-sm-none">Г.</small>
                   </th>
-                  <th class="text-muted text-right" title="Господарі">
+                  <th class="text-muted text-end" title="Господарі">
                      <i class="fa fa-home d-lg-none pr-1" aria-hidden="true"></i>
                      <small class="d-none d-lg-inline">Господарі</small>
                   </th>
@@ -93,7 +93,7 @@
                      <small class="d-none d-lg-inline d-xl-none">Р.</small>
                      <i class="fa fa-soccer-ball-o d-lg-none" aria-hidden="true"></i>
                   </th>
-                  <th class="text-muted text-left" title="Гості">
+                  <th class="text-muted text-start" title="Гості">
                      <i class="fa fa-plane d-lg-none pl-1" aria-hidden="true"></i>
                      <small class="d-none d-lg-inline">Гості</small>
                   </th>
@@ -150,7 +150,7 @@
                         </table>
                      </app-custom-content-with-tooltip>
                   </td>
-                  <td class="align-middle text-right">
+                  <td class="align-middle text-end">
                      <span
                         *ngIf="teamMatch.homePrediction.guessed && !teamMatch.homePrediction.blocked"
                         class="pull-left text-success d-none d-lg-inline"
@@ -191,7 +191,7 @@
                         </app-prediction-with-tooltip>
                      </strong>
                   </td>
-                  <td class="align-middle text-left">
+                  <td class="align-middle text-start">
                      <app-club-logo [club]="teamMatch.teamMatch.match.club_away"></app-club-logo>
                      <small class="d-none d-lg-inline d-xl-none">{{ teamMatch.teamMatch.match.club_away.title }}</small>
                      <span class="d-none d-xl-inline">{{ teamMatch.teamMatch.match.club_away.title }}</span>

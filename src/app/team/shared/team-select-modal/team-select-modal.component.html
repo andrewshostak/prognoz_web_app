@@ -1,18 +1,16 @@
 <form novalidate [formGroup]="teamForm" (ngSubmit)="submit()">
    <div class="modal-header">
       <h5 class="modal-title" id="teamSelectModalLabel">Заявити команду</h5>
-      <button type="button" class="close" aria-label="Close" (click)="close()">
-         <span aria-hidden="true">&times;</span>
-      </button>
+      <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
    </div>
    <div class="modal-body">
       <app-info [hidden]="!showNotFoundMessage" [message]="'Не знайдено жодної команди'"></app-info>
       <div
          [hidden]="showNotFoundMessage || !teams"
-         class="form-group"
+         class="mb-3"
          [class.form-group-invalid]="showFormInvalidClass(teamForm.get('id'))"
       >
-         <label for="id" class="font-weight-bold">Команда:</label>
+         <label for="id" class="fw-bold form-label">Команда:</label>
          <select id="id" formControlName="id" class="form-control">
             <option *ngFor="let team of teams" [value]="team.id" [disabled]="team.stated || team.confirmed">
                {{ team.name }} {{ team.stated || team.confirmed ? '(не дозволено заявити цю команду)' : '' }}

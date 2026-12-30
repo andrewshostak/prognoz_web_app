@@ -1,6 +1,6 @@
-<div class="card p-2 pl-lg-5 pr-lg-5">
+<div class="card p-2 ps-lg-5 pe-lg-5">
    <form novalidate [formGroup]="teamMatchForm" (ngSubmit)="onSubmit()">
-      <div class="form-row">
+      <div class="row">
          <div class="col-12 col-md-6">
             <app-match-select
                [fGroup]="teamMatchForm"
@@ -12,7 +12,7 @@
          </div>
          <div class="col-12 col-md-6">
             <div *ngIf="teamStages" formArrayName="team_stages" class="mb-2">
-               <label class="font-weight-bold">Командні стадії ({{ teamStagesFormArray.controls.length }}):</label>
+               <label class="fw-bold form-label">Командні стадії ({{ teamStagesFormArray.controls.length }}):</label>
                <div [hidden]="teamMatchForm.disabled" class="mb-2">
                   <button type="button" class="btn btn-outline-success" (click)="addTeamStage()">
                      <i class="fa fa-plus-circle" aria-hidden="true"></i>
@@ -22,11 +22,11 @@
                <div
                   *ngFor="let teamStageFormGroup of teamStagesFormArray.controls; let i = index"
                   [formGroup]="teamStageFormGroup"
-                  class="form-row mb-2"
+                  class="row mb-2"
                >
                   <div class="col d-flex align-items-center justify-content-end">{{ i + 1 }}.</div>
                   <div class="col-9">
-                     <div class="form-group mb-0" [class.form-group-invalid]="showFormInvalidClass(teamStageFormGroup.get('id'))">
+                     <div class="mb-0" [class.form-group-invalid]="showFormInvalidClass(teamStageFormGroup.get('id'))">
                         <select id="id" class="form-control" formControlName="id">
                            <option *ngFor="let teamStage of teamStages" [value]="teamStage.id">
                               {{ teamStage.title }} ({{ teamStage.round }}) | {{ teamStage.competition?.title }}

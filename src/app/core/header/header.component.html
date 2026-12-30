@@ -1,7 +1,7 @@
-<nav class="navbar navbar-expand navbar-dark bg-primary">
-   <a class="navbar-brand mr-auto d-none d-md-block" routerLink="/">Prognoz.org.ua</a>
-   <div *ngIf="!user" class="form-inline ml-auto ml-2">
-      <div class="btn-group ml-2" role="group" aria-label="header-buttons">
+<nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+   <a class="navbar-brand me-auto d-none d-md-block" routerLink="/">Prognoz.org.ua</a>
+   <div *ngIf="!user" class="d-flex align-items-center ms-auto ms-2">
+      <div class="btn-group ms-2" role="group" aria-label="header-buttons">
          <button routerLink="/signin" class="btn btn-light"><i class="fa fa-sign-in" aria-hidden="true"></i> Вхід</button>
          <button routerLink="/signup" class="btn btn-outline-light"><i class="fa fa-user-plus" aria-hidden="true"></i> Реєстрація</button>
          <button routerLink="/recovery" class="btn btn-outline-light">
@@ -9,7 +9,7 @@
          </button>
       </div>
    </div>
-   <div *ngIf="user" class="form-inline ml-auto">
+   <div *ngIf="user" class="d-flex align-items-center ms-auto">
       <div class="btn-group" role="group" aria-label="user buttons">
          <button *ngIf="user" routerLink="/me" class="btn btn-light">
             <i class="fa fa-user-circle" aria-hidden="true"></i> {{ user.name }}
@@ -32,24 +32,20 @@
       </div>
    </div>
 </div>
-<nav class="d-none d-sm-flex navbar navbar-dark bg-primary justify-content-center mb-2">
+<nav class="d-none d-sm-flex navbar navbar-dark bg-dark justify-content-center mb-2">
    <ul class="nav nav-pills nav-fill justify-content-center">
       <li *ngFor="let navigationItem of navigationItems" class="nav-item">
-         <a [routerLink]="navigationItem.link" routerLinkActive="btn-light text-dark" class="btn btn-block font-weight-bold text-light">
+         <a [routerLink]="navigationItem.link" routerLinkActive="btn-light text-dark" class="btn w-100 fw-bold text-light">
             {{ navigationItem.label }}
          </a>
       </li>
    </ul>
 </nav>
-<nav class="d-flex d-sm-none navbar navbar-dark bg-primary justify-content-center mb-2">
+<nav class="d-flex d-sm-none navbar navbar-dark bg-dark justify-content-center mb-2">
    <div class="container">
       <div class="row justify-content-center">
          <div *ngFor="let navigationItem of navigationItems" class="col-6">
-            <a
-               class="btn btn-sm btn-block font-weight-bold text-light"
-               routerLinkActive="btn-light text-dark"
-               [routerLink]="navigationItem.link"
-            >
+            <a class="btn btn-sm w-100 fw-bold text-light" routerLinkActive="btn-light text-dark" [routerLink]="navigationItem.link">
                {{ navigationItem.label }}
             </a>
          </div>

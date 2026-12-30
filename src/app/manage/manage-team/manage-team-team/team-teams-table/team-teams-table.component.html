@@ -74,7 +74,7 @@
                      <app-team-logo [team]="team"></app-team-logo>
                      <span class="font-weight-bold">{{ team.name }}</span>
                   </td>
-                  <td class="text-nowrap text-right">
+                  <td class="text-nowrap text-end">
                      <app-user-logo [user]="team.captain"></app-user-logo>
                      {{ team.captain.name }}
                   </td>
@@ -119,7 +119,7 @@
             <table align="center" class="w-100">
                <tr>
                   <td><small>Створено:</small></td>
-                  <td class="text-right">
+                  <td class="text-end">
                      <small>{{ team.created_at | time: 'YYYY-MM-DD HH:mm' }}</small>
                   </td>
                </tr>
@@ -128,7 +128,7 @@
                      <app-team-logo [team]="team"></app-team-logo>
                      <span class="font-weight-bold">{{ team.name }}</span>
                   </td>
-                  <td class="text-nowrap text-right">ID: {{ team.id }}</td>
+                  <td class="text-nowrap text-end">ID: {{ team.id }}</td>
                </tr>
                <tr>
                   <td class="text-nowrap">
@@ -142,7 +142,7 @@
                </tr>
                <tr>
                   <td><small>Змінено:</small></td>
-                  <td class="text-right">
+                  <td class="text-end">
                      <small class="text-muted">{{ team.updated_at | time: 'fromNow' }}</small>
                   </td>
                </tr>
@@ -172,7 +172,7 @@
             <table align="center">
                <tr>
                   <td class="text-nowrap">ID: {{ team.id }}</td>
-                  <td class="text-right"><app-club-logo *ngIf="team.club" [club]="team.club"></app-club-logo></td>
+                  <td class="text-end"><app-club-logo *ngIf="team.club" [club]="team.club"></app-club-logo></td>
                </tr>
                <tr>
                   <td class="text-nowrap" colspan="2">
@@ -198,13 +198,13 @@
                </tr>
                <tr>
                   <td><small>Створено:</small></td>
-                  <td class="text-right">
+                  <td class="text-end">
                      <small>{{ team.created_at | time: 'YYYY-MM-DD HH:mm' }}</small>
                   </td>
                </tr>
                <tr>
                   <td><small>Змінено:</small></td>
-                  <td class="text-right">
+                  <td class="text-end">
                      <small class="text-muted">{{ team.updated_at | time: 'fromNow' }}</small>
                   </td>
                </tr>

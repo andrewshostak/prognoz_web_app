@@ -1,13 +1,13 @@
-<div class="card p-2 pl-lg-5 pr-lg-5">
+<div class="card p-2 ps-lg-5 pe-lg-5">
    <form novalidate [formGroup]="cupCupMatchForm" (ngSubmit)="onSubmit()">
-      <div class="form-row">
+      <div class="row">
          <div class="col-12 col-md-6 col-lg-4 offset-0 offset-md-3 offset-lg-4">
             <div
                *ngIf="cupStages"
-               class="form-group"
+               class="mb-3"
                [class.form-group-invalid]="showFormInvalidClass(cupCupMatchForm.get('cup_stage_id'))"
             >
-               <label for="cup_stage_id" class="font-weight-bold">
+               <label for="cup_stage_id" class="fw-bold form-label">
                   <ng-container *ngIf="!cupCupMatch" formGroupName="preserve">
                      <input type="checkbox" (click)="$event.stopPropagation()" formControlName="cup_stage_id" title="Зберегти значення" />
                   </ng-container>
@@ -24,10 +24,10 @@
             </div>
          </div>
       </div>
-      <div class="form-row">
+      <div class="row">
          <div class="col-12 col-md-6 col-lg-4 offset-0 offset-md-3 offset-lg-4">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(cupCupMatchForm.get('home_user_id'))">
-               <label [attr.for]="'home_user_id'" class="font-weight-bold">
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupCupMatchForm.get('home_user_id'))">
+               <label [attr.for]="'home_user_id'" class="fw-bold form-label">
                   <ng-container *ngIf="!cupCupMatch" formGroupName="preserve">
                      <input type="checkbox" (click)="$event.stopPropagation()" formControlName="user_ids" title="Зберегти значення" />
                   </ng-container>
@@ -40,19 +40,19 @@
             </div>
          </div>
       </div>
-      <div class="form-row">
+      <div class="row">
          <div class="col-12 col-md-6 col-lg-4 offset-0 offset-md-3 offset-lg-4">
-            <div class="form-group">
-               <button type="button" class="btn btn-block btn-info" (click)="swapUsers()">
+            <div class="mb-3">
+               <button type="button" class="btn w-100 btn-info" (click)="swapUsers()">
                   <i class="fa fa-arrows-v" aria-hidden="true"></i> Поміняти місцями
                </button>
             </div>
          </div>
       </div>
-      <div class="form-row">
+      <div class="row">
          <div class="col-12 col-md-6 col-lg-4 offset-0 offset-md-3 offset-lg-4">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(cupCupMatchForm.get('away_user_id'))">
-               <label [attr.for]="'away_user_id'" class="font-weight-bold">Гравець 2</label>
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupCupMatchForm.get('away_user_id'))">
+               <label [attr.for]="'away_user_id'" class="fw-bold form-label">Гравець 2</label>
                <app-user-select formControlName="away_user_id" [usersList]="awayUser ? [awayUser] : []"></app-user-select>
                <div [hidden]="!showFormErrorMessage(cupCupMatchForm.get('away_user_id'), 'required')" class="error-message">
                   <small>Гравець 2 обов'язковий</small>
@@ -60,10 +60,10 @@
             </div>
          </div>
       </div>
-      <div class="form-row">
+      <div class="row">
          <div class="col-12 col-md-6 col-lg-4 offset-0 offset-md-3 offset-lg-4">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(cupCupMatchForm.get('group_number'))">
-               <label for="group_number" class="font-weight-bold">
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupCupMatchForm.get('group_number'))">
+               <label for="group_number" class="fw-bold form-label">
                   <ng-container *ngIf="!cupCupMatch" formGroupName="preserve">
                      <input type="checkbox" (click)="$event.stopPropagation()" formControlName="group_number" title="Зберегти значення" />
                   </ng-container>
@@ -76,7 +76,7 @@
             </div>
          </div>
       </div>
-      <div [hidden]="cupCupMatchForm.disabled" class="form-row">
+      <div [hidden]="cupCupMatchForm.disabled" class="row">
          <div class="col-6 col-md-3 col-lg-2 offset-0 offset-md-3 offset-lg-4">
             <button type="button" class="btn btn-outline-danger" (click)="resetCupCupMatchForm()">
                <i class="fa fa-refresh"></i>

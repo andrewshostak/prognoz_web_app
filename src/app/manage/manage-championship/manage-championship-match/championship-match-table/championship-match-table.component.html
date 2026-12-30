@@ -3,7 +3,7 @@
    <thead>
       <tr>
          <th scope="col">ID</th>
-         <th scope="col" colspan="2" class="text-right">Команда 1</th>
+         <th scope="col" colspan="2" class="text-end">Команда 1</th>
          <th scope="col" colspan="2">Команда 2</th>
          <th scope="col" title="Результат">Рез</th>
          <th scope="col">Час Початку</th>
@@ -20,7 +20,7 @@
             {{ championshipMatch.id }}<br />
             <span title="Номер в змаганні" class="text-muted">{{ championshipMatch.number_in_competition }}</span>
          </th>
-         <td class="text-right align-middle">{{ championshipMatch.match.club_home.title }}</td>
+         <td class="text-end align-middle">{{ championshipMatch.match.club_home.title }}</td>
          <td class="align-middle">
             <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_home.image" />
          </td>
@@ -58,7 +58,7 @@
    <thead>
       <tr>
          <th scope="col" class="align-middle">ID</th>
-         <th scope="col" colspan="2" class="text-right align-middle">Команда 1</th>
+         <th scope="col" colspan="2" class="text-end align-middle">Команда 1</th>
          <th scope="col" colspan="2" class="align-middle">Команда 2</th>
          <th scope="col" title="Результат" class="align-middle">Рез</th>
          <th scope="col">
@@ -77,7 +77,7 @@
             {{ championshipMatch.id }}<br />
             <span class="text-muted">{{ championshipMatch.number_in_competition }}</span>
          </th>
-         <td class="text-uppercase text-right align-middle font-weight-bold">
+         <td class="text-uppercase text-end align-middle font-weight-bold">
             {{ championshipMatch.match.club_home.title | slice: 0:3 }}
          </td>
          <td class="text-center align-middle">

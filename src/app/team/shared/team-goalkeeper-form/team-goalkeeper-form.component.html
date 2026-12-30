@@ -14,23 +14,23 @@
             <!-- xs screens -->
             <div class="d-block d-sm-none mb-1">
                <input class="form-check-input" type="checkbox" [formControlName]="i" (ngModelChange)="updateDisabledStatus()" />
-               <div>{{ teamMatches[i].teamMatch.match.started_at | time: 'D MMMM HH:mm' }}</div>
-               <div class="font-weight-bold">
+               <div>{{ teamMatches[i].teamMatch.match.started_at | time : 'D MMMM HH:mm' }}</div>
+               <div class="fw-bold">
                   {{ teamMatches[i].teamMatch.match.club_home.title }} - {{ teamMatches[i].teamMatch.match.club_away.title }}
                </div>
             </div>
             <!-- sm-md screens -->
             <div class="d-none d-sm-block d-lg-none mb-1">
                <div class="d-flex">
-                  <div class="col-4">{{ teamMatches[i].teamMatch.match.started_at | time: 'D MMMM HH:mm' }}</div>
-                  <div class="col-3 text-right font-weight-bold align-items-center">
+                  <div class="col-4">{{ teamMatches[i].teamMatch.match.started_at | time : 'D MMMM HH:mm' }}</div>
+                  <div class="col-3 text-end fw-bold align-items-center">
                      {{ teamMatches[i].teamMatch.match.club_home.title }}
                   </div>
                   <div class="col-2 text-nowrap">
                      <app-club-logo [club]="teamMatches[i].teamMatch.match.club_home"></app-club-logo>
                      <app-club-logo [club]="teamMatches[i].teamMatch.match.club_away"></app-club-logo>
                   </div>
-                  <div class="col-3 font-weight-bold align-items-center">
+                  <div class="col-3 fw-bold align-items-center">
                      {{ teamMatches[i].teamMatch.match.club_away.title }}
                   </div>
                </div>
@@ -38,8 +38,8 @@
             <!-- lg xl screens -->
             <div class="d-none d-lg-block mb-1 mt-1">
                <div class="d-flex">
-                  <div class="col-3">{{ teamMatches[i].teamMatch.match.started_at | time: 'D MMMM HH:mm' }}</div>
-                  <div class="col-4 font-weight-bold text-right">
+                  <div class="col-3">{{ teamMatches[i].teamMatch.match.started_at | time : 'D MMMM HH:mm' }}</div>
+                  <div class="col-4 fw-bold text-end">
                      {{ teamMatches[i].teamMatch.match.club_home.title }}
                      <app-club-logo [club]="teamMatches[i].teamMatch.match.club_home"></app-club-logo>
                   </div>
@@ -47,7 +47,7 @@
                      <i *ngIf="teamMatch.value" class="fa fa-lock text-danger"></i>
                      <span *ngIf="!teamMatch.value">-</span>
                   </div>
-                  <div class="col-4 font-weight-bold">
+                  <div class="col-4 fw-bold">
                      <app-club-logo [club]="teamMatches[i].teamMatch.match.club_away"></app-club-logo>
                      {{ teamMatches[i].teamMatch.match.club_away.title }}
                   </div>
@@ -58,20 +58,20 @@
       <div>
          <span
             *ngIf="predictionsFormArray.controls.length && teamGoalkeeperForm.enabled && numberOfCurrentlyBlocked < properties.blocksCount"
-            class="text-info font-weight-bold mt-3 ml-3"
+            class="text-info fw-bold mt-3 ms-3"
          >
             <i class="fa fa-info-circle"></i>
-            Зробіть ще {{ properties.blocksCount - numberOfCurrentlyBlocked | declension: 'блок' }}
+            Зробіть ще {{ properties.blocksCount - numberOfCurrentlyBlocked | declension : 'блок' }}
          </span>
          <button
             [hidden]="!properties || !properties.isGoalkeeper || spinnerButton || numberOfCurrentlyBlocked < properties.blocksCount"
             [disabled]="teamGoalkeeperForm.disabled"
-            class="btn btn-block btn-primary mt-2"
+            class="btn w-100 btn-primary mt-2"
             type="submit"
          >
             <i class="fa fa-check-circle-o"></i> Змінити
          </button>
-         <button [hidden]="!spinnerButton" class="btn btn-block btn-primary" type="button">
+         <button [hidden]="!spinnerButton" class="btn w-100 btn-primary" type="button">
             <i class="fa fa-spinner fa-spin fa-fw"></i> Зачекайте
          </button>
       </div>

@@ -3,7 +3,7 @@
    <thead>
       <tr>
          <th scope="col" class="d-none d-lg-table-cell">ID</th>
-         <th scope="col" colspan="2" class="text-right">Команда 1</th>
+         <th scope="col" colspan="2" class="text-end">Команда 1</th>
          <th scope="col" colspan="2">Команда 2</th>
          <th scope="col" colspan="3" class="d-none d-sm-table-cell">Результат</th>
          <th scope="col" class="d-none d-lg-table-cell">Час Початку</th>
@@ -21,7 +21,7 @@
                   <td colspan="4" class="text-nowrap">{{ match.started_at | time: 'YYYY-MM-DD HH:mm' }}</td>
                </tr>
                <tr>
-                  <td class="text-uppercase text-right d-table-cell d-lg-none font-weight-bold">
+                  <td class="text-uppercase text-end d-table-cell d-lg-none font-weight-bold">
                      {{ match.club_home.title | slice: 0:3 }}
                   </td>
                   <td class="text-center">
@@ -51,7 +51,7 @@
                </tr>
             </table>
          </td>
-         <td class="text-right align-middle d-none d-lg-table-cell">{{ match.club_home.title }}</td>
+         <td class="text-end align-middle d-none d-lg-table-cell">{{ match.club_home.title }}</td>
          <td class="text-center align-middle d-none d-lg-table-cell">
             <img class="small-image" [attr.src]="clubsLogosPath + '/' + match.club_home.image" />
          </td>

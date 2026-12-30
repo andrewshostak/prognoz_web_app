@@ -7,21 +7,19 @@
    <!-- show sign in form if user is not authenticated -->
    <div *ngIf="!user" class="row">
       <div class="col-12 col-sm-10 offset-sm-1 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
-         <form novalidate [formGroup]="signInForm" (ngSubmit)="onSubmit()" class="bg-dark p-2 rounded">
+         <form novalidate [formGroup]="signInForm" (ngSubmit)="onSubmit()" class="p-2 rounded border">
             <!-- name input -->
             <div
-               class="form-group"
+               class="mb-3"
                [class.form-group-invalid-custom]="
                   signInForm.get('name').invalid && (signInForm.get('name').touched || !signInForm.get('name').pristine)
                "
             >
-               <label class="form-control-label" for="name"><strong>Ім'я:</strong></label>
+               <label class="form-control-label form-label" for="name"><strong>Ім'я:</strong></label>
                <div class="input-group">
-                  <div class="input-group-prepend">
-                     <span class="input-group-text">
-                        <i class="fa fa-user fa-fw"></i>
-                     </span>
-                  </div>
+                  <span class="input-group-text">
+                     <i class="fa fa-user fa-fw"></i>
+                  </span>
                   <input type="text" id="name" placeholder="Введіть ім'я" class="form-control" formControlName="name" />
                </div>
                <div
@@ -37,16 +35,14 @@
             </div>
             <!-- password input -->
             <div
-               class="form-group"
+               class="mb-3"
                [class.form-group-invalid-custom]="
                   signInForm.get('password').invalid && (signInForm.get('password').touched || !signInForm.get('password').pristine)
                "
             >
-               <label class="form-control-label" for="password"><strong>Пароль:</strong></label>
+               <label class="form-control-label form-label" for="password"><strong>Пароль:</strong></label>
                <div class="input-group">
-                  <div class="input-group-prepend">
-                     <span class="input-group-text"><i class="fa fa-key" aria-hidden="true"></i></span>
-                  </div>
+                  <span class="input-group-text"><i class="fa fa-key" aria-hidden="true"></i></span>
                   <input type="password" id="password" placeholder="Введіть пароль" class="form-control" formControlName="password" />
                </div>
                <div

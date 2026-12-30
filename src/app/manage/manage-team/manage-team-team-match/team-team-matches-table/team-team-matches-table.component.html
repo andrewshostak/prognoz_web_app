@@ -12,7 +12,7 @@
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
          <th scope="row" class="text-center align-middle text-muted">{{ teamTeamMatch.id }}</th>
-         <td class="text-right align-middle">
+         <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
                   <td colspan="3">
@@ -31,7 +31,7 @@
                </tr>
             </table>
          </td>
-         <td class="text-left align-middle">
+         <td class="text-start align-middle">
             <table class="table-sm mb-0 table-borderless" align="left">
                <tr>
                   <td colspan="3">
@@ -100,7 +100,7 @@
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
          <th scope="row" class="text-center align-middle text-muted">{{ teamTeamMatch.id }}</th>
-         <td class="text-right align-middle">
+         <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
                   <td colspan="3">
@@ -119,7 +119,7 @@
                </tr>
             </table>
          </td>
-         <td class="text-left align-middle">
+         <td class="text-start align-middle">
             <table class="table-sm mb-0 table-borderless" align="left">
                <tr>
                   <td colspan="3">
@@ -188,7 +188,7 @@
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
          <th scope="row" class="text-center align-middle text-muted">{{ teamTeamMatch.id }}</th>
-         <td class="text-right align-middle">
+         <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
                   <td colspan="3">
@@ -207,7 +207,7 @@
                </tr>
             </table>
          </td>
-         <td class="text-left align-middle">
+         <td class="text-start align-middle">
             <table class="table-sm mb-0 table-borderless" align="left">
                <tr>
                   <td colspan="3">
@@ -264,21 +264,21 @@
                   <td colspan="3" class="text-muted">
                      ID: <strong>{{ teamTeamMatch.id }}</strong>
                   </td>
-                  <td colspan="3" class="text-right"><span class="text-muted">Стадія:</span> {{ teamTeamMatch.team_stage.title }}</td>
+                  <td colspan="3" class="text-end"><span class="text-muted">Стадія:</span> {{ teamTeamMatch.team_stage.title }}</td>
                </tr>
                <tr>
-                  <td colspan="3" class="text-right">
+                  <td colspan="3" class="text-end">
                      <app-team-logo [team]="teamTeamMatch.home_team"></app-team-logo>
                   </td>
-                  <td colspan="3" class="text-left">
+                  <td colspan="3" class="text-start">
                      <app-team-logo [team]="teamTeamMatch.away_team"></app-team-logo>
                   </td>
                </tr>
                <tr>
-                  <td colspan="3" class="text-right">
+                  <td colspan="3" class="text-end">
                      <strong class="mr-1">{{ teamTeamMatch.home_team.name }}</strong>
                   </td>
-                  <td colspan="3" class="text-left">
+                  <td colspan="3" class="text-start">
                      <strong class="ml-1">{{ teamTeamMatch.away_team.name }}</strong>
                   </td>
                </tr>
@@ -298,11 +298,11 @@
                      <small class="text-muted">{{ teamTeamMatch.away_dc_sum }}</small>
                   </td>
                </tr>
-               <tr class="text-right">
-                  <td colspan="3" class="text-muted text-left">
+               <tr class="text-end">
+                  <td colspan="3" class="text-muted text-start">
                      <small> Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }} </small>
                   </td>
-                  <td colspan="3" class="text-right">
+                  <td colspan="3" class="text-end">
                      <ng-container
                         [ngTemplateOutlet]="teamTeamMatchState"
                         [ngTemplateOutletContext]="{ teamTeamMatch: teamTeamMatch }"

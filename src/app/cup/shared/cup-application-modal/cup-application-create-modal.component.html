@@ -2,13 +2,11 @@
    <div class="modal-content">
       <div class="modal-header">
          <h5 class="modal-title">Подати заявку</h5>
-         <button type="button" class="close" aria-label="Close" (click)="close()">
-            <span aria-hidden="true">&times;</span>
-         </button>
+         <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
       </div>
       <div class="modal-body">
-         <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(cupApplicationForm.get('applicant_id'))">
-            <label [attr.for]="'applicant_id'" class="font-weight-bold">Заявник:</label>
+         <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupApplicationForm.get('applicant_id'))">
+            <label [attr.for]="'applicant_id'" class="fw-bold form-label">Заявник:</label>
             <app-user-select formControlName="applicant_id" [usersList]="applicant ? [applicant] : []"></app-user-select>
             <div [hidden]="!showFormErrorMessage(cupApplicationForm.get('applicant_id'), 'required')" class="error-message">
                <small>Заявник обов'язковий</small>

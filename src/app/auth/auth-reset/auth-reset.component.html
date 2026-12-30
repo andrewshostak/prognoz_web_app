@@ -7,19 +7,17 @@
    <!-- reset form -->
    <div *ngIf="!user" class="row">
       <div class="col-12 col-sm-10 offset-sm-1 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
-         <form novalidate [formGroup]="resetForm" (ngSubmit)="onSubmit()" class="bg-dark p-2 rounded">
+         <form novalidate [formGroup]="resetForm" (ngSubmit)="onSubmit()" class="p-2 rounded border">
             <!-- email input -->
             <div
-               class="form-group"
+               class="mb-3"
                [class.form-group-invalid-custom]="
                   resetForm.get('email').invalid && (resetForm.get('email').touched || !resetForm.get('email').pristine)
                "
             >
-               <label class="form-control-label" for="email"><strong>Email:</strong></label>
+               <label class="form-control-label form-label" for="email"><strong>Email:</strong></label>
                <div class="input-group">
-                  <div class="input-group-prepend">
-                     <span class="input-group-text"><i class="fa fa-envelope-o fa-fw"></i></span>
-                  </div>
+                  <span class="input-group-text"><i class="fa fa-envelope-o fa-fw"></i></span>
                   <input type="email" id="email" placeholder="Введіть свій email" class="form-control" formControlName="email" />
                </div>
                <div
@@ -35,16 +33,14 @@
             </div>
             <!-- new password input -->
             <div
-               class="form-group"
+               class="mb-3"
                [class.form-group-invalid-custom]="
                   resetForm.get('password').invalid && (resetForm.get('password').touched || !resetForm.get('password').pristine)
                "
             >
-               <label class="form-control-label" for="password"><strong>Новий пароль:</strong></label>
+               <label class="form-control-label form-label" for="password"><strong>Новий пароль:</strong></label>
                <div class="input-group">
-                  <div class="input-group-prepend">
-                     <span class="input-group-text"><i class="fa fa-key" aria-hidden="true"></i></span>
-                  </div>
+                  <span class="input-group-text"><i class="fa fa-key" aria-hidden="true"></i></span>
                   <input
                      type="password"
                      id="password"
@@ -67,17 +63,15 @@
             </div>
             <!-- new password repeating input -->
             <div
-               class="form-group"
+               class="mb-3"
                [class.form-group-invalid-custom]="
                   (resetForm.get('password_confirmation').invalid || resetForm.value.password != resetForm.value.password_confirmation) &&
                   (resetForm.get('password_confirmation').touched || !resetForm.get('password_confirmation').pristine)
                "
             >
-               <label class="form-control-label" for="password_confirmation"><strong>Повторіть новий пароль:</strong></label>
+               <label class="form-control-label form-label" for="password_confirmation"><strong>Повторіть новий пароль:</strong></label>
                <div class="input-group">
-                  <div class="input-group-prepend">
-                     <span class="input-group-text"><i class="fa fa-key" aria-hidden="true"></i></span>
-                  </div>
+                  <span class="input-group-text"><i class="fa fa-key" aria-hidden="true"></i></span>
                   <input
                      type="password"
                      id="password_confirmation"

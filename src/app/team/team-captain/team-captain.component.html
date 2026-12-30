@@ -33,69 +33,73 @@
             <th scope="row" class="text-center align-middle">{{ i + 1 }}.</th>
             <td>
                <table class="table table-bordered table-sm mb-0">
-                  <tr
-                     [ngClass]="{
-                        'table-success':
-                           isTeamMatchGuessed(teamMatch, teamParticipants[0].team_id) &&
-                           !isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id),
-                        'table-danger': isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id)
-                     }"
-                  >
-                     <td class="text-center">
-                        <table class="table table-sm mb-0">
-                           <tr
-                              [ngClass]="{
-                                 'table-success':
-                                    isTeamMatchGuessed(teamMatch, teamParticipants[0].team_id) &&
-                                    !isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id),
-                                 'table-danger': isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id)
-                              }"
-                           >
-                              <td class="d-none d-lg-table-cell">{{ teamMatch.match.club_home.title }}</td>
-                              <td>
-                                 <app-club-logo [club]="teamMatch.match.club_home"></app-club-logo>
-                              </td>
-                              <td class="d-none d-sm-table-cell">
-                                 {{ showScoresOrString(teamMatch.match.home, teamMatch.match.away, 'vs') }}
-                              </td>
-                              <td>
-                                 <app-club-logo [club]="teamMatch.match.club_away"></app-club-logo>
-                              </td>
-                              <td class="d-none d-lg-table-cell">{{ teamMatch.match.club_away.title }}</td>
-                           </tr>
-                           <tr
-                              class="d-sm-none"
-                              [ngClass]="{
-                                 'table-success':
-                                    isTeamMatchGuessed(teamMatch, teamParticipants[0].team_id) &&
-                                    !isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id),
-                                 'table-danger': isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id)
-                              }"
-                           >
-                              <td colspan="2">
-                                 {{ showScoresOrString(teamMatch.match.home, teamMatch.match.away, 'vs') }}
-                              </td>
-                           </tr>
-                        </table>
-                     </td>
-                  </tr>
-                  <tr
-                     class="d-none d-sm-table-row"
-                     [ngClass]="{
-                        'table-success':
-                           isTeamMatchGuessed(teamMatch, teamParticipants[0].team_id) &&
-                           !isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id),
-                        'table-danger': isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id)
-                     }"
-                  >
-                     <td class="text-center">
-                        <small class="text-muted text-capitalize">{{ teamMatch.match.started_at | time: 'DD MMMM HH:mm' }}</small>
-                        <small *ngIf="matchHasPrediction(teamMatch)" class="text-muted">
-                           / Прогноз зроблено
-                           {{ getPredictionDetails(teamMatch, teamParticipants[0].team_id).predicted_at | time: 'YYYY-MM-DD HH:mm' }}
-                        </small>
-                     </td>
-                  </tr>
+                  <tbody>
+                     <tr
+                        [ngClass]="{
+                           'table-success':
+                              isTeamMatchGuessed(teamMatch, teamParticipants[0].team_id) &&
+                              !isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id),
+                           'table-danger': isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id)
+                        }"
+                     >
+                        <td class="text-center">
+                           <table class="table table-bordered table-sm mb-0">
+                              <tbody>
+                                 <tr
+                                    [ngClass]="{
+                                       'table-success':
+                                          isTeamMatchGuessed(teamMatch, teamParticipants[0].team_id) &&
+                                          !isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id),
+                                       'table-danger': isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id)
+                                    }"
+                                 >
+                                    <td class="d-none d-lg-table-cell">{{ teamMatch.match.club_home.title }}</td>
+                                    <td>
+                                       <app-club-logo [club]="teamMatch.match.club_home"></app-club-logo>
+                                    </td>
+                                    <td class="d-none d-sm-table-cell">
+                                       {{ showScoresOrString(teamMatch.match.home, teamMatch.match.away, 'vs') }}
+                                    </td>
+                                    <td>
+                                       <app-club-logo [club]="teamMatch.match.club_away"></app-club-logo>
+                                    </td>
+                                    <td class="d-none d-lg-table-cell">{{ teamMatch.match.club_away.title }}</td>
+                                 </tr>
+                                 <tr
+                                    class="d-sm-none"
+                                    [ngClass]="{
+                                       'table-success':
+                                          isTeamMatchGuessed(teamMatch, teamParticipants[0].team_id) &&
+                                          !isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id),
+                                       'table-danger': isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id)
+                                    }"
+                                 >
+                                    <td colspan="2">
+                                       {{ showScoresOrString(teamMatch.match.home, teamMatch.match.away, 'vs') }}
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </td>
+                     </tr>
+                     <tr
+                        class="d-none d-sm-table-row"
+                        [ngClass]="{
+                           'table-success':
+                              isTeamMatchGuessed(teamMatch, teamParticipants[0].team_id) &&
+                              !isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id),
+                           'table-danger': isTeamMatchBlocked(teamMatch, teamParticipants[0].team_id)
+                        }"
+                     >
+                        <td class="text-center">
+                           <small class="text-muted text-capitalize">{{ teamMatch.match.started_at | time: 'DD MMMM HH:mm' }}</small>
+                           <small *ngIf="matchHasPrediction(teamMatch)" class="text-muted">
+                              / Прогноз зроблено
+                              {{ getPredictionDetails(teamMatch, teamParticipants[0].team_id).predicted_at | time: 'YYYY-MM-DD HH:mm' }}
+                           </small>
+                        </td>
+                     </tr>
+                  </tbody>
                </table>
             </td>
             <td class="align-middle text-center">
@@ -106,7 +110,7 @@
                >
                </app-user-logo>
                <form [hidden]="!isCaptain || !teamMatch.is_predictable" #teamPredictorForm="ngForm" novalidate>
-                  <div class="form-group mb-0">
+                  <div class="mb-0">
                      <select
                         name="user_id"
                         class="form-control"
@@ -201,8 +205,8 @@
 <h4 [hidden]="!teamParticipants || !teamTeamMatches">Воротар</h4>
 <div *ngIf="teamParticipants && teamTeamMatches" class="card shadow">
    <form #teamGoalkeeperForm="ngForm" novalidate class="p-2">
-      <div class="form-group" [class.form-group-invalid-custom]="goalkeeper_id.errors?.required && goalkeeper_id.touched">
-         <label class="form-control-label" for="goalkeeper_id"><strong>Воротар:</strong></label>
+      <div class="mb-3" [class.form-group-invalid-custom]="goalkeeper_id.errors?.required && goalkeeper_id.touched">
+         <label class="form-control-label form-label" for="goalkeeper_id"><strong>Воротар:</strong></label>
          <select
             name="goalkeeper_id"
             id="goalkeeper_id"
