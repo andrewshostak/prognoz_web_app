@@ -60,9 +60,7 @@ export class TeamPredictionFormComponent implements OnInit {
          response => {
             this.spinnerButton = false;
             this.teamPredictionUpdated.emit({ teamPredictionId: this.teamPrediction.id, teamPrediction: response });
-            const message = `прогноз
-                     ${this.teamPredictionUpdateForm.value.home}:${this.teamPredictionUpdateForm.value.away} на матч<br>
-                     ${this.teamPrediction.team_match.match.club_home.title} - ${this.teamPrediction.team_match.match.club_away.title}`;
+            const message = `прогноз ${this.teamPredictionUpdateForm.value.home}:${this.teamPredictionUpdateForm.value.away} на матч ${this.teamPrediction.team_match.match.club_home.title} - ${this.teamPrediction.team_match.match.club_away.title}`;
             this.notificationsService.success('Збережено', message);
          },
          error => {
