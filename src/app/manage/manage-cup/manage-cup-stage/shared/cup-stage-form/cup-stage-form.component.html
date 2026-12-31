@@ -4,7 +4,7 @@
          <div class="col-12 col-md-6 col-lg-4 offset-0 offset-lg-2">
             <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('competition_id'))">
                <label for="competition_id" class="fw-bold form-label">Змагання:</label>
-               <select id="competition_id" class="form-control" formControlName="competition_id">
+               <select id="competition_id" class="form-select" formControlName="competition_id">
                   <option *ngFor="let competition of competitions" [value]="competition.id">{{ competition.title }}</option>
                </select>
                <div [hidden]="!showFormErrorMessage(cupStageForm.get('competition_id'), 'required')" class="error-message">
@@ -99,7 +99,7 @@
          <div class="col-12 col-md-6 col-lg-4 offset-0 offset-lg-2">
             <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('relegation_to_competition_id'))">
                <label for="relegation_to_competition_id" class="fw-bold form-label">Змагання для вилетівших зі стадії:</label>
-               <select id="relegation_to_competition_id" class="form-control" formControlName="relegation_to_competition_id">
+               <select id="relegation_to_competition_id" class="form-select" formControlName="relegation_to_competition_id">
                   <option [ngValue]="null">Немає</option>
                   <option *ngFor="let competition of competitions" [value]="competition.id">{{ competition.title }}</option>
                </select>
@@ -125,7 +125,7 @@
                   <div class="col d-flex align-items-center justify-content-end">{{ i + 1 }}.</div>
                   <div class="col-9">
                      <div class="mb-0" [class.form-group-invalid]="showFormInvalidClass(cupMatchFormGroup.get('id'))">
-                        <select id="id" class="form-control" formControlName="id">
+                        <select id="id" class="form-select" formControlName="id">
                            <option *ngFor="let cupMatch of cupMatches" [value]="cupMatch.id">
                               {{ cupMatch.match.club_home.title }} - {{ cupMatch.match.club_away.title }}
                            </option>

@@ -5,7 +5,7 @@
          <div class="col-12 col-md-6" [ngClass]="teamTeamMatchForm.get('group_number') ? 'col-lg-3' : 'col-lg-4'">
             <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(teamTeamMatchForm.get('team_stage_id'))">
                <label for="team_stage_id" class="fw-bold form-label">Стадія:</label>
-               <select id="team_stage_id" class="form-control" formControlName="team_stage_id">
+               <select id="team_stage_id" class="form-select" formControlName="team_stage_id">
                   <option *ngFor="let teamStage of teamStages" [ngValue]="teamStage.id">
                      {{ teamStage.title }} ({{ teamStage.competition.title }})
                   </option>

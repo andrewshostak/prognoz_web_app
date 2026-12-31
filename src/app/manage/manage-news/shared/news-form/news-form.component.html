@@ -21,7 +21,7 @@
                <div class="col-12 col-md-4">
                   <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(newsForm.get('tournament_id'))">
                      <label class="fw-bold form-label" for="tournament_id">Категорія:</label>
-                     <select id="tournament_id" class="form-control" formControlName="tournament_id">
+                     <select id="tournament_id" class="form-select" formControlName="tournament_id">
                         <option [ngValue]="null">Інше</option>
                         <option value="1">Чемпіонат</option>
                         <option value="2">Кубок</option>

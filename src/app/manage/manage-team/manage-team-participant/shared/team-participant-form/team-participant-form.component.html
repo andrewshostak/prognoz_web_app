@@ -8,7 +8,7 @@
                [class.form-group-invalid]="showFormInvalidClass(teamParticipantForm.get('competition_id'))"
             >
                <label for="competition_id" class="fw-bold form-label">Змагання:</label>
-               <select id="competition_id" class="form-control" formControlName="competition_id">
+               <select id="competition_id" class="form-select" formControlName="competition_id">
                   <option *ngFor="let competition of competitions" [value]="competition.id">{{ competition.title }}</option>
                </select>
                <div [hidden]="!showFormErrorMessage(teamParticipantForm.get('competition_id'), 'required')" class="error-message">

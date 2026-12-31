@@ -13,7 +13,7 @@
                   </ng-container>
                   Стадія
                </label>
-               <select id="cup_stage_id" class="form-control" formControlName="cup_stage_id">
+               <select id="cup_stage_id" class="form-select" formControlName="cup_stage_id">
                   <option *ngFor="let cupStage of cupStages" [value]="cupStage.id">
                      {{ cupStage.title }} ({{ cupStage.competition.title }})
                   </option>

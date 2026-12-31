@@ -11,7 +11,7 @@
          [class.form-group-invalid]="showFormInvalidClass(teamForm.get('id'))"
       >
          <label for="id" class="fw-bold form-label">Команда:</label>
-         <select id="id" formControlName="id" class="form-control">
+         <select id="id" formControlName="id" class="form-select">
             <option *ngFor="let team of teams" [value]="team.id" [disabled]="team.stated || team.confirmed">
                {{ team.name }} {{ team.stated || team.confirmed ? '(не дозволено заявити цю команду)' : '' }}
             </option>

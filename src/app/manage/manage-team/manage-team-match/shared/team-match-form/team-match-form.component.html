@@ -27,7 +27,7 @@
                   <div class="col d-flex align-items-center justify-content-end">{{ i + 1 }}.</div>
                   <div class="col-9">
                      <div class="mb-0" [class.form-group-invalid]="showFormInvalidClass(teamStageFormGroup.get('id'))">
-                        <select id="id" class="form-control" formControlName="id">
+                        <select id="id" class="form-select" formControlName="id">
                            <option *ngFor="let teamStage of teamStages" [value]="teamStage.id">
                               {{ teamStage.title }} ({{ teamStage.round }}) | {{ teamStage.competition?.title }}
                            </option>
