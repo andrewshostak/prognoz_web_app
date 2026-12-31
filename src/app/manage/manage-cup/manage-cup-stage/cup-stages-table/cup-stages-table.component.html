@@ -2,7 +2,7 @@
 <table *ngIf="cupStages" class="d-none d-lg-table table table-dark table-striped table-hover table-bordered">
    <thead>
       <tr>
-         <th scope="col" class="text-center text-muted">ID</th>
+         <th scope="col" class="text-center"><span class="opacity-75">ID</span></th>
          <th scope="col">Назва</th>
          <th scope="col">Тип</th>
          <th scope="col" class="text-center">Раунд</th>
@@ -13,10 +13,10 @@
    </thead>
    <tbody>
       <tr *ngFor="let cupStage of cupStages">
-         <th scope="row" class="align-middle text-muted">{{ cupStage.id }}</th>
+         <th scope="row" class="align-middle"><span class="opacity-75">{{ cupStage.id }}</span></th>
          <td class="fw-bold align-middle">{{ cupStage.title }}</td>
-         <td class="align-middle text-muted">
-            {{ cupStage.cup_stage_type.title }}
+         <td class="align-middle">
+            <span class="opacity-75">{{ cupStage.cup_stage_type.title }}</span>
             <ng-container [ngTemplateOutlet]="relegation" [ngTemplateOutletContext]="{ relegationCompetitionID: cupStage.relegation_to_competition_id }"></ng-container>
          </td>
          <td class="align-middle text-center">{{ cupStage.round }}</td>
@@ -33,7 +33,7 @@
 <table *ngIf="cupStages" class="d-none d-md-table d-lg-none table table-dark table-striped table-hover table-bordered">
    <thead>
       <tr>
-         <th scope="col" class="text-center text-muted">ID</th>
+         <th scope="col" class="text-center"><span class="opacity-75">ID</span></th>
          <th scope="col" class="text-center">
             <table align="center" class="table-sm">
                <tr>
@@ -51,7 +51,7 @@
    </thead>
    <tbody>
       <tr *ngFor="let cupStage of cupStages">
-         <th scope="row" class="align-middle text-muted">{{ cupStage.id }}</th>
+         <th scope="row" class="align-middle"><span class="opacity-75">{{ cupStage.id }}</span></th>
          <td class="align-middle text-center">
             <table align="center" class="table-sm">
                <tr>
@@ -78,7 +78,7 @@
 <table *ngIf="cupStages" class="d-none d-sm-table d-md-none table table-sm table-dark table-striped table-hover table-bordered">
    <thead>
       <tr>
-         <th scope="col" class="text-center text-muted">ID</th>
+         <th scope="col" class="text-center"><span class="opacity-75">ID</span></th>
          <th scope="col" class="text-center">
             <table align="center" class="table-sm">
                <tr>
@@ -98,7 +98,7 @@
    </thead>
    <tbody>
       <tr *ngFor="let cupStage of cupStages">
-         <th scope="row" class="text-center align-middle text-muted">{{ cupStage.id }}</th>
+         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ cupStage.id }}</span></th>
          <td class="text-center align-middle">
             <table align="center" class="table-sm">
                <tr>
@@ -149,8 +149,8 @@
                   </td>
                </tr>
                <tr>
-                  <td class="text-muted text-center" colspan="2">
-                     ID: <strong>{{ cupStage.id }}</strong>
+                  <td class="text-center" colspan="2">
+                     <span class="opacity-75">ID: <strong>{{ cupStage.id }}</strong></span>
                   </td>
                </tr>
             </table>
@@ -208,7 +208,7 @@
                      </td>
                   </tr>
                </table>
-               <span *ngSwitchCase="cupStageStates.Ended" class="text-muted">{{ cupStage.updated_at | time: 'fromNow' }}</span>
+               <span *ngSwitchCase="cupStageStates.Ended" class="opacity-75">{{ cupStage.updated_at | time: 'fromNow' }}</span>
             </ng-container>
          </td>
       </tr>
@@ -216,7 +216,7 @@
 </table>
 <ng-template #stageState let-state="state">
    <div [ngSwitch]="state">
-      <strong *ngSwitchCase="cupStageStates.Ended" class="text-muted">Завершений</strong>
+      <strong *ngSwitchCase="cupStageStates.Ended" class="opacity-75">Завершений</strong>
       <strong *ngSwitchCase="cupStageStates.Active" class="text-success">Активний</strong>
       <strong *ngSwitchCase="cupStageStates.NotStarted" class="text-info">Не початий</strong>
    </div>
@@ -274,7 +274,7 @@
             </td>
          </tr>
       </table>
-      <span *ngSwitchCase="cupStageStates.Ended" class="text-muted">{{ cupStage.updated_at | time: 'fromNow' }}</span>
+      <span *ngSwitchCase="cupStageStates.Ended" class="opacity-75">{{ cupStage.updated_at | time: 'fromNow' }}</span>
    </ng-container>
 </ng-template>
 <app-pagination

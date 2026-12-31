@@ -56,7 +56,7 @@
          <td>
             <span class="text-nowrap">{{ teamParticipant.created_at | time: 'YYYY-MM-DD HH:mm' }}</span>
             <br />
-            <span class="text-nowrap text-muted">{{ teamParticipant.updated_at | time: 'fromNow' }}</span>
+            <span class="text-nowrap opacity-75">{{ teamParticipant.updated_at | time: 'fromNow' }}</span>
          </td>
          <td class="text-center align-middle">
             <app-true-false-icons [value]="teamParticipant.ended"></app-true-false-icons>
@@ -138,7 +138,7 @@
                   <td class="text-nowrap">{{ teamParticipant.created_at | time: 'YYYY-MM-DD HH:mm' }}</td>
                </tr>
                <tr>
-                  <td class="text-nowrap text-muted">{{ teamParticipant.updated_at | time: 'fromNow' }}</td>
+                  <td class="text-nowrap"><span class="opacity-75">{{ teamParticipant.updated_at | time: 'fromNow' }}</span></td>
                </tr>
             </table>
          </td>
@@ -226,7 +226,7 @@
                </tr>
                <tr>
                   <td colspan="3">
-                     <small class="text-muted">{{ teamParticipant.competition.title }}</small>
+                     <small class="opacity-75">{{ teamParticipant.competition.title }}</small>
                   </td>
                </tr>
             </table>
@@ -237,7 +237,7 @@
                   <td colspan="2" class="text-nowrap">{{ teamParticipant.created_at | time: 'YYYY-MM-DD HH:mm' }}</td>
                </tr>
                <tr>
-                  <td colspan="2" class="text-nowrap text-muted">{{ teamParticipant.updated_at | time: 'fromNow' }}</td>
+                  <td colspan="2" class="text-nowrap"><span class="opacity-75">{{ teamParticipant.updated_at | time: 'fromNow' }}</span></td>
                </tr>
                <tr>
                   <td class="text-center"><app-true-false-icons [value]="teamParticipant.confirmed"></app-true-false-icons></td>
@@ -297,7 +297,7 @@
                </tr>
                <tr>
                   <td colspan="2">
-                     <small class="text-muted">{{ teamParticipant.competition.title }}</small>
+                     <small class="opacity-75">{{ teamParticipant.competition.title }}</small>
                   </td>
                </tr>
                <tr>
@@ -316,8 +316,8 @@
                </tr>
                <tr>
                   <td><small>Змінено:</small></td>
-                  <td class="text-nowrap text-muted text-end">
-                     <small>{{ teamParticipant.updated_at | time: 'fromNow' }}</small>
+                  <td class="text-nowrap text-end">
+                     <small class="opacity-75">{{ teamParticipant.updated_at | time: 'fromNow' }}</small>
                   </td>
                </tr>
             </table>

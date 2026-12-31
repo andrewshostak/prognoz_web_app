@@ -11,7 +11,7 @@
    </thead>
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
-         <th scope="row" class="text-center align-middle text-muted">{{ teamTeamMatch.id }}</th>
+         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamTeamMatch.id }}</span></th>
          <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
@@ -22,7 +22,7 @@
                </tr>
                <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.home_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.home_dc_sum }}</small>
                   </td>
                   <td>({{ teamTeamMatch.home_points }})</td>
                   <td>
@@ -45,7 +45,7 @@
                   </td>
                   <td>({{ teamTeamMatch.away_points }})</td>
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.away_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.away_dc_sum }}</small>
                   </td>
                </tr>
             </table>
@@ -73,7 +73,7 @@
                </button>
             </div>
             <div>
-               <span class="text-muted">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
+               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
             </div>
          </td>
       </tr>
@@ -99,7 +99,7 @@
    </thead>
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
-         <th scope="row" class="text-center align-middle text-muted">{{ teamTeamMatch.id }}</th>
+         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamTeamMatch.id }}</span></th>
          <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
@@ -110,7 +110,7 @@
                </tr>
                <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.home_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.home_dc_sum }}</small>
                   </td>
                   <td>({{ teamTeamMatch.home_points }})</td>
                   <td>
@@ -133,7 +133,7 @@
                   </td>
                   <td>({{ teamTeamMatch.away_points }})</td>
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.away_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.away_dc_sum }}</small>
                   </td>
                </tr>
             </table>
@@ -161,7 +161,7 @@
                </button>
             </div>
             <div>
-               <span class="text-muted">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
+               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
             </div>
          </td>
       </tr>
@@ -187,7 +187,7 @@
    </thead>
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
-         <th scope="row" class="text-center align-middle text-muted">{{ teamTeamMatch.id }}</th>
+         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamTeamMatch.id }}</span></th>
          <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
@@ -198,7 +198,7 @@
                </tr>
                <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.home_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.home_dc_sum }}</small>
                   </td>
                   <td>({{ teamTeamMatch.home_points }})</td>
                   <td>
@@ -221,7 +221,7 @@
                   </td>
                   <td>({{ teamTeamMatch.away_points }})</td>
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.away_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.away_dc_sum }}</small>
                   </td>
                </tr>
             </table>
@@ -249,7 +249,7 @@
                </button>
             </div>
             <div>
-               <span class="text-muted">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
+               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
             </div>
          </td>
       </tr>
@@ -261,10 +261,10 @@
          <td>
             <table class="table-sm mb-0 table-borderless w-100" align="center">
                <tr>
-                  <td colspan="3" class="text-muted">
-                     ID: <strong>{{ teamTeamMatch.id }}</strong>
+                  <td colspan="3">
+                     <span class="opacity-75">ID: <strong>{{ teamTeamMatch.id }}</strong></span>
                   </td>
-                  <td colspan="3" class="text-end"><span class="text-muted">Стадія:</span> {{ teamTeamMatch.team_stage.title }}</td>
+                  <td colspan="3" class="text-end"><span class="opacity-75">Стадія:</span> {{ teamTeamMatch.team_stage.title }}</td>
                </tr>
                <tr>
                   <td colspan="3" class="text-end">
@@ -284,7 +284,7 @@
                </tr>
                <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.home_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.home_dc_sum }}</small>
                   </td>
                   <td>({{ teamTeamMatch.home_points }})</td>
                   <td>
@@ -295,12 +295,12 @@
                   </td>
                   <td>({{ teamTeamMatch.away_points }})</td>
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.away_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.away_dc_sum }}</small>
                   </td>
                </tr>
                <tr class="text-end">
-                  <td colspan="3" class="text-muted text-start">
-                     <small> Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }} </small>
+                  <td colspan="3" class="text-start">
+                     <small class="opacity-75"> Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }} </small>
                   </td>
                   <td colspan="3" class="text-end">
                      <ng-container
@@ -343,6 +343,6 @@
    <ng-container [ngSwitch]="teamTeamMatch.state">
       <strong *ngSwitchCase="teamTeamMatchStates.NotStarted" class="text-info text-nowrap">Не початий</strong>
       <strong *ngSwitchCase="teamTeamMatchStates.Active" class="text-success">Активний</strong>
-      <strong *ngSwitchCase="teamTeamMatchStates.Ended" class="text-muted">Завершений</strong>
+      <strong *ngSwitchCase="teamTeamMatchStates.Ended" class="opacity-75">Завершений</strong>
    </ng-container>
 </ng-template>

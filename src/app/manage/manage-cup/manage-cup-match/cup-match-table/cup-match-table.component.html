@@ -68,7 +68,7 @@
                   </td>
                </tr>
                <tr>
-                  <td class="text-muted">{{ cupMatch.updated_at | time: 'fromNow' }}</td>
+                  <td><span class="opacity-75">{{ cupMatch.updated_at | time: 'fromNow' }}</span></td>
                </tr>
             </table>
          </td>
@@ -111,7 +111,9 @@
                   </td>
                </tr>
                <tr>
-                  <td colspan="4" class="text-center text-nowrap align-middle text-muted">{{ cupMatch.updated_at | time: 'fromNow' }}</td>
+                  <td colspan="4" class="text-center text-nowrap align-middle">
+                     <span class="opacity-75">{{ cupMatch.updated_at | time: 'fromNow' }}</span>
+                  </td>
                </tr>
             </table>
          </td>
@@ -193,7 +195,9 @@
                   </td>
                </tr>
                <tr>
-                  <td colspan="4" class="text-center text-nowrap align-middle text-muted">{{ cupMatch.updated_at | time: 'fromNow' }}</td>
+                  <td colspan="4" class="text-center text-nowrap align-middle">
+                     <span class="opacity-75">{{ cupMatch.updated_at | time: 'fromNow' }}</span>
+                  </td>
                </tr>
             </table>
          </td>
@@ -281,8 +285,8 @@
                            </td>
                         </tr>
                         <tr>
-                           <td colspan="4" class="text-center text-nowrap align-middle text-muted">
-                              {{ cupMatch.updated_at | time: 'fromNow' }}
+                           <td colspan="4" class="text-center text-nowrap align-middle">
+                              <span class="opacity-75">{{ cupMatch.updated_at | time: 'fromNow' }}</span>
                            </td>
                         </tr>
                      </table>

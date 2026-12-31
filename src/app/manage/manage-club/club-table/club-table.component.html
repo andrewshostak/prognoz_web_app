@@ -44,11 +44,11 @@
                {{ club.parent.title }}
             </ng-container>
          </td>
-         <td class="text-muted align-middle">
-            {{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}
+         <td class="align-middle">
+            <span class="opacity-75">{{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}</span>
          </td>
-         <td class="text-muted align-middle">
-            {{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}
+         <td class="align-middle">
+            <span class="opacity-75">{{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}</span>
          </td>
          <td class="text-center align-middle">
             <a routerLink="/manage/clubs/{{ club.id }}/edit" type="button" class="btn btn-sm btn-outline-warning">
@@ -104,13 +104,13 @@
                {{ club.parent.title }}
             </ng-container>
          </td>
-         <td class="text-muted align-middle">
+         <td class="align-middle">
             <table class="table-sm">
                <tr>
-                  <td class="text-nowrap">{{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}</td>
+                  <td class="text-nowrap"><span class="opacity-75">{{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}</span></td>
                </tr>
                <tr>
-                  <td class="text-nowrap">{{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}</td>
+                  <td class="text-nowrap"><span class="opacity-75">{{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}</span></td>
                </tr>
             </table>
          </td>
@@ -174,13 +174,13 @@
                </tr>
             </table>
          </td>
-         <td class="text-muted align-middle">
+         <td class="align-middle">
             <table class="table-sm" align="center">
                <tr>
-                  <td class="text-nowrap">{{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}</td>
+                  <td class="text-nowrap"><span class="opacity-75">{{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}</span></td>
                </tr>
                <tr>
-                  <td class="text-nowrap">{{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}</td>
+                  <td class="text-nowrap"><span class="opacity-75">{{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}</span></td>
                </tr>
             </table>
          </td>
@@ -234,12 +234,12 @@
                </tr>
                <tr>
                   <td class="text-nowrap">
-                     С: <span class="text-muted">{{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}</span>
+                     С: <span class="opacity-75">{{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}</span>
                   </td>
                </tr>
                <tr>
                   <td class="text-nowrap">
-                     З: <span class="text-muted">{{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}</span>
+                     З: <span class="opacity-75">{{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}</span>
                   </td>
                </tr>
             </table>

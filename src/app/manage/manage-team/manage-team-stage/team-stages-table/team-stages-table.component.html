@@ -13,7 +13,7 @@
    </thead>
    <tbody>
       <tr *ngFor="let teamStage of teamStages">
-         <th scope="row" class="text-center align-middle text-muted">{{ teamStage.id }}</th>
+         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamStage.id }}</span></th>
          <td class="text-center align-middle">
             <strong>{{ teamStage.title }}</strong>
          </td>
@@ -61,7 +61,7 @@
                      </td>
                   </tr>
                </table>
-               <span *ngSwitchCase="teamStageTypes.Ended" class="text-muted">{{ teamStage.updated_at | time: 'fromNow' }}</span>
+               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time: 'fromNow' }}</span>
             </ng-container>
          </td>
       </tr>
@@ -88,7 +88,7 @@
    </thead>
    <tbody>
       <tr *ngFor="let teamStage of teamStages">
-         <th scope="row" class="text-center align-middle text-muted">{{ teamStage.id }}</th>
+         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamStage.id }}</span></th>
          <td class="text-center align-middle">
             <table align="center" class="table-sm">
                <tr>
@@ -144,7 +144,7 @@
                      </td>
                   </tr>
                </table>
-               <span *ngSwitchCase="teamStageTypes.Ended" class="text-muted">{{ teamStage.updated_at | time: 'fromNow' }}</span>
+               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time: 'fromNow' }}</span>
             </ng-container>
          </td>
       </tr>
@@ -173,7 +173,7 @@
    </thead>
    <tbody>
       <tr *ngFor="let teamStage of teamStages">
-         <th scope="row" class="text-center align-middle text-muted">{{ teamStage.id }}</th>
+         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamStage.id }}</span></th>
          <td class="text-center align-middle">
             <table align="center" class="table-sm">
                <tr>
@@ -233,7 +233,7 @@
                      </td>
                   </tr>
                </table>
-               <span *ngSwitchCase="teamStageTypes.Ended" class="text-muted">{{ teamStage.updated_at | time: 'fromNow' }}</span>
+               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time: 'fromNow' }}</span>
             </ng-container>
          </td>
       </tr>
@@ -262,8 +262,8 @@
                   </td>
                </tr>
                <tr>
-                  <td class="text-muted text-center" colspan="2">
-                     ID: <strong>{{ teamStage.id }}</strong>
+                  <td class="text-center" colspan="2">
+                     <span class="opacity-75">ID: <strong>{{ teamStage.id }}</strong></span>
                   </td>
                </tr>
             </table>
@@ -310,7 +310,7 @@
                      </td>
                   </tr>
                </table>
-               <span *ngSwitchCase="teamStageTypes.Ended" class="text-muted">{{ teamStage.updated_at | time: 'fromNow' }}</span>
+               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time: 'fromNow' }}</span>
             </ng-container>
          </td>
       </tr>
@@ -325,7 +325,7 @@
 ></app-pagination>
 <ng-template #stageState let-state="state">
    <div [ngSwitch]="state">
-      <strong *ngSwitchCase="teamStageTypes.Ended" class="text-muted">Завершений</strong>
+      <strong *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">Завершений</strong>
       <strong *ngSwitchCase="teamStageTypes.Active" class="text-success">Активний</strong>
       <strong *ngSwitchCase="teamStageTypes.NotStarted" class="text-info">Не початий</strong>
    </div>

@@ -18,7 +18,7 @@
       <tr *ngFor="let championshipMatch of championshipMatches">
          <th scope="row" class="text-center">
             {{ championshipMatch.id }}<br />
-            <span title="Номер в змаганні" class="text-muted">{{ championshipMatch.number_in_competition }}</span>
+            <span title="Номер в змаганні" class="opacity-75">{{ championshipMatch.number_in_competition }}</span>
          </th>
          <td class="text-end align-middle">{{ championshipMatch.match.club_home.title }}</td>
          <td class="align-middle">
@@ -33,7 +33,7 @@
          <td class="align-middle text-center">{{ championshipMatch.predicts }}</td>
          <td class="align-middle text-center">{{ championshipMatch.points }}</td>
          <td class="align-middle">{{ championshipMatch.dc }}</td>
-         <td class="text-muted align-middle">{{ championshipMatch.updated_at | time: 'fromNow' }}</td>
+         <td class="align-middle"><span class="opacity-75">{{ championshipMatch.updated_at | time: 'fromNow' }}</span></td>
          <td class="text-nowrap text-center align-middle">
             <a
                [hidden]="championshipMatch.match.state === matchStates.Ended"
@@ -63,7 +63,7 @@
          <th scope="col" title="Результат" class="align-middle">Рез</th>
          <th scope="col">
             Час Початку<br />
-            <span class="text-muted">Змінено</span>
+            <span class="opacity-75">Змінено</span>
          </th>
          <th scope="col" class="align-middle" title="К-ть Прогнозів">П</th>
          <th scope="col" class="align-middle" title="К-ть Очок">О</th>
@@ -75,7 +75,7 @@
       <tr *ngFor="let championshipMatch of championshipMatches">
          <th scope="row" class="text-center">
             {{ championshipMatch.id }}<br />
-            <span class="text-muted">{{ championshipMatch.number_in_competition }}</span>
+            <span class="opacity-75">{{ championshipMatch.number_in_competition }}</span>
          </th>
          <td class="text-uppercase text-end align-middle fw-bold">
             {{ championshipMatch.match.club_home.title | slice: 0:3 }}
@@ -90,7 +90,7 @@
          <td class="text-nowrap text-center align-middle">{{ championshipMatch.match.home }}:{{ championshipMatch.match.away }}</td>
          <td class="text-nowrap">
             {{ championshipMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}<br />
-            <span class="text-muted">{{ championshipMatch.updated_at | time: 'fromNow' }}</span>
+            <span class="opacity-75">{{ championshipMatch.updated_at | time: 'fromNow' }}</span>
          </td>
          <td class="text-center align-middle">{{ championshipMatch.predicts }}</td>
          <td class="text-center align-middle">{{ championshipMatch.points }}</td>
@@ -128,7 +128,7 @@
       <tr *ngFor="let championshipMatch of championshipMatches">
          <th scope="row" class="align-middle text-center">
             {{ championshipMatch.id }}<br />
-            <span class="text-muted">{{ championshipMatch.number_in_competition }}</span>
+            <span class="opacity-75">{{ championshipMatch.number_in_competition }}</span>
          </th>
          <td>
             <table align="center" class="table-sm">
@@ -150,7 +150,7 @@
          <td>
             <table align="center" class="table-sm">
                <tr>
-                  <td class="text-muted">{{ championshipMatch.updated_at | time: 'fromNow' }}</td>
+                  <td><span class="opacity-75">{{ championshipMatch.updated_at | time: 'fromNow' }}</span></td>
                </tr>
                <tr>
                   <td class="text-center fw-bold">{{ championshipMatch.match.home }} : {{ championshipMatch.match.away }}</td>
@@ -193,7 +193,7 @@
             <table align="center" class="table-sm">
                <tr>
                   <td colspan="2" class="fw-bold">{{ championshipMatch.id }}</td>
-                  <td colspan="2" class="text-muted">{{ championshipMatch.number_in_competition }}</td>
+                  <td colspan="2"><span class="opacity-75">{{ championshipMatch.number_in_competition }}</span></td>
                </tr>
                <tr>
                   <td colspan="4">{{ championshipMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}</td>
@@ -209,7 +209,7 @@
                   <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_away.title | slice: 0:3 }}</td>
                </tr>
                <tr>
-                  <td colspan="4" class="text-muted">{{ championshipMatch.updated_at | time: 'fromNow' }}</td>
+                  <td colspan="4"><span class="opacity-75">{{ championshipMatch.updated_at | time: 'fromNow' }}</span></td>
                </tr>
             </table>
          </td>
