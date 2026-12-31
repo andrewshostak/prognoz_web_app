@@ -21,7 +21,7 @@
          <tr
             *ngFor="let cupApplication of cupApplicationsView; let i = index"
             [ngClass]="{
-               'table-secondary text-muted': cupApplication.state === cupApplicationState.Terminated,
+               'text-muted': cupApplication.state === cupApplicationState.Terminated,
                'fw-bold': cupApplication.state === cupApplicationState.Active
             }"
          >
@@ -105,7 +105,7 @@
          <tr
             *ngFor="let cupApplication of cupApplicationsView; let i = index"
             [ngClass]="{
-               'table-secondary text-muted': cupApplication.state === cupApplicationState.Terminated,
+               'text-muted': cupApplication.state === cupApplicationState.Terminated,
                'fw-bold': cupApplication.state === cupApplicationState.Active
             }"
          >
