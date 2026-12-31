@@ -58,7 +58,7 @@
                   </td>
                </tr>
                <tr>
-                  <td class="text-center" [ngClass]="{ 'font-weight-bold': teamTeamMatch.home_team_goalkeeper_id }">
+                  <td class="text-center" [ngClass]="{ 'fw-bold': teamTeamMatch.home_team_goalkeeper_id }">
                      <div *ngIf="teamTeamMatch.home_team_goalkeeper_id" class="d-none d-lg-inline">
                         <!-- check if goalkeeper info is present  -->
                         <app-user-logo [user]="teamTeamMatch.home_team_goalkeeper"></app-user-logo>
@@ -66,7 +66,7 @@
                      {{ teamTeamMatch.home_team_goalkeeper_id ? teamTeamMatch.home_team_goalkeeper.name : '-' }}
                   </td>
                   <td class="text-center text-muted align-middle"><small>Воротар</small></td>
-                  <td class="text-center" [ngClass]="{ 'font-weight-bold': teamTeamMatch.home_team_goalkeeper_id }">
+                  <td class="text-center" [ngClass]="{ 'fw-bold': teamTeamMatch.home_team_goalkeeper_id }">
                      {{ teamTeamMatch.away_team_goalkeeper_id ? teamTeamMatch.away_team_goalkeeper.name : '-' }}
                      <div *ngIf="teamTeamMatch.away_team_goalkeeper" class="d-none d-lg-inline">
                         <app-user-logo [user]="teamTeamMatch.away_team_goalkeeper"></app-user-logo>

@@ -21,7 +21,7 @@
                   <td colspan="4" class="text-nowrap">{{ match.started_at | time: 'YYYY-MM-DD HH:mm' }}</td>
                </tr>
                <tr>
-                  <td class="text-uppercase text-end d-table-cell d-lg-none font-weight-bold">
+                  <td class="text-uppercase text-end d-table-cell d-lg-none fw-bold">
                      {{ match.club_home.title | slice: 0:3 }}
                   </td>
                   <td class="text-center">
@@ -30,7 +30,7 @@
                   <td class="text-center">
                      <img class="small-image" [attr.src]="clubsLogosPath + '/' + match.club_away.image" />
                   </td>
-                  <td class="text-uppercase d-table-cell d-lg-none font-weight-bold">{{ match.club_away.title | slice: 0:3 }}</td>
+                  <td class="text-uppercase d-table-cell d-lg-none fw-bold">{{ match.club_away.title | slice: 0:3 }}</td>
                </tr>
                <tr class="d-table-row d-sm-none">
                   <td class="result-table-cell ps-1 pe-1">
@@ -111,7 +111,7 @@
       maxlength="2"
       [(ngModel)]="match.home"
       [disabled]="match.state === matchStates.Ended"
-      class="form-control form-control-sm font-weight-bold text-center result-input"
+      class="form-control form-control-sm fw-bold text-center result-input"
    />
 </ng-template>
 <ng-template #awayResultInput let-match="match">
@@ -122,7 +122,7 @@
       maxlength="2"
       [(ngModel)]="match.away"
       [disabled]="match.state === matchStates.Ended"
-      class="form-control form-control-sm font-weight-bold text-center result-input"
+      class="form-control form-control-sm fw-bold text-center result-input"
    />
 </ng-template>
 <ng-template #updateResultButton let-match="match">

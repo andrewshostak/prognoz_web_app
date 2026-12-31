@@ -14,7 +14,7 @@
    <tbody>
       <tr *ngFor="let cupStage of cupStages">
          <th scope="row" class="align-middle text-muted">{{ cupStage.id }}</th>
-         <td class="font-weight-bold align-middle">{{ cupStage.title }}</td>
+         <td class="fw-bold align-middle">{{ cupStage.title }}</td>
          <td class="align-middle text-muted">
             {{ cupStage.cup_stage_type.title }}
             <ng-container [ngTemplateOutlet]="relegation" [ngTemplateOutletContext]="{ relegationCompetitionID: cupStage.relegation_to_competition_id }"></ng-container>

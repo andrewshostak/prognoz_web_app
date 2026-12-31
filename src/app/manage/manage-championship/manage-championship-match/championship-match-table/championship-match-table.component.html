@@ -77,7 +77,7 @@
             {{ championshipMatch.id }}<br />
             <span class="text-muted">{{ championshipMatch.number_in_competition }}</span>
          </th>
-         <td class="text-uppercase text-end align-middle font-weight-bold">
+         <td class="text-uppercase text-end align-middle fw-bold">
             {{ championshipMatch.match.club_home.title | slice: 0:3 }}
          </td>
          <td class="text-center align-middle">
@@ -86,7 +86,7 @@
          <td class="text-center align-middle">
             <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_away.image" />
          </td>
-         <td class="text-uppercase align-middle font-weight-bold">{{ championshipMatch.match.club_away.title | slice: 0:3 }}</td>
+         <td class="text-uppercase align-middle fw-bold">{{ championshipMatch.match.club_away.title | slice: 0:3 }}</td>
          <td class="text-nowrap text-center align-middle">{{ championshipMatch.match.home }}:{{ championshipMatch.match.away }}</td>
          <td class="text-nowrap">
             {{ championshipMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}<br />
@@ -136,14 +136,14 @@
                   <td colspan="4">{{ championshipMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}</td>
                </tr>
                <tr>
-                  <td class="text-uppercase font-weight-bold">{{ championshipMatch.match.club_home.title | slice: 0:3 }}</td>
+                  <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_home.title | slice: 0:3 }}</td>
                   <td>
                      <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_home.image" />
                   </td>
                   <td>
                      <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_away.image" />
                   </td>
-                  <td class="text-uppercase font-weight-bold">{{ championshipMatch.match.club_away.title | slice: 0:3 }}</td>
+                  <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_away.title | slice: 0:3 }}</td>
                </tr>
             </table>
          </td>
@@ -153,7 +153,7 @@
                   <td class="text-muted">{{ championshipMatch.updated_at | time: 'fromNow' }}</td>
                </tr>
                <tr>
-                  <td class="text-center font-weight-bold">{{ championshipMatch.match.home }} : {{ championshipMatch.match.away }}</td>
+                  <td class="text-center fw-bold">{{ championshipMatch.match.home }} : {{ championshipMatch.match.away }}</td>
                </tr>
             </table>
          </td>
@@ -192,21 +192,21 @@
          <td>
             <table align="center" class="table-sm">
                <tr>
-                  <td colspan="2" class="font-weight-bold">{{ championshipMatch.id }}</td>
+                  <td colspan="2" class="fw-bold">{{ championshipMatch.id }}</td>
                   <td colspan="2" class="text-muted">{{ championshipMatch.number_in_competition }}</td>
                </tr>
                <tr>
                   <td colspan="4">{{ championshipMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}</td>
                </tr>
                <tr>
-                  <td class="text-uppercase font-weight-bold">{{ championshipMatch.match.club_home.title | slice: 0:3 }}</td>
+                  <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_home.title | slice: 0:3 }}</td>
                   <td>
                      <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_home.image" />
                   </td>
                   <td>
                      <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_away.image" />
                   </td>
-                  <td class="text-uppercase font-weight-bold">{{ championshipMatch.match.club_away.title | slice: 0:3 }}</td>
+                  <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_away.title | slice: 0:3 }}</td>
                </tr>
                <tr>
                   <td colspan="4" class="text-muted">{{ championshipMatch.updated_at | time: 'fromNow' }}</td>
@@ -244,7 +244,7 @@
                   <td>{{ championshipMatch.dc }}</td>
                </tr>
                <tr>
-                  <td class="text-center font-weight-bold">{{ championshipMatch.match.home }}:{{ championshipMatch.match.away }}</td>
+                  <td class="text-center fw-bold">{{ championshipMatch.match.home }}:{{ championshipMatch.match.away }}</td>
                </tr>
             </table>
          </td>

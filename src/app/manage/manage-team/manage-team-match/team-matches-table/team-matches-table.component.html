@@ -44,7 +44,7 @@
                </tr>
             </table>
          </td>
-         <td class="text-center text-nowrap align-middle font-weight-bold">{{ teamMatch.match.home }} : {{ teamMatch.match.away }}</td>
+         <td class="text-center text-nowrap align-middle fw-bold">{{ teamMatch.match.home }} : {{ teamMatch.match.away }}</td>
          <td class="text-center text-nowrap align-middle">{{ teamMatch.predictions }}</td>
          <td class="text-center align-middle" [ngClass]="{ 'text-danger': teamMatch.guessed === 0 }">{{ teamMatch.guessed }}</td>
          <td class="text-center align-middle" [ngClass]="{ 'text-danger': teamMatch.blocked === 0 }">{{ teamMatch.blocked }}</td>
@@ -109,7 +109,7 @@
                   </td>
                </tr>
                <tr>
-                  <td class="text-center text-uppercase font-weight-bold align-middle">
+                  <td class="text-center text-uppercase fw-bold align-middle">
                      {{ teamMatch.match.club_home.title | slice: 0:3 }}
                   </td>
                   <td class="text-center align-middle">
@@ -118,7 +118,7 @@
                   <td class="text-center align-middle">
                      <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_away.image" />
                   </td>
-                  <td class="text-center text-uppercase font-weight-bold align-middle">
+                  <td class="text-center text-uppercase fw-bold align-middle">
                      {{ teamMatch.match.club_away.title | slice: 0:3 }}
                   </td>
                </tr>
@@ -135,7 +135,7 @@
                </tr>
             </table>
          </td>
-         <td class="text-center text-nowrap align-middle font-weight-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
+         <td class="text-center text-nowrap align-middle fw-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
          <td class="text-center text-nowrap align-middle">
             <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table-sm">
                <tr>
@@ -181,7 +181,7 @@
             <table align="center">
                <tr>
                   <td colspan="4" class="text-center">
-                     ID: <span class="font-weight-bold">{{ teamMatch.id }}</span>
+                     ID: <span class="fw-bold">{{ teamMatch.id }}</span>
                   </td>
                </tr>
                <tr>
@@ -190,7 +190,7 @@
                   </td>
                </tr>
                <tr>
-                  <td class="text-center text-uppercase font-weight-bold align-middle">
+                  <td class="text-center text-uppercase fw-bold align-middle">
                      {{ teamMatch.match.club_home.title | slice: 0:3 }}
                   </td>
                   <td class="text-center align-middle">
@@ -199,7 +199,7 @@
                   <td class="text-center align-middle">
                      <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_away.image" />
                   </td>
-                  <td class="text-center text-uppercase font-weight-bold align-middle">
+                  <td class="text-center text-uppercase fw-bold align-middle">
                      {{ teamMatch.match.club_away.title | slice: 0:3 }}
                   </td>
                </tr>
@@ -219,7 +219,7 @@
          <td class="align-middle">
             <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table-sm">
                <tr>
-                  <td colspan="3" class="text-center font-weight-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
+                  <td colspan="3" class="text-center fw-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
                </tr>
                <tr>
                   <td class="text-center">{{ teamMatch.predictions }}</td>
@@ -268,7 +268,7 @@
                      <table align="center">
                         <tr>
                            <td colspan="4" class="text-center">
-                              ID: <span class="font-weight-bold">{{ teamMatch.id }}</span>
+                              ID: <span class="fw-bold">{{ teamMatch.id }}</span>
                            </td>
                         </tr>
                         <tr>
@@ -277,7 +277,7 @@
                            </td>
                         </tr>
                         <tr>
-                           <td class="text-center text-uppercase font-weight-bold align-middle">
+                           <td class="text-center text-uppercase fw-bold align-middle">
                               {{ teamMatch.match.club_home.title | slice: 0:3 }}
                            </td>
                            <td class="text-center align-middle">
@@ -286,7 +286,7 @@
                            <td class="text-center align-middle">
                               <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_away.image" />
                            </td>
-                           <td class="text-center text-uppercase font-weight-bold align-middle">
+                           <td class="text-center text-uppercase fw-bold align-middle">
                               {{ teamMatch.match.club_away.title | slice: 0:3 }}
                            </td>
                         </tr>
@@ -300,7 +300,7 @@
                   <td class="align-middle">
                      <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table-sm">
                         <tr>
-                           <td colspan="3" class="text-center font-weight-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
+                           <td colspan="3" class="text-center fw-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
                         </tr>
                         <tr>
                            <td class="text-center">{{ teamMatch.predictions }}</td>
