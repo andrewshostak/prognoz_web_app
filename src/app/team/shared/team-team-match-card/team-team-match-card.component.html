@@ -122,7 +122,7 @@
                      <app-custom-content-with-tooltip [tooltipText]="teamMatch.homePredictionTitle" [placement]="'right'">
                         <table class="w-100">
                            <tr *ngIf="teamMatch.teamMatch.are_predictions_viewable" class="text-center bg-transparent">
-                              <td class="w-50 border-left-0 border-top-0 border-bottom-0 text-nowrap align-middle">
+                              <td class="w-50 border-end text-nowrap align-middle">
                                  <span class="d-none d-sm-inline">{{
                                     teamMatch.homePrediction.prediction?.predicted_at
                                        ? teamMatch.homePrediction.prediction.home + ' : ' + teamMatch.homePrediction.prediction.away
@@ -134,7 +134,7 @@
                                        : '-'
                                  }}</small>
                               </td>
-                              <td class="w-50 border-right-0 border-top-0 border-bottom-0 align-middle">
+                              <td class="w-50 border-start align-middle">
                                  <span class="d-none d-sm-inline">{{
                                     teamMatch.homePrediction.prediction?.user_id ? teamMatch.homePrediction.prediction.user.name : '-'
                                  }}</span>
@@ -230,7 +230,7 @@
                      <app-custom-content-with-tooltip [tooltipText]="teamMatch.awayPredictionTitle" [placement]="'left'">
                         <table class="w-100">
                            <tr *ngIf="teamMatch.teamMatch.are_predictions_viewable" class="text-center bg-transparent">
-                              <td class="w-50 border-left-0 border-top-0 border-bottom-0 align-middle">
+                              <td class="w-50 border-end align-middle">
                                  <span class="d-none d-sm-inline">{{
                                     teamMatch.awayPrediction.prediction?.user_id ? teamMatch.awayPrediction.prediction.user.name : '-'
                                  }}</span>
@@ -238,7 +238,7 @@
                                     <app-user-logo [user]="teamMatch.awayPrediction.prediction.user"></app-user-logo>
                                  </div>
                               </td>
-                              <td class="w-50 border-right-0 border-top-0 border-bottom-0 text-nowrap align-middle">
+                              <td class="w-50 border-start text-nowrap align-middle">
                                  <span class="d-none d-sm-inline">{{
                                     teamMatch.awayPrediction.prediction?.predicted_at
                                        ? teamMatch.awayPrediction.prediction.home + ' : ' + teamMatch.awayPrediction.prediction.away
