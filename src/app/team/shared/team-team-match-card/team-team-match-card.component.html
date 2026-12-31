@@ -4,7 +4,7 @@
          <div class="col-4 col-sm-5 text-end">
             <strong class="d-none d-sm-inline">{{ teamTeamMatch.home_team.name }}</strong>
             <small class="d-sm-none">{{ teamTeamMatch.home_team.name }}</small>
-            <div class="d-none d-sm-inline ml-1">
+            <div class="d-none d-sm-inline ms-1">
                <app-team-logo [team]="teamTeamMatch.home_team"></app-team-logo>
             </div>
          </div>
@@ -17,7 +17,7 @@
             <i [hidden]="!spinnerTeamMatches" class="fa fa-spinner fa-spin fa-lg text-primary d-sm-none"></i>
          </div>
          <div class="col-4 col-sm-5 text-start">
-            <div class="d-none d-sm-inline mr-1">
+            <div class="d-none d-sm-inline me-1">
                <app-team-logo [team]="teamTeamMatch.away_team"></app-team-logo>
             </div>
             <small class="d-sm-none">{{ teamTeamMatch.away_team.name }}</small>
@@ -87,7 +87,7 @@
                      <small class="d-sm-none">Г.</small>
                   </th>
                   <th class="text-muted text-end" title="Господарі">
-                     <i class="fa fa-home d-lg-none pr-1" aria-hidden="true"></i>
+                     <i class="fa fa-home d-lg-none pe-1" aria-hidden="true"></i>
                      <small class="d-none d-lg-inline">Господарі</small>
                   </th>
                   <th class="text-muted text-center" title="Результат матчу">
@@ -96,7 +96,7 @@
                      <i class="fa fa-soccer-ball-o d-lg-none" aria-hidden="true"></i>
                   </th>
                   <th class="text-muted text-start" title="Гості">
-                     <i class="fa fa-plane d-lg-none pl-1" aria-hidden="true"></i>
+                     <i class="fa fa-plane d-lg-none ps-1" aria-hidden="true"></i>
                      <small class="d-none d-lg-inline">Гості</small>
                   </th>
                   <th class="text-muted text-center" title="Прогнозист другої команди">
