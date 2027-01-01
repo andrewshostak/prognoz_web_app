@@ -18,8 +18,8 @@
       <tr *ngFor="let teamMatch of teamMatches">
          <th scope="row" class="text-center align-middle">{{ teamMatch.id }}</th>
          <td colspan="4" class="align-middle">
-            <table align="center" class="table-sm">
-               <tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td colspan="4" class="text-nowrap align-middle text-center">
                      {{ teamMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}
                   </td>
@@ -34,15 +34,15 @@
                   </td>
                   <td class="align-middle">{{ teamMatch.match.club_away.title }}</td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="align-middle">
-            <table *ngIf="teamMatch.team_stages" align="center" class="table-sm">
-               <tr *ngFor="let teamStage of teamMatch.team_stages">
+            <table *ngIf="teamMatch.team_stages" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody><tr *ngFor="let teamStage of teamMatch.team_stages">
                   <td class="align-middle">{{ teamStage.title }}</td>
                   <td class="align-middle">{{ teamStage.competition.title }}</td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="text-center text-nowrap align-middle fw-bold">{{ teamMatch.match.home }} : {{ teamMatch.match.away }}</td>
          <td class="text-center text-nowrap align-middle">{{ teamMatch.predictions }}</td>
@@ -52,8 +52,8 @@
             {{ teamMatch.match.state === matchStates.Ended ? teamMatch.points + ' / ' + teamMatch.dc : '' }}
          </td>
          <td class="text-center align-middle">
-            <table align="center" class="table-sm">
-               <tr *ngIf="teamMatch.match.state === matchStates.Active">
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody><tr *ngIf="teamMatch.match.state === matchStates.Active">
                   <td class="text-nowrap">
                      <a routerLink="/manage/team/matches/{{ teamMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
                         <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
@@ -70,7 +70,7 @@
                <tr>
                   <td><span class="opacity-75">{{ teamMatch.updated_at | time: 'fromNow' }}</span></td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
       </tr>
    </tbody>
@@ -84,8 +84,8 @@
          <th scope="col">Стадії</th>
          <th scope="col" title="Результат" class="text-center">Рез</th>
          <th scope="col">
-            <table align="center" class="table-sm">
-               <tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td title="К-ть Прогнозів">П</td>
                   <td title="Кількість вгаданих результатів">Г</td>
                   <td title="Кількість заблокованих результатів">Б</td>
@@ -94,7 +94,7 @@
                   <td title="Очки">О</td>
                   <td colspan="2" title="Коефіцієнт складності">КС</td>
                </tr>
-            </table>
+            </tbody></table>
          </th>
       </tr>
    </thead>
@@ -102,8 +102,8 @@
       <tr *ngFor="let teamMatch of teamMatches">
          <th scope="row" class="text-center align-middle">{{ teamMatch.id }}</th>
          <td colspan="4" class="align-middle">
-            <table align="center" class="table-sm">
-               <tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td colspan="4" class="text-center text-nowrap align-middle">
                      {{ teamMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}
                   </td>
@@ -127,20 +127,20 @@
                      <span class="opacity-75">{{ teamMatch.updated_at | time: 'fromNow' }}</span>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="align-middle">
-            <table *ngIf="teamMatch.team_stages" align="center" class="table-sm">
-               <tr *ngFor="let teamStage of teamMatch.team_stages">
+            <table *ngIf="teamMatch.team_stages" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody><tr *ngFor="let teamStage of teamMatch.team_stages">
                   <td class="align-middle">{{ teamStage.title }}</td>
                   <td class="align-middle">{{ teamStage.competition.title }}</td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="text-center text-nowrap align-middle fw-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
          <td class="text-center text-nowrap align-middle">
-            <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table-sm">
-               <tr>
+            <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td class="text-center">{{ teamMatch.predictions }}</td>
                   <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.guessed === 0 }">{{ teamMatch.guessed }}</td>
                   <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.blocked === 0 }">{{ teamMatch.blocked }}</td>
@@ -151,7 +151,7 @@
                      <small>{{ teamMatch.dc }}</small>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
 
             <span *ngIf="teamMatch.match.state === matchStates.Active">
                <a routerLink="/manage/team/matches/{{ teamMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
@@ -180,8 +180,8 @@
    <tbody>
       <tr *ngFor="let teamMatch of teamMatches">
          <td class="align-middle">
-            <table align="center">
-               <tr>
+            <table align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td colspan="4" class="text-center">
                      ID: <span class="fw-bold">{{ teamMatch.id }}</span>
                   </td>
@@ -210,19 +210,19 @@
                      <span class="opacity-75">{{ teamMatch.updated_at | time: 'fromNow' }}</span>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="align-middle">
-            <table *ngIf="teamMatch.team_stages" align="center" class="table-sm">
-               <tr *ngFor="let teamStage of teamMatch.team_stages">
+            <table *ngIf="teamMatch.team_stages" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody><tr *ngFor="let teamStage of teamMatch.team_stages">
                   <td class="align-middle">{{ teamStage.title }}</td>
                   <td class="align-middle">{{ teamStage.competition.title }}</td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="align-middle">
-            <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table-sm">
-               <tr>
+            <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td colspan="3" class="text-center fw-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
                </tr>
                <tr>
@@ -236,10 +236,10 @@
                      <small>{{ teamMatch.dc }}</small>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
 
-            <table *ngIf="teamMatch.match.state === matchStates.Active" align="center">
-               <tr>
+            <table *ngIf="teamMatch.match.state === matchStates.Active" align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td class="text-center">
                      <a routerLink="/manage/team/matches/{{ teamMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
                         <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
@@ -257,7 +257,7 @@
                      </button>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
       </tr>
    </tbody>
@@ -266,11 +266,11 @@
    <tbody>
       <tr *ngFor="let teamMatch of teamMatches">
          <td class="align-middle">
-            <table align="center">
-               <tr>
+            <table align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td class="align-middle">
-                     <table align="center">
-                        <tr>
+                     <table align="center" class="table table-dark table-bordered w-auto mb-0">
+                        <tbody><tr>
                            <td colspan="4" class="text-center">
                               ID: <span class="fw-bold">{{ teamMatch.id }}</span>
                            </td>
@@ -299,11 +299,11 @@
                               <span class="opacity-75">{{ teamMatch.updated_at | time: 'fromNow' }}</span>
                            </td>
                         </tr>
-                     </table>
+                     </tbody></table>
                   </td>
                   <td class="align-middle">
-                     <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table-sm">
-                        <tr>
+                     <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+                        <tbody><tr>
                            <td colspan="3" class="text-center fw-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
                         </tr>
                         <tr>
@@ -317,10 +317,10 @@
                               <small>{{ teamMatch.dc }}</small>
                            </td>
                         </tr>
-                     </table>
+                     </tbody></table>
 
-                     <table *ngIf="teamMatch.match.state === matchStates.Active" align="center">
-                        <tr>
+                     <table *ngIf="teamMatch.match.state === matchStates.Active" align="center" class="table table-dark table-bordered w-auto mb-0">
+                        <tbody><tr>
                            <td class="text-center">
                               <a routerLink="/manage/team/matches/{{ teamMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
                                  <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
@@ -338,20 +338,20 @@
                               </button>
                            </td>
                         </tr>
-                     </table>
+                     </tbody></table>
                   </td>
                </tr>
                <tr>
                   <td colspan="2" class="align-middle">
-                     <table *ngIf="teamMatch.team_stages" align="center" class="table-sm">
-                        <tr *ngFor="let teamStage of teamMatch.team_stages">
+                     <table *ngIf="teamMatch.team_stages" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+                        <tbody><tr *ngFor="let teamStage of teamMatch.team_stages">
                            <td class="align-middle">{{ teamStage.title }}</td>
                            <td class="align-middle">{{ teamStage.competition.title }}</td>
                         </tr>
-                     </table>
+                     </tbody></table>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
       </tr>
    </tbody>
