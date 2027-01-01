@@ -13,7 +13,9 @@
    </thead>
    <tbody>
       <tr *ngFor="let teamStage of teamStages">
-         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamStage.id }}</span></th>
+         <th scope="row" class="text-center align-middle">
+            <span class="opacity-75">{{ teamStage.id }}</span>
+         </th>
          <td class="text-center align-middle">
             <strong>{{ teamStage.title }}</strong>
          </td>
@@ -26,42 +28,46 @@
          <td class="text-center align-middle">
             <ng-container [ngSwitch]="teamStage.state">
                <table *ngSwitchCase="teamStageTypes.NotStarted" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-                  <tbody><tr>
-                     <td>
-                        <button
-                           type="button"
-                           class="btn btn-sm btn-outline-success"
-                           (click)="openActivateConfirm(confirmModal, teamStage, makeTeamStageActive.bind(this, teamStage))"
-                        >
-                           <i class="fa fa-play"></i> Активувати
-                        </button>
-                     </td>
-                     <td>
-                        <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
-                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                        </a>
-                     </td>
-                  </tr>
-               </tbody></table>
+                  <tbody>
+                     <tr>
+                        <td>
+                           <button
+                              type="button"
+                              class="btn btn-sm btn-outline-success"
+                              (click)="openActivateConfirm(confirmModal, teamStage, makeTeamStageActive.bind(this, teamStage))"
+                           >
+                              <i class="fa fa-play"></i> Активувати
+                           </button>
+                        </td>
+                        <td>
+                           <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
+                              <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                           </a>
+                        </td>
+                     </tr>
+                  </tbody>
+               </table>
                <table *ngSwitchCase="teamStageTypes.Active" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-                  <tbody><tr>
-                     <td>
-                        <button
-                           type="button"
-                           class="btn btn-sm btn-outline-danger"
-                           (click)="openEndConfirm(confirmModal, teamStage, makeTeamStageEnded.bind(this, teamStage))"
-                        >
-                           <i class="fa fa-square"></i> Завершити
-                        </button>
-                     </td>
-                     <td>
-                        <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
-                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                        </a>
-                     </td>
-                  </tr>
-               </tbody></table>
-               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time: 'fromNow' }}</span>
+                  <tbody>
+                     <tr>
+                        <td>
+                           <button
+                              type="button"
+                              class="btn btn-sm btn-outline-danger"
+                              (click)="openEndConfirm(confirmModal, teamStage, makeTeamStageEnded.bind(this, teamStage))"
+                           >
+                              <i class="fa fa-square"></i> Завершити
+                           </button>
+                        </td>
+                        <td>
+                           <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
+                              <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                           </a>
+                        </td>
+                     </tr>
+                  </tbody>
+               </table>
+               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time : 'fromNow' }}</span>
             </ng-container>
          </td>
       </tr>
@@ -73,13 +79,15 @@
          <th scope="col" class="text-center">ID</th>
          <th scope="col" class="text-center">
             <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <th>Змагання</th>
-               </tr>
-               <tr>
-                  <th>Назва: Тип</th>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <th>Змагання</th>
+                  </tr>
+                  <tr>
+                     <th>Назва: Тип</th>
+                  </tr>
+               </tbody>
+            </table>
          </th>
          <th scope="col" class="text-center">Раунд</th>
          <th scope="col" class="text-center">Стан</th>
@@ -88,19 +96,23 @@
    </thead>
    <tbody>
       <tr *ngFor="let teamStage of teamStages">
-         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamStage.id }}</span></th>
+         <th scope="row" class="text-center align-middle">
+            <span class="opacity-75">{{ teamStage.id }}</span>
+         </th>
          <td class="text-center align-middle">
             <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td>{{ teamStage.competition.title }}</td>
-               </tr>
-               <tr>
-                  <td>
-                     <strong>{{ teamStage.title }}</strong
-                     >: {{ teamStage.team_stage_type.title }}
-                  </td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td>{{ teamStage.competition.title }}</td>
+                  </tr>
+                  <tr>
+                     <td>
+                        <strong>{{ teamStage.title }}</strong
+                        >: {{ teamStage.team_stage_type.title }}
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="text-center align-middle">{{ teamStage.round }}</td>
          <td class="text-center align-middle">
@@ -109,42 +121,46 @@
          <td class="text-center align-middle">
             <ng-container [ngSwitch]="teamStage.state">
                <table *ngSwitchCase="teamStageTypes.NotStarted" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-                  <tbody><tr>
-                     <td>
-                        <button
-                           type="button"
-                           class="btn btn-sm btn-outline-success"
-                           (click)="openActivateConfirm(confirmModal, teamStage, makeTeamStageActive.bind(this, teamStage))"
-                        >
-                           <i class="fa fa-play"></i> Активувати
-                        </button>
-                     </td>
-                     <td>
-                        <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
-                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                        </a>
-                     </td>
-                  </tr>
-               </tbody></table>
+                  <tbody>
+                     <tr>
+                        <td>
+                           <button
+                              type="button"
+                              class="btn btn-sm btn-outline-success"
+                              (click)="openActivateConfirm(confirmModal, teamStage, makeTeamStageActive.bind(this, teamStage))"
+                           >
+                              <i class="fa fa-play"></i> Активувати
+                           </button>
+                        </td>
+                        <td>
+                           <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
+                              <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                           </a>
+                        </td>
+                     </tr>
+                  </tbody>
+               </table>
                <table *ngSwitchCase="teamStageTypes.Active" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-                  <tbody><tr>
-                     <td>
-                        <button
-                           type="button"
-                           class="btn btn-sm btn-outline-danger"
-                           (click)="openEndConfirm(confirmModal, teamStage, makeTeamStageEnded.bind(this, teamStage))"
-                        >
-                           <i class="fa fa-square"></i> Завершити
-                        </button>
-                     </td>
-                     <td>
-                        <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
-                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                        </a>
-                     </td>
-                  </tr>
-               </tbody></table>
-               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time: 'fromNow' }}</span>
+                  <tbody>
+                     <tr>
+                        <td>
+                           <button
+                              type="button"
+                              class="btn btn-sm btn-outline-danger"
+                              (click)="openEndConfirm(confirmModal, teamStage, makeTeamStageEnded.bind(this, teamStage))"
+                           >
+                              <i class="fa fa-square"></i> Завершити
+                           </button>
+                        </td>
+                        <td>
+                           <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
+                              <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                           </a>
+                        </td>
+                     </tr>
+                  </tbody>
+               </table>
+               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time : 'fromNow' }}</span>
             </ng-container>
          </td>
       </tr>
@@ -156,84 +172,94 @@
          <th scope="col" class="text-center">ID</th>
          <th scope="col" class="text-center">
             <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <th colspan="2">Змагання</th>
-               </tr>
-               <tr>
-                  <th colspan="2">Назва: Тип</th>
-               </tr>
-               <tr>
-                  <th>Стан</th>
-                  <th>Раунд</th>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <th colspan="2">Змагання</th>
+                  </tr>
+                  <tr>
+                     <th colspan="2">Назва: Тип</th>
+                  </tr>
+                  <tr>
+                     <th>Стан</th>
+                     <th>Раунд</th>
+                  </tr>
+               </tbody>
+            </table>
          </th>
          <th scope="col" title="Дія / Змінено" class="text-center">Дія/Зм</th>
       </tr>
    </thead>
    <tbody>
       <tr *ngFor="let teamStage of teamStages">
-         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamStage.id }}</span></th>
+         <th scope="row" class="text-center align-middle">
+            <span class="opacity-75">{{ teamStage.id }}</span>
+         </th>
          <td class="text-center align-middle">
             <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td colspan="2">{{ teamStage.competition.title }}</td>
-               </tr>
-               <tr>
-                  <td colspan="2">
-                     <strong>{{ teamStage.title }}</strong
-                     >: {{ teamStage.team_stage_type.title }}
-                  </td>
-               </tr>
-               <tr>
-                  <td>
-                     <ng-container [ngTemplateOutlet]="stageState" [ngTemplateOutletContext]="{ state: teamStage.state }"></ng-container>
-                  </td>
-                  <td>
-                     {{ teamStage.round }}
-                  </td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td colspan="2">{{ teamStage.competition.title }}</td>
+                  </tr>
+                  <tr>
+                     <td colspan="2">
+                        <strong>{{ teamStage.title }}</strong
+                        >: {{ teamStage.team_stage_type.title }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>
+                        <ng-container [ngTemplateOutlet]="stageState" [ngTemplateOutletContext]="{ state: teamStage.state }"></ng-container>
+                     </td>
+                     <td>
+                        {{ teamStage.round }}
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="text-center align-middle">
             <ng-container [ngSwitch]="teamStage.state">
                <table *ngSwitchCase="teamStageTypes.NotStarted" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-                  <tbody><tr>
-                     <td>
-                        <button
-                           type="button"
-                           class="btn btn-sm btn-outline-success"
-                           (click)="openActivateConfirm(confirmModal, teamStage, makeTeamStageActive.bind(this, teamStage))"
-                        >
-                           <i class="fa fa-play"></i> Активувати
-                        </button>
-                     </td>
-                     <td>
-                        <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
-                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                        </a>
-                     </td>
-                  </tr>
-               </tbody></table>
+                  <tbody>
+                     <tr>
+                        <td>
+                           <button
+                              type="button"
+                              class="btn btn-sm btn-outline-success"
+                              (click)="openActivateConfirm(confirmModal, teamStage, makeTeamStageActive.bind(this, teamStage))"
+                           >
+                              <i class="fa fa-play"></i> Активувати
+                           </button>
+                        </td>
+                        <td>
+                           <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
+                              <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                           </a>
+                        </td>
+                     </tr>
+                  </tbody>
+               </table>
                <table *ngSwitchCase="teamStageTypes.Active" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-                  <tbody><tr>
-                     <td>
-                        <button
-                           type="button"
-                           class="btn btn-sm btn-outline-danger"
-                           (click)="openEndConfirm(confirmModal, teamStage, makeTeamStageEnded.bind(this, teamStage))"
-                        >
-                           <i class="fa fa-square"></i> Завершити
-                        </button>
-                     </td>
-                     <td>
-                        <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
-                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                        </a>
-                     </td>
-                  </tr>
-               </tbody></table>
-               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time: 'fromNow' }}</span>
+                  <tbody>
+                     <tr>
+                        <td>
+                           <button
+                              type="button"
+                              class="btn btn-sm btn-outline-danger"
+                              (click)="openEndConfirm(confirmModal, teamStage, makeTeamStageEnded.bind(this, teamStage))"
+                           >
+                              <i class="fa fa-square"></i> Завершити
+                           </button>
+                        </td>
+                        <td>
+                           <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
+                              <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                           </a>
+                        </td>
+                     </tr>
+                  </tbody>
+               </table>
+               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time : 'fromNow' }}</span>
             </ng-container>
          </td>
       </tr>
@@ -244,73 +270,81 @@
       <tr *ngFor="let teamStage of teamStages">
          <td class="text-center align-middle">
             <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td colspan="2">{{ teamStage.competition.title }}</td>
-               </tr>
-               <tr>
-                  <td colspan="2">
-                     <strong>{{ teamStage.title }}</strong
-                     >: {{ teamStage.team_stage_type.title }}
-                  </td>
-               </tr>
-               <tr>
-                  <td>
-                     <ng-container [ngTemplateOutlet]="stageState" [ngTemplateOutletContext]="{ state: teamStage.state }"></ng-container>
-                  </td>
-                  <td>
-                     {{ teamStage.round }}
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-center" colspan="2">
-                     <span class="opacity-75">ID: <strong>{{ teamStage.id }}</strong></span>
-                  </td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td colspan="2">{{ teamStage.competition.title }}</td>
+                  </tr>
+                  <tr>
+                     <td colspan="2">
+                        <strong>{{ teamStage.title }}</strong
+                        >: {{ teamStage.team_stage_type.title }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>
+                        <ng-container [ngTemplateOutlet]="stageState" [ngTemplateOutletContext]="{ state: teamStage.state }"></ng-container>
+                     </td>
+                     <td>
+                        {{ teamStage.round }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-center" colspan="2">
+                        <span class="opacity-75"
+                           >ID: <strong>{{ teamStage.id }}</strong></span
+                        >
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="text-center align-middle">
             <ng-container [ngSwitch]="teamStage.state">
                <table *ngSwitchCase="teamStageTypes.NotStarted" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-                  <tbody><tr>
-                     <td>
-                        <button
-                           type="button"
-                           class="btn btn-sm btn-outline-success"
-                           (click)="openActivateConfirm(confirmModal, teamStage, makeTeamStageActive.bind(this, teamStage))"
-                        >
-                           <i class="fa fa-play"></i>
-                        </button>
-                     </td>
-                  </tr>
-                  <tr>
-                     <td>
-                        <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
-                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                        </a>
-                     </td>
-                  </tr>
-               </tbody></table>
+                  <tbody>
+                     <tr>
+                        <td>
+                           <button
+                              type="button"
+                              class="btn btn-sm btn-outline-success"
+                              (click)="openActivateConfirm(confirmModal, teamStage, makeTeamStageActive.bind(this, teamStage))"
+                           >
+                              <i class="fa fa-play"></i>
+                           </button>
+                        </td>
+                     </tr>
+                     <tr>
+                        <td>
+                           <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
+                              <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                           </a>
+                        </td>
+                     </tr>
+                  </tbody>
+               </table>
                <table *ngSwitchCase="teamStageTypes.Active" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-                  <tbody><tr>
-                     <td>
-                        <button
-                           type="button"
-                           class="btn btn-sm btn-outline-danger"
-                           (click)="openEndConfirm(confirmModal, teamStage, makeTeamStageEnded.bind(this, teamStage))"
-                        >
-                           <i class="fa fa-square"></i>
-                        </button>
-                     </td>
-                  </tr>
-                  <tr>
-                     <td>
-                        <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
-                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                        </a>
-                     </td>
-                  </tr>
-               </tbody></table>
-               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time: 'fromNow' }}</span>
+                  <tbody>
+                     <tr>
+                        <td>
+                           <button
+                              type="button"
+                              class="btn btn-sm btn-outline-danger"
+                              (click)="openEndConfirm(confirmModal, teamStage, makeTeamStageEnded.bind(this, teamStage))"
+                           >
+                              <i class="fa fa-square"></i>
+                           </button>
+                        </td>
+                     </tr>
+                     <tr>
+                        <td>
+                           <a [routerLink]="['/manage', 'team', 'stages', teamStage.id]" class="btn btn-sm btn-outline-warning">
+                              <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                           </a>
+                        </td>
+                     </tr>
+                  </tbody>
+               </table>
+               <span *ngSwitchCase="teamStageTypes.Ended" class="opacity-75">{{ teamStage.updated_at | time : 'fromNow' }}</span>
             </ng-container>
          </td>
       </tr>

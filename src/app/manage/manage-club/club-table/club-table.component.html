@@ -45,10 +45,10 @@
             </ng-container>
          </td>
          <td class="align-middle">
-            <span class="opacity-75">{{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}</span>
+            <span class="opacity-75">{{ club.created_at | time : 'YYYY-MM-DD HH:mm' }}</span>
          </td>
          <td class="align-middle">
-            <span class="opacity-75">{{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}</span>
+            <span class="opacity-75">{{ club.updated_at | time : 'YYYY-MM-DD HH:mm' }}</span>
          </td>
          <td class="text-center align-middle">
             <a routerLink="/manage/clubs/{{ club.id }}/edit" type="button" class="btn btn-sm btn-outline-warning">
@@ -69,12 +69,14 @@
          <th>Країна</th>
          <th>
             <table class="table-sm">
-               <tr>
-                  <td>Створено</td>
-               </tr>
-               <tr>
-                  <td>Змінено</td>
-               </tr>
+               <tbody>
+                  <tr>
+                     <td>Створено</td>
+                  </tr>
+                  <tr>
+                     <td>Змінено</td>
+                  </tr>
+               </tbody>
             </table>
          </th>
          <th class="text-center">Дія</th>
@@ -85,17 +87,19 @@
          <th scope="row" class="text-end align-middle">{{ club.id }}</th>
          <td>
             <table class="table-sm w-100">
-               <tr>
-                  <td rowspan="2" class="text-center align-middle w-25">
-                     <app-club-logo [club]="club"></app-club-logo>
-                  </td>
-                  <td class="text-nowrap">
-                     <strong>{{ club.title }}</strong>
-                  </td>
-               </tr>
-               <tr>
-                  <td>{{ club.link }}</td>
-               </tr>
+               <tbody>
+                  <tr>
+                     <td rowspan="2" class="text-center align-middle w-25">
+                        <app-club-logo [club]="club"></app-club-logo>
+                     </td>
+                     <td class="text-nowrap">
+                        <strong>{{ club.title }}</strong>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>{{ club.link }}</td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td class="align-middle">
@@ -106,12 +110,18 @@
          </td>
          <td class="align-middle">
             <table class="table-sm">
-               <tr>
-                  <td class="text-nowrap"><span class="opacity-75">{{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}</span></td>
-               </tr>
-               <tr>
-                  <td class="text-nowrap"><span class="opacity-75">{{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}</span></td>
-               </tr>
+               <tbody>
+                  <tr>
+                     <td class="text-nowrap">
+                        <span class="opacity-75">{{ club.created_at | time : 'YYYY-MM-DD HH:mm' }}</span>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-nowrap">
+                        <span class="opacity-75">{{ club.updated_at | time : 'YYYY-MM-DD HH:mm' }}</span>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td class="text-center align-middle">
@@ -131,22 +141,26 @@
          <th class="text-end">№</th>
          <th>
             <table class="table-sm">
-               <tr>
-                  <td>Назви</td>
-               </tr>
-               <tr>
-                  <td>Країна</td>
-               </tr>
+               <tbody>
+                  <tr>
+                     <td>Назви</td>
+                  </tr>
+                  <tr>
+                     <td>Країна</td>
+                  </tr>
+               </tbody>
             </table>
          </th>
          <th>
             <table class="table-sm" align="center">
-               <tr>
-                  <td>Створено</td>
-               </tr>
-               <tr>
-                  <td>Змінено</td>
-               </tr>
+               <tbody>
+                  <tr>
+                     <td>Створено</td>
+                  </tr>
+                  <tr>
+                     <td>Змінено</td>
+                  </tr>
+               </tbody>
             </table>
          </th>
          <th class="text-center">Дія</th>
@@ -157,31 +171,39 @@
          <th scope="row" class="text-end align-middle">{{ club.id }}</th>
          <td>
             <table class="table-sm w-100">
-               <tr>
-                  <td rowspan="2" class="text-center align-middle w-25">
-                     <app-club-logo [club]="club"></app-club-logo>
-                  </td>
-                  <td class="text-nowrap">
-                     <strong>{{ club.title }}</strong>
-                  </td>
-               </tr>
-               <tr>
-                  <td>{{ club.link }}</td>
-               </tr>
-               <tr *ngIf="club.parent">
-                  <td class="text-center align-middle"><app-club-logo [club]="club.parent"></app-club-logo></td>
-                  <td>{{ club.parent.title }}</td>
-               </tr>
+               <tbody>
+                  <tr>
+                     <td rowspan="2" class="text-center align-middle w-25">
+                        <app-club-logo [club]="club"></app-club-logo>
+                     </td>
+                     <td class="text-nowrap">
+                        <strong>{{ club.title }}</strong>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>{{ club.link }}</td>
+                  </tr>
+                  <tr *ngIf="club.parent">
+                     <td class="text-center align-middle"><app-club-logo [club]="club.parent"></app-club-logo></td>
+                     <td>{{ club.parent.title }}</td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td class="align-middle">
             <table class="table-sm" align="center">
-               <tr>
-                  <td class="text-nowrap"><span class="opacity-75">{{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}</span></td>
-               </tr>
-               <tr>
-                  <td class="text-nowrap"><span class="opacity-75">{{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}</span></td>
-               </tr>
+               <tbody>
+                  <tr>
+                     <td class="text-nowrap">
+                        <span class="opacity-75">{{ club.created_at | time : 'YYYY-MM-DD HH:mm' }}</span>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-nowrap">
+                        <span class="opacity-75">{{ club.updated_at | time : 'YYYY-MM-DD HH:mm' }}</span>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td class="text-center align-middle text-nowrap">
@@ -200,48 +222,56 @@
       <tr *ngFor="let club of clubs">
          <td class="align-middle">
             <table class="table-sm w-100">
-               <tr>
-                  <td colspan="2" class="text-center">ID: {{ club.id }}</td>
-               </tr>
-               <tr>
-                  <td rowspan="2" class="text-center align-middle w-25">
-                     <app-club-logo [club]="club"></app-club-logo>
-                  </td>
-                  <td>
-                     <strong>{{ club.title }}</strong>
-                  </td>
-               </tr>
-               <tr>
-                  <td>{{ club.link }}</td>
-               </tr>
-               <tr *ngIf="club.parent">
-                  <td class="text-center align-middle"><app-club-logo [club]="club.parent"></app-club-logo></td>
-                  <td>{{ club.parent.title }}</td>
-               </tr>
+               <tbody>
+                  <tr>
+                     <td colspan="2" class="text-center">ID: {{ club.id }}</td>
+                  </tr>
+                  <tr>
+                     <td rowspan="2" class="text-center align-middle w-25">
+                        <app-club-logo [club]="club"></app-club-logo>
+                     </td>
+                     <td>
+                        <strong>{{ club.title }}</strong>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>{{ club.link }}</td>
+                  </tr>
+                  <tr *ngIf="club.parent">
+                     <td class="text-center align-middle"><app-club-logo [club]="club.parent"></app-club-logo></td>
+                     <td>{{ club.parent.title }}</td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td class="text-center align-middle text-nowrap">
             <table class="table-sm" align="center">
-               <tr>
-                  <td class="text-nowrap">
-                     <a routerLink="/manage/clubs/{{ club.id }}/edit" type="button" class="btn btn-sm btn-outline-warning">
-                        <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                     </a>
-                     <button type="button" class="btn btn-sm btn-outline-danger" (click)="openConfirmModal(confirmModal, club, deleteClub)">
-                        <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
-                     </button>
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-nowrap">
-                     С: <span class="opacity-75">{{ club.created_at | time: 'YYYY-MM-DD HH:mm' }}</span>
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-nowrap">
-                     З: <span class="opacity-75">{{ club.updated_at | time: 'YYYY-MM-DD HH:mm' }}</span>
-                  </td>
-               </tr>
+               <tbody>
+                  <tr>
+                     <td class="text-nowrap">
+                        <a routerLink="/manage/clubs/{{ club.id }}/edit" type="button" class="btn btn-sm btn-outline-warning">
+                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                        </a>
+                        <button
+                           type="button"
+                           class="btn btn-sm btn-outline-danger"
+                           (click)="openConfirmModal(confirmModal, club, deleteClub)"
+                        >
+                           <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
+                        </button>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-nowrap">
+                        С: <span class="opacity-75">{{ club.created_at | time : 'YYYY-MM-DD HH:mm' }}</span>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-nowrap">
+                        З: <span class="opacity-75">{{ club.updated_at | time : 'YYYY-MM-DD HH:mm' }}</span>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
       </tr>

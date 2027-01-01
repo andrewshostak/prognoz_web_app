@@ -11,7 +11,9 @@
    </thead>
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
-         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamTeamMatch.id }}</span></th>
+         <th scope="row" class="text-center align-middle">
+            <span class="opacity-75">{{ teamTeamMatch.id }}</span>
+         </th>
          <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
@@ -73,7 +75,7 @@
                </button>
             </div>
             <div>
-               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
+               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time : 'fromNow' }}</span>
             </div>
          </td>
       </tr>
@@ -87,19 +89,23 @@
          <th scope="col">Стадія</th>
          <th scope="col" class="text-center">
             <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
-               <tbody><tr>
-                  <th>Стан</th>
-               </tr>
-               <tr>
-                  <th title="Дія / Змінено">Дія/Зм</th>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <th>Стан</th>
+                  </tr>
+                  <tr>
+                     <th title="Дія / Змінено">Дія/Зм</th>
+                  </tr>
+               </tbody>
+            </table>
          </th>
       </tr>
    </thead>
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
-         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamTeamMatch.id }}</span></th>
+         <th scope="row" class="text-center align-middle">
+            <span class="opacity-75">{{ teamTeamMatch.id }}</span>
+         </th>
          <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
@@ -161,7 +167,7 @@
                </button>
             </div>
             <div>
-               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
+               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time : 'fromNow' }}</span>
             </div>
          </td>
       </tr>
@@ -175,19 +181,23 @@
          <th scope="col">Стадія</th>
          <th scope="col" class="text-center">
             <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
-               <tbody><tr>
-                  <th>Стан</th>
-               </tr>
-               <tr>
-                  <th title="Дія / Змінено">Дія/Зм</th>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <th>Стан</th>
+                  </tr>
+                  <tr>
+                     <th title="Дія / Змінено">Дія/Зм</th>
+                  </tr>
+               </tbody>
+            </table>
          </th>
       </tr>
    </thead>
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
-         <th scope="row" class="text-center align-middle"><span class="opacity-75">{{ teamTeamMatch.id }}</span></th>
+         <th scope="row" class="text-center align-middle">
+            <span class="opacity-75">{{ teamTeamMatch.id }}</span>
+         </th>
          <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
@@ -249,7 +259,7 @@
                </button>
             </div>
             <div>
-               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
+               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time : 'fromNow' }}</span>
             </div>
          </td>
       </tr>
@@ -263,7 +273,9 @@
                <tbody>
                   <tr>
                      <td colspan="3">
-                        <span class="opacity-75">ID: <strong>{{ teamTeamMatch.id }}</strong></span>
+                        <span class="opacity-75"
+                           >ID: <strong>{{ teamTeamMatch.id }}</strong></span
+                        >
                      </td>
                      <td colspan="3" class="text-end"><span class="opacity-75">Стадія:</span> {{ teamTeamMatch.team_stage.title }}</td>
                   </tr>
@@ -301,7 +313,7 @@
                   </tr>
                   <tr class="text-end">
                      <td colspan="3" class="text-start">
-                        <small class="opacity-75"> Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }} </small>
+                        <small class="opacity-75"> Змінено {{ teamTeamMatch.updated_at | time : 'fromNow' }} </small>
                      </td>
                      <td colspan="3" class="text-end">
                         <ng-container
@@ -312,7 +324,10 @@
                   </tr>
                   <tr *ngIf="teamTeamMatch.state === teamTeamMatchStates.NotStarted">
                      <td colspan="6" class="text-center">
-                        <a [routerLink]="['/manage', 'team', 'team-matches', teamTeamMatch.id]" class="btn btn-sm btn-outline-warning me-2 px-2">
+                        <a
+                           [routerLink]="['/manage', 'team', 'team-matches', teamTeamMatch.id]"
+                           class="btn btn-sm btn-outline-warning me-2 px-2"
+                        >
                            <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
                         </a>
                         <button

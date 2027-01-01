@@ -19,30 +19,34 @@
          <th scope="row" class="text-center align-middle">{{ teamMatch.id }}</th>
          <td colspan="4" class="align-middle">
             <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td colspan="4" class="text-nowrap align-middle text-center">
-                     {{ teamMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-end align-middle">{{ teamMatch.match.club_home.title }}</td>
-                  <td class="align-middle text-center">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_home.image" />
-                  </td>
-                  <td class="align-middle text-center">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_away.image" />
-                  </td>
-                  <td class="align-middle">{{ teamMatch.match.club_away.title }}</td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td colspan="4" class="text-nowrap align-middle text-center">
+                        {{ teamMatch.match.started_at | time : 'YYYY-MM-DD HH:mm' }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-end align-middle">{{ teamMatch.match.club_home.title }}</td>
+                     <td class="align-middle text-center">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_home.image" />
+                     </td>
+                     <td class="align-middle text-center">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_away.image" />
+                     </td>
+                     <td class="align-middle">{{ teamMatch.match.club_away.title }}</td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="align-middle">
             <table *ngIf="teamMatch.team_stages" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr *ngFor="let teamStage of teamMatch.team_stages">
-                  <td class="align-middle">{{ teamStage.title }}</td>
-                  <td class="align-middle">{{ teamStage.competition.title }}</td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr *ngFor="let teamStage of teamMatch.team_stages">
+                     <td class="align-middle">{{ teamStage.title }}</td>
+                     <td class="align-middle">{{ teamStage.competition.title }}</td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="text-center text-nowrap align-middle fw-bold">{{ teamMatch.match.home }} : {{ teamMatch.match.away }}</td>
          <td class="text-center text-nowrap align-middle">{{ teamMatch.predictions }}</td>
@@ -53,24 +57,28 @@
          </td>
          <td class="text-center align-middle">
             <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr *ngIf="teamMatch.match.state === matchStates.Active">
-                  <td class="text-nowrap">
-                     <a routerLink="/manage/team/matches/{{ teamMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
-                        <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                     </a>
-                     <button
-                        type="button"
-                        class="btn btn-sm btn-outline-danger"
-                        (click)="openConfirmModal(confirmModal, teamMatch, deleteTeamMatch)"
-                     >
-                        <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
-                     </button>
-                  </td>
-               </tr>
-               <tr>
-                  <td><span class="opacity-75">{{ teamMatch.updated_at | time: 'fromNow' }}</span></td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr *ngIf="teamMatch.match.state === matchStates.Active">
+                     <td class="text-nowrap">
+                        <a routerLink="/manage/team/matches/{{ teamMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
+                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                        </a>
+                        <button
+                           type="button"
+                           class="btn btn-sm btn-outline-danger"
+                           (click)="openConfirmModal(confirmModal, teamMatch, deleteTeamMatch)"
+                        >
+                           <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
+                        </button>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>
+                        <span class="opacity-75">{{ teamMatch.updated_at | time : 'fromNow' }}</span>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
       </tr>
    </tbody>
@@ -85,16 +93,18 @@
          <th scope="col" title="Результат" class="text-center">Рез</th>
          <th scope="col">
             <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td title="К-ть Прогнозів">П</td>
-                  <td title="Кількість вгаданих результатів">Г</td>
-                  <td title="Кількість заблокованих результатів">Б</td>
-               </tr>
-               <tr>
-                  <td title="Очки">О</td>
-                  <td colspan="2" title="Коефіцієнт складності">КС</td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td title="К-ть Прогнозів">П</td>
+                     <td title="Кількість вгаданих результатів">Г</td>
+                     <td title="Кількість заблокованих результатів">Б</td>
+                  </tr>
+                  <tr>
+                     <td title="Очки">О</td>
+                     <td colspan="2" title="Коефіцієнт складності">КС</td>
+                  </tr>
+               </tbody>
+            </table>
          </th>
       </tr>
    </thead>
@@ -103,55 +113,65 @@
          <th scope="row" class="text-center align-middle">{{ teamMatch.id }}</th>
          <td colspan="4" class="align-middle">
             <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td colspan="4" class="text-center text-nowrap align-middle">
-                     {{ teamMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-center text-uppercase fw-bold align-middle">
-                     {{ teamMatch.match.club_home.title | slice: 0:3 }}
-                  </td>
-                  <td class="text-center align-middle">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_home.image" />
-                  </td>
-                  <td class="text-center align-middle">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_away.image" />
-                  </td>
-                  <td class="text-center text-uppercase fw-bold align-middle">
-                     {{ teamMatch.match.club_away.title | slice: 0:3 }}
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="4" class="text-center text-nowrap align-middle">
-                     <span class="opacity-75">{{ teamMatch.updated_at | time: 'fromNow' }}</span>
-                  </td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td colspan="4" class="text-center text-nowrap align-middle">
+                        {{ teamMatch.match.started_at | time : 'YYYY-MM-DD HH:mm' }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-center text-uppercase fw-bold align-middle">
+                        {{ teamMatch.match.club_home.title | slice : 0 : 3 }}
+                     </td>
+                     <td class="text-center align-middle">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_home.image" />
+                     </td>
+                     <td class="text-center align-middle">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_away.image" />
+                     </td>
+                     <td class="text-center text-uppercase fw-bold align-middle">
+                        {{ teamMatch.match.club_away.title | slice : 0 : 3 }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="4" class="text-center text-nowrap align-middle">
+                        <span class="opacity-75">{{ teamMatch.updated_at | time : 'fromNow' }}</span>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="align-middle">
             <table *ngIf="teamMatch.team_stages" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr *ngFor="let teamStage of teamMatch.team_stages">
-                  <td class="align-middle">{{ teamStage.title }}</td>
-                  <td class="align-middle">{{ teamStage.competition.title }}</td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr *ngFor="let teamStage of teamMatch.team_stages">
+                     <td class="align-middle">{{ teamStage.title }}</td>
+                     <td class="align-middle">{{ teamStage.competition.title }}</td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="text-center text-nowrap align-middle fw-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
          <td class="text-center text-nowrap align-middle">
-            <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td class="text-center">{{ teamMatch.predictions }}</td>
-                  <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.guessed === 0 }">{{ teamMatch.guessed }}</td>
-                  <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.blocked === 0 }">{{ teamMatch.blocked }}</td>
-               </tr>
-               <tr>
-                  <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.points === 0 }">{{ teamMatch.points }}</td>
-                  <td colspan="2" class="text-center" [ngClass]="{ 'text-danger': teamMatch.dc >= 1 }">
-                     <small>{{ teamMatch.dc }}</small>
-                  </td>
-               </tr>
-            </tbody></table>
+            <table
+               *ngIf="teamMatch.match.state === matchStates.Ended"
+               align="center"
+               class="table table-dark table-sm table-bordered w-auto mb-0"
+            >
+               <tbody>
+                  <tr>
+                     <td class="text-center">{{ teamMatch.predictions }}</td>
+                     <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.guessed === 0 }">{{ teamMatch.guessed }}</td>
+                     <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.blocked === 0 }">{{ teamMatch.blocked }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.points === 0 }">{{ teamMatch.points }}</td>
+                     <td colspan="2" class="text-center" [ngClass]="{ 'text-danger': teamMatch.dc >= 1 }">
+                        <small>{{ teamMatch.dc }}</small>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
 
             <span *ngIf="teamMatch.match.state === matchStates.Active">
                <a routerLink="/manage/team/matches/{{ teamMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
@@ -181,83 +201,95 @@
       <tr *ngFor="let teamMatch of teamMatches">
          <td class="align-middle">
             <table align="center" class="table table-dark table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td colspan="4" class="text-center">
-                     ID: <span class="fw-bold">{{ teamMatch.id }}</span>
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="4" class="text-center text-nowrap align-middle">
-                     {{ teamMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-center text-uppercase fw-bold align-middle">
-                     {{ teamMatch.match.club_home.title | slice: 0:3 }}
-                  </td>
-                  <td class="text-center align-middle">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_home.image" />
-                  </td>
-                  <td class="text-center align-middle">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_away.image" />
-                  </td>
-                  <td class="text-center text-uppercase fw-bold align-middle">
-                     {{ teamMatch.match.club_away.title | slice: 0:3 }}
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="4" class="text-center text-nowrap align-middle">
-                     <span class="opacity-75">{{ teamMatch.updated_at | time: 'fromNow' }}</span>
-                  </td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td colspan="4" class="text-center">
+                        ID: <span class="fw-bold">{{ teamMatch.id }}</span>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="4" class="text-center text-nowrap align-middle">
+                        {{ teamMatch.match.started_at | time : 'YYYY-MM-DD HH:mm' }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-center text-uppercase fw-bold align-middle">
+                        {{ teamMatch.match.club_home.title | slice : 0 : 3 }}
+                     </td>
+                     <td class="text-center align-middle">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_home.image" />
+                     </td>
+                     <td class="text-center align-middle">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_away.image" />
+                     </td>
+                     <td class="text-center text-uppercase fw-bold align-middle">
+                        {{ teamMatch.match.club_away.title | slice : 0 : 3 }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="4" class="text-center text-nowrap align-middle">
+                        <span class="opacity-75">{{ teamMatch.updated_at | time : 'fromNow' }}</span>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="align-middle">
             <table *ngIf="teamMatch.team_stages" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr *ngFor="let teamStage of teamMatch.team_stages">
-                  <td class="align-middle">{{ teamStage.title }}</td>
-                  <td class="align-middle">{{ teamStage.competition.title }}</td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr *ngFor="let teamStage of teamMatch.team_stages">
+                     <td class="align-middle">{{ teamStage.title }}</td>
+                     <td class="align-middle">{{ teamStage.competition.title }}</td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="align-middle">
-            <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td colspan="3" class="text-center fw-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
-               </tr>
-               <tr>
-                  <td class="text-center">{{ teamMatch.predictions }}</td>
-                  <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.guessed === 0 }">{{ teamMatch.guessed }}</td>
-                  <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.blocked === 0 }">{{ teamMatch.blocked }}</td>
-               </tr>
-               <tr>
-                  <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.points === 0 }">{{ teamMatch.points }}</td>
-                  <td colspan="2" class="text-center" [ngClass]="{ 'text-danger': teamMatch.dc >= 1 }">
-                     <small>{{ teamMatch.dc }}</small>
-                  </td>
-               </tr>
-            </tbody></table>
+            <table
+               *ngIf="teamMatch.match.state === matchStates.Ended"
+               align="center"
+               class="table table-dark table-sm table-bordered w-auto mb-0"
+            >
+               <tbody>
+                  <tr>
+                     <td colspan="3" class="text-center fw-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-center">{{ teamMatch.predictions }}</td>
+                     <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.guessed === 0 }">{{ teamMatch.guessed }}</td>
+                     <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.blocked === 0 }">{{ teamMatch.blocked }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.points === 0 }">{{ teamMatch.points }}</td>
+                     <td colspan="2" class="text-center" [ngClass]="{ 'text-danger': teamMatch.dc >= 1 }">
+                        <small>{{ teamMatch.dc }}</small>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
 
             <table *ngIf="teamMatch.match.state === matchStates.Active" align="center" class="table table-dark table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td class="text-center">
-                     <a routerLink="/manage/team/matches/{{ teamMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
-                        <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                     </a>
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-center">
-                     <button
-                        type="button"
-                        class="btn btn-sm btn-outline-danger"
-                        (click)="openConfirmModal(confirmModal, teamMatch, deleteTeamMatch)"
-                     >
-                        <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
-                     </button>
-                  </td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td class="text-center">
+                        <a routerLink="/manage/team/matches/{{ teamMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
+                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                        </a>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-center">
+                        <button
+                           type="button"
+                           class="btn btn-sm btn-outline-danger"
+                           (click)="openConfirmModal(confirmModal, teamMatch, deleteTeamMatch)"
+                        >
+                           <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
+                        </button>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
       </tr>
    </tbody>
@@ -267,91 +299,109 @@
       <tr *ngFor="let teamMatch of teamMatches">
          <td class="align-middle">
             <table align="center" class="table table-dark table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td class="align-middle">
-                     <table align="center" class="table table-dark table-bordered w-auto mb-0">
-                        <tbody><tr>
-                           <td colspan="4" class="text-center">
-                              ID: <span class="fw-bold">{{ teamMatch.id }}</span>
-                           </td>
-                        </tr>
-                        <tr>
-                           <td colspan="4" class="text-center text-nowrap align-middle">
-                              {{ teamMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}
-                           </td>
-                        </tr>
-                        <tr>
-                           <td class="text-center text-uppercase fw-bold align-middle">
-                              {{ teamMatch.match.club_home.title | slice: 0:3 }}
-                           </td>
-                           <td class="text-center align-middle">
-                              <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_home.image" />
-                           </td>
-                           <td class="text-center align-middle">
-                              <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_away.image" />
-                           </td>
-                           <td class="text-center text-uppercase fw-bold align-middle">
-                              {{ teamMatch.match.club_away.title | slice: 0:3 }}
-                           </td>
-                        </tr>
-                        <tr>
-                           <td colspan="4" class="text-center text-nowrap align-middle">
-                              <span class="opacity-75">{{ teamMatch.updated_at | time: 'fromNow' }}</span>
-                           </td>
-                        </tr>
-                     </tbody></table>
-                  </td>
-                  <td class="align-middle">
-                     <table *ngIf="teamMatch.match.state === matchStates.Ended" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-                        <tbody><tr>
-                           <td colspan="3" class="text-center fw-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
-                        </tr>
-                        <tr>
-                           <td class="text-center">{{ teamMatch.predictions }}</td>
-                           <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.guessed === 0 }">{{ teamMatch.guessed }}</td>
-                           <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.blocked === 0 }">{{ teamMatch.blocked }}</td>
-                        </tr>
-                        <tr>
-                           <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.points === 0 }">{{ teamMatch.points }}</td>
-                           <td colspan="2" class="text-center" [ngClass]="{ 'text-danger': teamMatch.dc >= 1 }">
-                              <small>{{ teamMatch.dc }}</small>
-                           </td>
-                        </tr>
-                     </tbody></table>
+               <tbody>
+                  <tr>
+                     <td class="align-middle">
+                        <table align="center" class="table table-dark table-bordered w-auto mb-0">
+                           <tbody>
+                              <tr>
+                                 <td colspan="4" class="text-center">
+                                    ID: <span class="fw-bold">{{ teamMatch.id }}</span>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td colspan="4" class="text-center text-nowrap align-middle">
+                                    {{ teamMatch.match.started_at | time : 'YYYY-MM-DD HH:mm' }}
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td class="text-center text-uppercase fw-bold align-middle">
+                                    {{ teamMatch.match.club_home.title | slice : 0 : 3 }}
+                                 </td>
+                                 <td class="text-center align-middle">
+                                    <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_home.image" />
+                                 </td>
+                                 <td class="text-center align-middle">
+                                    <img class="small-image" [attr.src]="clubsLogosPath + '/' + teamMatch.match.club_away.image" />
+                                 </td>
+                                 <td class="text-center text-uppercase fw-bold align-middle">
+                                    {{ teamMatch.match.club_away.title | slice : 0 : 3 }}
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td colspan="4" class="text-center text-nowrap align-middle">
+                                    <span class="opacity-75">{{ teamMatch.updated_at | time : 'fromNow' }}</span>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </td>
+                     <td class="align-middle">
+                        <table
+                           *ngIf="teamMatch.match.state === matchStates.Ended"
+                           align="center"
+                           class="table table-dark table-sm table-bordered w-auto mb-0"
+                        >
+                           <tbody>
+                              <tr>
+                                 <td colspan="3" class="text-center fw-bold">{{ teamMatch.match.home }}:{{ teamMatch.match.away }}</td>
+                              </tr>
+                              <tr>
+                                 <td class="text-center">{{ teamMatch.predictions }}</td>
+                                 <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.guessed === 0 }">{{ teamMatch.guessed }}</td>
+                                 <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.blocked === 0 }">{{ teamMatch.blocked }}</td>
+                              </tr>
+                              <tr>
+                                 <td class="text-center" [ngClass]="{ 'text-danger': teamMatch.points === 0 }">{{ teamMatch.points }}</td>
+                                 <td colspan="2" class="text-center" [ngClass]="{ 'text-danger': teamMatch.dc >= 1 }">
+                                    <small>{{ teamMatch.dc }}</small>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
 
-                     <table *ngIf="teamMatch.match.state === matchStates.Active" align="center" class="table table-dark table-bordered w-auto mb-0">
-                        <tbody><tr>
-                           <td class="text-center">
-                              <a routerLink="/manage/team/matches/{{ teamMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
-                                 <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                              </a>
-                           </td>
-                        </tr>
-                        <tr>
-                           <td class="text-center">
-                              <button
-                                 type="button"
-                                 class="btn btn-sm btn-outline-danger"
-                                 (click)="openConfirmModal(confirmModal, teamMatch, deleteTeamMatch)"
-                              >
-                                 <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
-                              </button>
-                           </td>
-                        </tr>
-                     </tbody></table>
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="2" class="align-middle">
-                     <table *ngIf="teamMatch.team_stages" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
-                        <tbody><tr *ngFor="let teamStage of teamMatch.team_stages">
-                           <td class="align-middle">{{ teamStage.title }}</td>
-                           <td class="align-middle">{{ teamStage.competition.title }}</td>
-                        </tr>
-                     </tbody></table>
-                  </td>
-               </tr>
-            </tbody></table>
+                        <table
+                           *ngIf="teamMatch.match.state === matchStates.Active"
+                           align="center"
+                           class="table table-dark table-bordered w-auto mb-0"
+                        >
+                           <tbody>
+                              <tr>
+                                 <td class="text-center">
+                                    <a routerLink="/manage/team/matches/{{ teamMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
+                                       <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                                    </a>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td class="text-center">
+                                    <button
+                                       type="button"
+                                       class="btn btn-sm btn-outline-danger"
+                                       (click)="openConfirmModal(confirmModal, teamMatch, deleteTeamMatch)"
+                                    >
+                                       <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
+                                    </button>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="2" class="align-middle">
+                        <table *ngIf="teamMatch.team_stages" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+                           <tbody>
+                              <tr *ngFor="let teamStage of teamMatch.team_stages">
+                                 <td class="align-middle">{{ teamStage.title }}</td>
+                                 <td class="align-middle">{{ teamStage.competition.title }}</td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
       </tr>
    </tbody>

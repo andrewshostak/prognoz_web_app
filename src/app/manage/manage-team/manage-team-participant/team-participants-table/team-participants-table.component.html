@@ -7,13 +7,15 @@
          <th scope="col" title="Капітан">К</th>
          <th scope="col">
             <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
-               <tbody><tr>
-                  <td>Команда</td>
-               </tr>
-               <tr>
-                  <td>Змагання</td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td>Команда</td>
+                  </tr>
+                  <tr>
+                     <td>Змагання</td>
+                  </tr>
+               </tbody>
+            </table>
          </th>
          <th scope="col" title="Підтверджено">П</th>
          <th scope="col" title="Відхилено">В</th>
@@ -34,18 +36,20 @@
          </td>
          <td class="text-nowrap align-middle">
             <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
-               <tbody><tr>
-                  <td>
-                     <app-team-logo [team]="teamParticipant.team"></app-team-logo>
-                     {{ teamParticipant.team.name }}
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-nowrap align-middle">
-                     <small>{{ teamParticipant.competition.title }}</small>
-                  </td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td>
+                        <app-team-logo [team]="teamParticipant.team"></app-team-logo>
+                        {{ teamParticipant.team.name }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-nowrap align-middle">
+                        <small>{{ teamParticipant.competition.title }}</small>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="text-center align-middle">
             <app-true-false-icons [value]="teamParticipant.confirmed"></app-true-false-icons>
@@ -54,9 +58,9 @@
             <app-true-false-icons [value]="teamParticipant.refused"></app-true-false-icons>
          </td>
          <td>
-            <span class="text-nowrap">{{ teamParticipant.created_at | time: 'YYYY-MM-DD HH:mm' }}</span>
+            <span class="text-nowrap">{{ teamParticipant.created_at | time : 'YYYY-MM-DD HH:mm' }}</span>
             <br />
-            <span class="text-nowrap opacity-75">{{ teamParticipant.updated_at | time: 'fromNow' }}</span>
+            <span class="text-nowrap opacity-75">{{ teamParticipant.updated_at | time : 'fromNow' }}</span>
          </td>
          <td class="text-center align-middle">
             <app-true-false-icons [value]="teamParticipant.ended"></app-true-false-icons>
@@ -82,16 +86,18 @@
          <th scope="col" class="text-center align-middle">ID</th>
          <th scope="col">
             <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
-               <tbody><tr>
-                  <th>Заявник (К)</th>
-               </tr>
-               <tr>
-                  <th>Команда</th>
-               </tr>
-               <tr>
-                  <th>Змагання</th>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <th>Заявник (К)</th>
+                  </tr>
+                  <tr>
+                     <th>Команда</th>
+                  </tr>
+                  <tr>
+                     <th>Змагання</th>
+                  </tr>
+               </tbody>
+            </table>
          </th>
          <th scope="col" title="Підтверджено">П</th>
          <th scope="col" title="Відхилено">В</th>
@@ -105,26 +111,28 @@
          <th scope="row" class="text-center align-middle">{{ teamParticipant.id }}</th>
          <td>
             <table class="table table-dark table-sm table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td>
-                     <app-user-logo [user]="teamParticipant.user"></app-user-logo>
-                     <strong>{{ teamParticipant.user.name }}</strong>
-                     <ng-container
-                        [ngTemplateOutlet]="isCaptain"
-                        [ngTemplateOutletContext]="{ teamParticipant: teamParticipant }"
-                     ></ng-container>
-                  </td>
-               </tr>
-               <tr>
-                  <td>
-                     <app-team-logo [team]="teamParticipant.team"></app-team-logo>
-                     {{ teamParticipant.team.name }}
-                  </td>
-               </tr>
-               <tr>
-                  <td>{{ teamParticipant.competition.title }}</td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td>
+                        <app-user-logo [user]="teamParticipant.user"></app-user-logo>
+                        <strong>{{ teamParticipant.user.name }}</strong>
+                        <ng-container
+                           [ngTemplateOutlet]="isCaptain"
+                           [ngTemplateOutletContext]="{ teamParticipant: teamParticipant }"
+                        ></ng-container>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>
+                        <app-team-logo [team]="teamParticipant.team"></app-team-logo>
+                        {{ teamParticipant.team.name }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>{{ teamParticipant.competition.title }}</td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="text-center align-middle">
             <app-true-false-icons [value]="teamParticipant.confirmed"></app-true-false-icons>
@@ -134,13 +142,17 @@
          </td>
          <td class="align-middle">
             <table class="table table-dark table-sm table-bordered w-auto mb-0" align="middle">
-               <tbody><tr>
-                  <td class="text-nowrap">{{ teamParticipant.created_at | time: 'YYYY-MM-DD HH:mm' }}</td>
-               </tr>
-               <tr>
-                  <td class="text-nowrap"><span class="opacity-75">{{ teamParticipant.updated_at | time: 'fromNow' }}</span></td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td class="text-nowrap">{{ teamParticipant.created_at | time : 'YYYY-MM-DD HH:mm' }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-nowrap">
+                        <span class="opacity-75">{{ teamParticipant.updated_at | time : 'fromNow' }}</span>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="text-center align-middle">
             <app-true-false-icons [value]="teamParticipant.ended"></app-true-false-icons>
@@ -165,41 +177,47 @@
       <tr>
          <th scope="col">
             <table align="center" class="table table-dark table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <th>ID</th>
-                  <th>Заявник</th>
-               </tr>
-               <tr>
-                  <th colspan="3">Команда</th>
-               </tr>
-               <tr>
-                  <th colspan="3">Змагання</th>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <th>ID</th>
+                     <th>Заявник</th>
+                  </tr>
+                  <tr>
+                     <th colspan="3">Команда</th>
+                  </tr>
+                  <tr>
+                     <th colspan="3">Змагання</th>
+                  </tr>
+               </tbody>
+            </table>
          </th>
          <th scope="col">
             <table align="center" class="table table-dark table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <th colspan="2">Створено</th>
-               </tr>
-               <tr>
-                  <th colspan="2">Змінено</th>
-               </tr>
-               <tr>
-                  <th class="text-center" title="Підтверджено">П</th>
-                  <th class="text-center" title="Відхилено">В</th>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <th colspan="2">Створено</th>
+                  </tr>
+                  <tr>
+                     <th colspan="2">Змінено</th>
+                  </tr>
+                  <tr>
+                     <th class="text-center" title="Підтверджено">П</th>
+                     <th class="text-center" title="Відхилено">В</th>
+                  </tr>
+               </tbody>
+            </table>
          </th>
          <th scope="col">
             <table align="center" class="table table-dark table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <th class="text-center" colspan="2">Завершено</th>
-               </tr>
-               <tr>
-                  <th class="text-center" colspan="2">Дія</th>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <th class="text-center" colspan="2">Завершено</th>
+                  </tr>
+                  <tr>
+                     <th class="text-center" colspan="2">Дія</th>
+                  </tr>
+               </tbody>
+            </table>
          </th>
       </tr>
    </thead>
@@ -207,68 +225,76 @@
       <tr *ngFor="let teamParticipant of teamParticipants">
          <td>
             <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
-               <tbody><tr>
-                  <th>ID: {{ teamParticipant.id }}</th>
-                  <td colspan="2">
-                     <app-user-logo [user]="teamParticipant.user"></app-user-logo>
-                     <strong>{{ teamParticipant.user.name }}</strong>
-                     <ng-container
-                        [ngTemplateOutlet]="isCaptain"
-                        [ngTemplateOutletContext]="{ teamParticipant: teamParticipant }"
-                     ></ng-container>
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="3">
-                     <app-team-logo [team]="teamParticipant.team"></app-team-logo>
-                     {{ teamParticipant.team.name }}
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="3">
-                     <small class="opacity-75">{{ teamParticipant.competition.title }}</small>
-                  </td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <th>ID: {{ teamParticipant.id }}</th>
+                     <td colspan="2">
+                        <app-user-logo [user]="teamParticipant.user"></app-user-logo>
+                        <strong>{{ teamParticipant.user.name }}</strong>
+                        <ng-container
+                           [ngTemplateOutlet]="isCaptain"
+                           [ngTemplateOutletContext]="{ teamParticipant: teamParticipant }"
+                        ></ng-container>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="3">
+                        <app-team-logo [team]="teamParticipant.team"></app-team-logo>
+                        {{ teamParticipant.team.name }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="3">
+                        <small class="opacity-75">{{ teamParticipant.competition.title }}</small>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td>
             <table align="center" class="table table-dark table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td colspan="2" class="text-nowrap">{{ teamParticipant.created_at | time: 'YYYY-MM-DD HH:mm' }}</td>
-               </tr>
-               <tr>
-                  <td colspan="2" class="text-nowrap"><span class="opacity-75">{{ teamParticipant.updated_at | time: 'fromNow' }}</span></td>
-               </tr>
-               <tr>
-                  <td class="text-center"><app-true-false-icons [value]="teamParticipant.confirmed"></app-true-false-icons></td>
-                  <td class="text-center"><app-true-false-icons [value]="teamParticipant.refused"></app-true-false-icons></td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td colspan="2" class="text-nowrap">{{ teamParticipant.created_at | time : 'YYYY-MM-DD HH:mm' }}</td>
+                  </tr>
+                  <tr>
+                     <td colspan="2" class="text-nowrap">
+                        <span class="opacity-75">{{ teamParticipant.updated_at | time : 'fromNow' }}</span>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-center"><app-true-false-icons [value]="teamParticipant.confirmed"></app-true-false-icons></td>
+                     <td class="text-center"><app-true-false-icons [value]="teamParticipant.refused"></app-true-false-icons></td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="align-middle">
             <table align="center" class="table table-dark table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td class="text-center" colspan="2">
-                     <app-true-false-icons [value]="teamParticipant.ended"></app-true-false-icons>
-                  </td>
-               </tr>
-               <tr>
-                  <td>
-                     <a routerLink="/manage/team/participants/{{ teamParticipant.id }}/edit" class="btn btn-sm btn-outline-warning">
-                        <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                     </a>
-                  </td>
-                  <td>
-                     <button
-                        type="button"
-                        class="btn btn-sm btn-outline-danger"
-                        (click)="openConfirmModal(confirmModal, teamParticipant, deleteTeamParticipant)"
-                     >
-                        <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
-                     </button>
-                  </td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td class="text-center" colspan="2">
+                        <app-true-false-icons [value]="teamParticipant.ended"></app-true-false-icons>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>
+                        <a routerLink="/manage/team/participants/{{ teamParticipant.id }}/edit" class="btn btn-sm btn-outline-warning">
+                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                        </a>
+                     </td>
+                     <td>
+                        <button
+                           type="button"
+                           class="btn btn-sm btn-outline-danger"
+                           (click)="openConfirmModal(confirmModal, teamParticipant, deleteTeamParticipant)"
+                        >
+                           <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
+                        </button>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
       </tr>
    </tbody>
@@ -278,76 +304,80 @@
       <tr *ngFor="let teamParticipant of teamParticipants">
          <td>
             <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
-               <tbody><tr>
-                  <td>ID: {{ teamParticipant.id }}</td>
-                  <td>
-                     <app-user-logo [user]="teamParticipant.user"></app-user-logo>
-                     <strong>{{ teamParticipant.user.name }}</strong>
-                     <ng-container
-                        [ngTemplateOutlet]="isCaptain"
-                        [ngTemplateOutletContext]="{ teamParticipant: teamParticipant }"
-                     ></ng-container>
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="2" class="text-nowrap">
-                     <app-team-logo [team]="teamParticipant.team"></app-team-logo>
-                     {{ teamParticipant.team.name }}
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="2">
-                     <small class="opacity-75">{{ teamParticipant.competition.title }}</small>
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-center text-nowrap">
-                     Підтв.: <app-true-false-icons [value]="teamParticipant.confirmed"></app-true-false-icons>
-                  </td>
-                  <td class="text-center text-nowrap">
-                     Відхилено: <app-true-false-icons [value]="teamParticipant.refused"></app-true-false-icons>
-                  </td>
-               </tr>
-               <tr>
-                  <td><small>Створено:</small></td>
-                  <td class="text-nowrap text-end">
-                     <small>{{ teamParticipant.created_at | time: 'YYYY-MM-DD HH:mm' }}</small>
-                  </td>
-               </tr>
-               <tr>
-                  <td><small>Змінено:</small></td>
-                  <td class="text-nowrap text-end">
-                     <small class="opacity-75">{{ teamParticipant.updated_at | time: 'fromNow' }}</small>
-                  </td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td>ID: {{ teamParticipant.id }}</td>
+                     <td>
+                        <app-user-logo [user]="teamParticipant.user"></app-user-logo>
+                        <strong>{{ teamParticipant.user.name }}</strong>
+                        <ng-container
+                           [ngTemplateOutlet]="isCaptain"
+                           [ngTemplateOutletContext]="{ teamParticipant: teamParticipant }"
+                        ></ng-container>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="2" class="text-nowrap">
+                        <app-team-logo [team]="teamParticipant.team"></app-team-logo>
+                        {{ teamParticipant.team.name }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="2">
+                        <small class="opacity-75">{{ teamParticipant.competition.title }}</small>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-center text-nowrap">
+                        Підтв.: <app-true-false-icons [value]="teamParticipant.confirmed"></app-true-false-icons>
+                     </td>
+                     <td class="text-center text-nowrap">
+                        Відхилено: <app-true-false-icons [value]="teamParticipant.refused"></app-true-false-icons>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td><small>Створено:</small></td>
+                     <td class="text-nowrap text-end">
+                        <small>{{ teamParticipant.created_at | time : 'YYYY-MM-DD HH:mm' }}</small>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td><small>Змінено:</small></td>
+                     <td class="text-nowrap text-end">
+                        <small class="opacity-75">{{ teamParticipant.updated_at | time : 'fromNow' }}</small>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
          <td class="align-middle">
             <table align="center" class="table table-dark table-bordered w-auto mb-0">
-               <tbody><tr>
-                  <td class="text-center" colspan="2">
-                     <app-true-false-icons [value]="teamParticipant.ended"></app-true-false-icons>
-                  </td>
-               </tr>
-               <tr>
-                  <td>
-                     <a routerLink="/manage/team/participants/{{ teamParticipant.id }}/edit" class="btn btn-sm btn-outline-warning">
-                        <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                     </a>
-                  </td>
-               </tr>
-               <tr>
-                  <td>
-                     <button
-                        type="button"
-                        class="btn btn-sm btn-outline-danger"
-                        (click)="openConfirmModal(confirmModal, teamParticipant, deleteTeamParticipant)"
-                     >
-                        <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
-                     </button>
-                  </td>
-               </tr>
-            </tbody></table>
+               <tbody>
+                  <tr>
+                     <td class="text-center" colspan="2">
+                        <app-true-false-icons [value]="teamParticipant.ended"></app-true-false-icons>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>
+                        <a routerLink="/manage/team/participants/{{ teamParticipant.id }}/edit" class="btn btn-sm btn-outline-warning">
+                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                        </a>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>
+                        <button
+                           type="button"
+                           class="btn btn-sm btn-outline-danger"
+                           (click)="openConfirmModal(confirmModal, teamParticipant, deleteTeamParticipant)"
+                        >
+                           <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
+                        </button>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
          </td>
       </tr>
    </tbody>
