@@ -1,6 +1,6 @@
-<div class="card p-2 pl-lg-5 pr-lg-5">
+<div class="card p-2 ps-lg-5 pe-lg-5">
    <form novalidate [formGroup]="championshipMatchForm" (ngSubmit)="submitted()">
-      <div class="form-row">
+      <div class="row">
          <div class="col-12 col-md-6">
             <app-match-select
                [fGroup]="championshipMatchForm"
@@ -13,10 +13,10 @@
          <div class="col-12 col-md-6">
             <div
                *ngIf="competitions"
-               class="form-group"
+               class="mb-3"
                [class.form-group-invalid]="showFormInvalidClass(championshipMatchForm.get('competition_id'))"
             >
-               <label [attr.for]="'competition_id'" class="font-weight-bold">Змагання:</label>
+               <label [attr.for]="'competition_id'" class="fw-bold form-label">Змагання:</label>
                <ng-select
                   [items]="competitions"
                   bindValue="id"
@@ -34,10 +34,10 @@
             </div>
          </div>
       </div>
-      <div *ngIf="championshipMatchForm.get('number_in_competition')" class="form-row">
+      <div *ngIf="championshipMatchForm.get('number_in_competition')" class="row">
          <div class="col-12 col-md-6">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(championshipMatchForm.get('number_in_competition'))">
-               <label for="number_in_competition" class="font-weight-bold">Номер у змаганні:</label>
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(championshipMatchForm.get('number_in_competition'))">
+               <label for="number_in_competition" class="fw-bold form-label">Номер у змаганні:</label>
                <input type="number" id="number_in_competition" formControlName="number_in_competition" class="form-control" />
                <div [hidden]="!showFormErrorMessage(championshipMatchForm.get('number_in_competition'), 'required')" class="error-message">
                   <small>Номер у змаганні обов'язковий</small>

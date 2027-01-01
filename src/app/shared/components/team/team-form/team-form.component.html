@@ -1,8 +1,8 @@
 <form novalidate [formGroup]="teamForm" (ngSubmit)="submit()">
-   <div class="form-row">
+   <div class="row">
       <div class="col-12 col-md-6">
-         <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(teamForm.get('name'))">
-            <label for="name" class="font-weight-bold">Ім'я:</label>
+         <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(teamForm.get('name'))">
+            <label for="name" class="fw-bold form-label">Ім'я:</label>
             <input type="text" id="name" formControlName="name" autocomplete="off" class="form-control" />
             <div [hidden]="!showFormErrorMessage(teamForm.get('name'), 'required')" class="error-message">
                <small>Ім'я обов'язкове</small>
@@ -16,8 +16,8 @@
          </div>
       </div>
       <div class="col-12 col-md-6">
-         <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(teamForm.get('captain_id'))">
-            <label [attr.for]="'user_id'" class="font-weight-bold">Капітан:</label>
+         <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(teamForm.get('captain_id'))">
+            <label [attr.for]="'user_id'" class="fw-bold form-label">Капітан:</label>
             <app-user-select formControlName="captain_id" [usersList]="captainsList"></app-user-select>
             <div [hidden]="!showFormErrorMessage(teamForm.get('captain_id'), 'required')" class="error-message">
                <small>Капітан обов'язковий</small>
@@ -25,10 +25,10 @@
          </div>
       </div>
    </div>
-   <div class="form-row">
+   <div class="row">
       <div class="col-12 col-md-6">
-         <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(teamForm.get('caption'))">
-            <label for="caption" class="font-weight-bold">Заголовок (Опис/Девіз):</label>
+         <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(teamForm.get('caption'))">
+            <label for="caption" class="fw-bold form-label">Заголовок (Опис/Девіз):</label>
             <textarea id="caption" formControlName="caption" autocomplete="off" rows="3" class="form-control"> </textarea>
             <div [hidden]="!showFormErrorMessage(teamForm.get('caption'), 'maxlength')" class="error-message">
                <small>Заголовок не повинен перевищувати 140 символів</small>
@@ -36,8 +36,8 @@
          </div>
       </div>
       <div class="col-12 col-md-6">
-         <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(teamForm.get('image'))">
-            <label [for]="'image'" class="font-weight-bold">
+         <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(teamForm.get('image'))">
+            <label [for]="'image'" class="fw-bold form-label">
                <app-team-logo *ngIf="team" [team]="team"></app-team-logo>
                Зображення:
             </label>
@@ -51,7 +51,7 @@
          </div>
       </div>
    </div>
-   <div *ngIf="includeAdvancedFormControls" class="form-row">
+   <div *ngIf="includeAdvancedFormControls" class="row">
       <div class="col-12 col-md-6 mb-2">
          <app-checkbox [formGroup]="teamForm" [fControlName]="'stated'" [label]="'Заявлено'"></app-checkbox>
       </div>

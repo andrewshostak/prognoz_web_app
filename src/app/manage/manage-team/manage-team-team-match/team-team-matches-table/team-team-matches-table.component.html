@@ -11,18 +11,20 @@
    </thead>
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
-         <th scope="row" class="text-center align-middle text-muted">{{ teamTeamMatch.id }}</th>
-         <td class="text-right align-middle">
+         <th scope="row" class="text-center align-middle">
+            <span class="opacity-75">{{ teamTeamMatch.id }}</span>
+         </th>
+         <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
                   <td colspan="3">
-                     <strong class="mr-1">{{ teamTeamMatch.home_team.name }}</strong>
+                     <strong class="me-1">{{ teamTeamMatch.home_team.name }}</strong>
                      <app-team-logo [team]="teamTeamMatch.home_team"></app-team-logo>
                   </td>
                </tr>
                <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.home_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.home_dc_sum }}</small>
                   </td>
                   <td>({{ teamTeamMatch.home_points }})</td>
                   <td>
@@ -31,12 +33,12 @@
                </tr>
             </table>
          </td>
-         <td class="text-left align-middle">
+         <td class="text-start align-middle">
             <table class="table-sm mb-0 table-borderless" align="left">
                <tr>
                   <td colspan="3">
                      <app-team-logo [team]="teamTeamMatch.away_team"></app-team-logo>
-                     <strong class="ml-1">{{ teamTeamMatch.away_team.name }}</strong>
+                     <strong class="ms-1">{{ teamTeamMatch.away_team.name }}</strong>
                   </td>
                </tr>
                <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
@@ -45,7 +47,7 @@
                   </td>
                   <td>({{ teamTeamMatch.away_points }})</td>
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.away_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.away_dc_sum }}</small>
                   </td>
                </tr>
             </table>
@@ -61,19 +63,19 @@
          </td>
          <td class="align-middle text-center">
             <div *ngIf="teamTeamMatch.state === teamTeamMatchStates.NotStarted">
-               <a [routerLink]="['/manage', 'team', 'team-matches', teamTeamMatch.id]" class="btn btn-sm btn-outline-warning">
+               <a [routerLink]="['/manage', 'team', 'team-matches', teamTeamMatch.id]" class="btn btn-sm btn-outline-warning me-2 px-2">
                   <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
                </a>
                <button
                   type="button"
-                  class="btn btn-sm btn-outline-danger"
+                  class="btn btn-sm btn-outline-danger px-2"
                   (click)="openDeleteConfirm(confirmModal, teamTeamMatch, deleteTeamTeamMatch)"
                >
                   <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
                </button>
             </div>
             <div>
-               <span class="text-muted">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
+               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time : 'fromNow' }}</span>
             </div>
          </td>
       </tr>
@@ -86,31 +88,35 @@
          <th scope="col" colspan="2">Команди</th>
          <th scope="col">Стадія</th>
          <th scope="col" class="text-center">
-            <table class="table-sm" align="center">
-               <tr>
-                  <th>Стан</th>
-               </tr>
-               <tr>
-                  <th title="Дія / Змінено">Дія/Зм</th>
-               </tr>
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
+               <tbody>
+                  <tr>
+                     <th>Стан</th>
+                  </tr>
+                  <tr>
+                     <th title="Дія / Змінено">Дія/Зм</th>
+                  </tr>
+               </tbody>
             </table>
          </th>
       </tr>
    </thead>
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
-         <th scope="row" class="text-center align-middle text-muted">{{ teamTeamMatch.id }}</th>
-         <td class="text-right align-middle">
+         <th scope="row" class="text-center align-middle">
+            <span class="opacity-75">{{ teamTeamMatch.id }}</span>
+         </th>
+         <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
                   <td colspan="3">
-                     <strong class="mr-1">{{ teamTeamMatch.home_team.name }}</strong>
+                     <strong class="me-1">{{ teamTeamMatch.home_team.name }}</strong>
                      <app-team-logo [team]="teamTeamMatch.home_team"></app-team-logo>
                   </td>
                </tr>
                <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.home_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.home_dc_sum }}</small>
                   </td>
                   <td>({{ teamTeamMatch.home_points }})</td>
                   <td>
@@ -119,12 +125,12 @@
                </tr>
             </table>
          </td>
-         <td class="text-left align-middle">
+         <td class="text-start align-middle">
             <table class="table-sm mb-0 table-borderless" align="left">
                <tr>
                   <td colspan="3">
                      <app-team-logo [team]="teamTeamMatch.away_team"></app-team-logo>
-                     <strong class="ml-1">{{ teamTeamMatch.away_team.name }}</strong>
+                     <strong class="ms-1">{{ teamTeamMatch.away_team.name }}</strong>
                   </td>
                </tr>
                <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
@@ -133,7 +139,7 @@
                   </td>
                   <td>({{ teamTeamMatch.away_points }})</td>
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.away_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.away_dc_sum }}</small>
                   </td>
                </tr>
             </table>
@@ -149,19 +155,19 @@
                ></ng-container>
             </div>
             <div *ngIf="teamTeamMatch.state === teamTeamMatchStates.NotStarted">
-               <a [routerLink]="['/manage', 'team', 'team-matches', teamTeamMatch.id]" class="btn btn-sm btn-outline-warning">
+               <a [routerLink]="['/manage', 'team', 'team-matches', teamTeamMatch.id]" class="btn btn-sm btn-outline-warning me-2 px-2">
                   <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
                </a>
                <button
                   type="button"
-                  class="btn btn-sm btn-outline-danger"
+                  class="btn btn-sm btn-outline-danger px-2"
                   (click)="openDeleteConfirm(confirmModal, teamTeamMatch, deleteTeamTeamMatch)"
                >
                   <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
                </button>
             </div>
             <div>
-               <span class="text-muted">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
+               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time : 'fromNow' }}</span>
             </div>
          </td>
       </tr>
@@ -174,31 +180,35 @@
          <th scope="col" colspan="2">Команди</th>
          <th scope="col">Стадія</th>
          <th scope="col" class="text-center">
-            <table class="table-sm" align="center">
-               <tr>
-                  <th>Стан</th>
-               </tr>
-               <tr>
-                  <th title="Дія / Змінено">Дія/Зм</th>
-               </tr>
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
+               <tbody>
+                  <tr>
+                     <th>Стан</th>
+                  </tr>
+                  <tr>
+                     <th title="Дія / Змінено">Дія/Зм</th>
+                  </tr>
+               </tbody>
             </table>
          </th>
       </tr>
    </thead>
    <tbody>
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
-         <th scope="row" class="text-center align-middle text-muted">{{ teamTeamMatch.id }}</th>
-         <td class="text-right align-middle">
+         <th scope="row" class="text-center align-middle">
+            <span class="opacity-75">{{ teamTeamMatch.id }}</span>
+         </th>
+         <td class="text-end align-middle">
             <table class="table-sm mb-0 table-borderless" align="right">
                <tr>
                   <td colspan="3">
-                     <strong class="mr-1">{{ teamTeamMatch.home_team.name }}</strong>
+                     <strong class="me-1">{{ teamTeamMatch.home_team.name }}</strong>
                      <app-team-logo [team]="teamTeamMatch.home_team"></app-team-logo>
                   </td>
                </tr>
                <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.home_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.home_dc_sum }}</small>
                   </td>
                   <td>({{ teamTeamMatch.home_points }})</td>
                   <td>
@@ -207,12 +217,12 @@
                </tr>
             </table>
          </td>
-         <td class="text-left align-middle">
+         <td class="text-start align-middle">
             <table class="table-sm mb-0 table-borderless" align="left">
                <tr>
                   <td colspan="3">
                      <app-team-logo [team]="teamTeamMatch.away_team"></app-team-logo>
-                     <strong class="ml-1">{{ teamTeamMatch.away_team.name }}</strong>
+                     <strong class="ms-1">{{ teamTeamMatch.away_team.name }}</strong>
                   </td>
                </tr>
                <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
@@ -221,7 +231,7 @@
                   </td>
                   <td>({{ teamTeamMatch.away_points }})</td>
                   <td>
-                     <small class="text-muted">{{ teamTeamMatch.away_dc_sum }}</small>
+                     <small class="opacity-75">{{ teamTeamMatch.away_dc_sum }}</small>
                   </td>
                </tr>
             </table>
@@ -237,19 +247,19 @@
                ></ng-container>
             </div>
             <div *ngIf="teamTeamMatch.state === teamTeamMatchStates.NotStarted">
-               <a [routerLink]="['/manage', 'team', 'team-matches', teamTeamMatch.id]" class="btn btn-sm btn-outline-warning">
+               <a [routerLink]="['/manage', 'team', 'team-matches', teamTeamMatch.id]" class="btn btn-sm btn-outline-warning me-2 px-2">
                   <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
                </a>
                <button
                   type="button"
-                  class="btn btn-sm btn-outline-danger"
+                  class="btn btn-sm btn-outline-danger px-2"
                   (click)="openDeleteConfirm(confirmModal, teamTeamMatch, deleteTeamTeamMatch)"
                >
                   <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
                </button>
             </div>
             <div>
-               <span class="text-muted">Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }}</span>
+               <span class="opacity-75">Змінено {{ teamTeamMatch.updated_at | time : 'fromNow' }}</span>
             </div>
          </td>
       </tr>
@@ -260,69 +270,76 @@
       <tr *ngFor="let teamTeamMatch of teamTeamMatches">
          <td>
             <table class="table-sm mb-0 table-borderless w-100" align="center">
-               <tr>
-                  <td colspan="3" class="text-muted">
-                     ID: <strong>{{ teamTeamMatch.id }}</strong>
-                  </td>
-                  <td colspan="3" class="text-right"><span class="text-muted">Стадія:</span> {{ teamTeamMatch.team_stage.title }}</td>
-               </tr>
-               <tr>
-                  <td colspan="3" class="text-right">
-                     <app-team-logo [team]="teamTeamMatch.home_team"></app-team-logo>
-                  </td>
-                  <td colspan="3" class="text-left">
-                     <app-team-logo [team]="teamTeamMatch.away_team"></app-team-logo>
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="3" class="text-right">
-                     <strong class="mr-1">{{ teamTeamMatch.home_team.name }}</strong>
-                  </td>
-                  <td colspan="3" class="text-left">
-                     <strong class="ml-1">{{ teamTeamMatch.away_team.name }}</strong>
-                  </td>
-               </tr>
-               <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
-                  <td>
-                     <small class="text-muted">{{ teamTeamMatch.home_dc_sum }}</small>
-                  </td>
-                  <td>({{ teamTeamMatch.home_points }})</td>
-                  <td>
-                     <strong>{{ teamTeamMatch.home }}</strong>
-                  </td>
-                  <td>
-                     <strong>{{ teamTeamMatch.away }}</strong>
-                  </td>
-                  <td>({{ teamTeamMatch.away_points }})</td>
-                  <td>
-                     <small class="text-muted">{{ teamTeamMatch.away_dc_sum }}</small>
-                  </td>
-               </tr>
-               <tr class="text-right">
-                  <td colspan="3" class="text-muted text-left">
-                     <small> Змінено {{ teamTeamMatch.updated_at | time: 'fromNow' }} </small>
-                  </td>
-                  <td colspan="3" class="text-right">
-                     <ng-container
-                        [ngTemplateOutlet]="teamTeamMatchState"
-                        [ngTemplateOutletContext]="{ teamTeamMatch: teamTeamMatch }"
-                     ></ng-container>
-                  </td>
-               </tr>
-               <tr *ngIf="teamTeamMatch.state === teamTeamMatchStates.NotStarted">
-                  <td colspan="6" class="text-center">
-                     <a [routerLink]="['/manage', 'team', 'team-matches', teamTeamMatch.id]" class="btn btn-sm btn-outline-warning">
-                        <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                     </a>
-                     <button
-                        type="button"
-                        class="btn btn-sm btn-outline-danger"
-                        (click)="openDeleteConfirm(confirmModal, teamTeamMatch, deleteTeamTeamMatch)"
-                     >
-                        <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
-                     </button>
-                  </td>
-               </tr>
+               <tbody>
+                  <tr>
+                     <td colspan="3">
+                        <span class="opacity-75"
+                           >ID: <strong>{{ teamTeamMatch.id }}</strong></span
+                        >
+                     </td>
+                     <td colspan="3" class="text-end"><span class="opacity-75">Стадія:</span> {{ teamTeamMatch.team_stage.title }}</td>
+                  </tr>
+                  <tr>
+                     <td colspan="3" class="text-end">
+                        <app-team-logo [team]="teamTeamMatch.home_team"></app-team-logo>
+                     </td>
+                     <td colspan="3" class="text-start">
+                        <app-team-logo [team]="teamTeamMatch.away_team"></app-team-logo>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="3" class="text-end">
+                        <strong class="me-1">{{ teamTeamMatch.home_team.name }}</strong>
+                     </td>
+                     <td colspan="3" class="text-start">
+                        <strong class="ms-1">{{ teamTeamMatch.away_team.name }}</strong>
+                     </td>
+                  </tr>
+                  <tr *ngIf="teamTeamMatch.state !== teamTeamMatchStates.NotStarted">
+                     <td>
+                        <small class="opacity-75">{{ teamTeamMatch.home_dc_sum }}</small>
+                     </td>
+                     <td>({{ teamTeamMatch.home_points }})</td>
+                     <td>
+                        <strong>{{ teamTeamMatch.home }}</strong>
+                     </td>
+                     <td>
+                        <strong>{{ teamTeamMatch.away }}</strong>
+                     </td>
+                     <td>({{ teamTeamMatch.away_points }})</td>
+                     <td>
+                        <small class="opacity-75">{{ teamTeamMatch.away_dc_sum }}</small>
+                     </td>
+                  </tr>
+                  <tr class="text-end">
+                     <td colspan="3" class="text-start">
+                        <small class="opacity-75"> Змінено {{ teamTeamMatch.updated_at | time : 'fromNow' }} </small>
+                     </td>
+                     <td colspan="3" class="text-end">
+                        <ng-container
+                           [ngTemplateOutlet]="teamTeamMatchState"
+                           [ngTemplateOutletContext]="{ teamTeamMatch: teamTeamMatch }"
+                        ></ng-container>
+                     </td>
+                  </tr>
+                  <tr *ngIf="teamTeamMatch.state === teamTeamMatchStates.NotStarted">
+                     <td colspan="6" class="text-center">
+                        <a
+                           [routerLink]="['/manage', 'team', 'team-matches', teamTeamMatch.id]"
+                           class="btn btn-sm btn-outline-warning me-2 px-2"
+                        >
+                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                        </a>
+                        <button
+                           type="button"
+                           class="btn btn-sm btn-outline-danger px-2"
+                           (click)="openDeleteConfirm(confirmModal, teamTeamMatch, deleteTeamTeamMatch)"
+                        >
+                           <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
+                        </button>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
       </tr>
@@ -343,6 +360,6 @@
    <ng-container [ngSwitch]="teamTeamMatch.state">
       <strong *ngSwitchCase="teamTeamMatchStates.NotStarted" class="text-info text-nowrap">Не початий</strong>
       <strong *ngSwitchCase="teamTeamMatchStates.Active" class="text-success">Активний</strong>
-      <strong *ngSwitchCase="teamTeamMatchStates.Ended" class="text-muted">Завершений</strong>
+      <strong *ngSwitchCase="teamTeamMatchStates.Ended" class="opacity-75">Завершений</strong>
    </ng-container>
 </ng-template>

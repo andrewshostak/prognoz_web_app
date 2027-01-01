@@ -22,15 +22,15 @@
    </button>
    <button (click)="showTeamStageSelect = !showTeamStageSelect" class="btn btn-outline-secondary" type="button" title="Попередні змагання">
       Попередні змагання
-      <i [hidden]="showTeamStageSelect" class="fa fa-chevron-down ml-1"></i>
-      <i [hidden]="!showTeamStageSelect" class="fa fa-chevron-up ml-1"></i>
+      <i [hidden]="showTeamStageSelect" class="fa fa-chevron-down ms-1"></i>
+      <i [hidden]="!showTeamStageSelect" class="fa fa-chevron-up ms-1"></i>
    </button>
 </ng-template>
 <div *ngIf="showTeamStageSelect" class="card shadow p-3 mb-2">
    <form novalidate [formGroup]="teamStageSelectForm">
-      <div class="form-row">
-         <div class="form-group col-12 col-md-6 col-lg-4 col-xl-3">
-            <label for="season_id" class="font-weight-bold">Сезон:</label>
+      <div class="row">
+         <div class="mb-3 col-12 col-md-6 col-lg-4 col-xl-3">
+            <label for="season_id" class="fw-bold form-label">Сезон:</label>
             <ng-select
                id="season_id"
                placeholder="Оберіть сезон"
@@ -43,8 +43,8 @@
             >
             </ng-select>
          </div>
-         <div *ngIf="competitionsBySeasonId[seasonIdFormValue]?.length > 0" class="form-group col-12 col-md-6 col-lg-4 col-xl-3">
-            <label for="competition_id" class="font-weight-bold">Змагання:</label>
+         <div *ngIf="competitionsBySeasonId[seasonIdFormValue]?.length > 0" class="mb-3 col-12 col-md-6 col-lg-4 col-xl-3">
+            <label for="competition_id" class="fw-bold form-label">Змагання:</label>
             <ng-select
                id="competition_id"
                placeholder="Оберіть змагання"
@@ -60,12 +60,12 @@
          </div>
          <div
             *ngIf="competitionsBySeasonId[seasonIdFormValue]?.length === 0"
-            class="col-12 col-md-6 d-md-flex align-items-center mt-lg-2 ml-lg-1"
+            class="col-12 col-md-6 d-md-flex align-items-center mt-lg-2 ms-lg-1"
          >
             <div class="alert alert-info mb-0 text-center" role="alert">В цьому сезоні відсутні змагання</div>
          </div>
-         <div *ngIf="teamStagesByCompetitionId[competitionIdFormValue]" class="form-group col-12 col-md-6 col-lg-4 col-xl-3">
-            <label for="team_stage_id" class="font-weight-bold">Стадія:</label>
+         <div *ngIf="teamStagesByCompetitionId[competitionIdFormValue]" class="mb-3 col-12 col-md-6 col-lg-4 col-xl-3">
+            <label for="team_stage_id" class="fw-bold form-label">Стадія:</label>
             <ng-select
                id="team_stage_id"
                placeholder="Оберіть стадію"
@@ -81,7 +81,7 @@
          </div>
          <div
             *ngIf="teamStageIdFormValue"
-            class="form-group d-flex align-items-end col-12 col-md-6 col-lg-4 col-xl-3 offset-0 offset-lg-8 offset-xl-0"
+            class="mb-3 d-flex align-items-end col-12 col-md-6 col-lg-4 col-xl-3 offset-0 offset-lg-8 offset-xl-0"
          ></div>
       </div>
    </form>

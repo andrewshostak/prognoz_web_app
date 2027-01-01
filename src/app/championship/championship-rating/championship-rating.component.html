@@ -1,6 +1,6 @@
 <div class="row align-items-end">
-   <div *ngIf="ratingUpdatedAt" class="col-6 offset-6 text-right">
-      <small class="text-muted">Рейтинг оновлено {{ ratingUpdatedAt | time: 'fromNow' }}</small>
+   <div *ngIf="ratingUpdatedAt" class="col-6 offset-6 text-end">
+      <small class="text-muted">Рейтинг оновлено {{ ratingUpdatedAt | time : 'fromNow' }}</small>
    </div>
 </div>
 <app-championship-rating-table [rating]="championshipRatingItems" [authenticatedUser]="authenticatedUser"> </app-championship-rating-table>

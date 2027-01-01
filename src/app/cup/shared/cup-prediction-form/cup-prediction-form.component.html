@@ -25,13 +25,13 @@
             >
                <div class="row">
                   <div class="col-12 text-center text-light">
-                     {{ cupPrediction.cup_match.match.started_at | time: 'DD MMMM HH:mm' }}
+                     {{ cupPrediction.cup_match.match.started_at | time : 'DD MMMM HH:mm' }}
                   </div>
                </div>
                <div class="row align-items-center">
-                  <div class="col-6 col-sm-4 col-md-3 col-lg-4 order-1 order-sm-1 text-right text-light text-sm-center">
+                  <div class="col-6 col-sm-4 col-md-3 col-lg-4 order-1 order-sm-1 text-end text-light text-sm-center">
                      <strong
-                        ><label for="home">{{ cupPrediction.cup_match.match.club_home.title }}</label></strong
+                        ><label class="form-label" for="home">{{ cupPrediction.cup_match.match.club_home.title }}</label></strong
                      >
                   </div>
                   <div class="col-12 col-sm-4 col-md-6 col-lg-4 order-3 order-sm-2 text-center text-light mb-2">
@@ -41,9 +41,9 @@
                             --><input id="away" type="number" min="0" max="9" class="predict-input" formControlName="away" />
                      </div>
                   </div>
-                  <div class="col-6 col-sm-4 col-md-3 col-lg-4 order-2 order-sm-3 text-left text-light text-sm-center">
+                  <div class="col-6 col-sm-4 col-md-3 col-lg-4 order-2 order-sm-3 text-start text-light text-sm-center">
                      <strong
-                        ><label for="away">{{ cupPrediction.cup_match.match.club_away.title }}</label></strong
+                        ><label class="form-label" for="away">{{ cupPrediction.cup_match.match.club_away.title }}</label></strong
                      >
                   </div>
                </div>
@@ -58,10 +58,10 @@
             </div>
          </div>
       </div>
-      <div class="col-12 col-md-2 mb-2 pl-0 pl-md-2 pr-0">
+      <div class="col-12 col-md-2 mb-2 ps-0 ps-md-2 pe-0">
          <button
             *ngIf="!spinnerButton"
-            class="btn btn-block full-height shadow"
+            class="btn w-100 full-height shadow"
             [ngClass]="{
                'btn-outline-primary': isScore,
                'btn-primary': !isScore
@@ -80,11 +80,11 @@
                {{ isScore ? 'Змінити прогноз' : 'Зберегти прогноз' }}
             </span>
          </button>
-         <button *ngIf="spinnerButton" class="btn btn-primary btn-block shadow full-height mt-0" type="button">
+         <button *ngIf="spinnerButton" class="btn btn-primary w-100 shadow full-height mt-0" type="button">
             <i class="fa fa-spinner fa-spin fa-fw fa-lg d-md-none"></i>
             <i class="fa fa-spinner fa-spin fa-fw fa-2x d-none d-md-inline-block"></i>
             <br class="d-none d-lg-block" /><small class="d-none d-lg-block">Зачекайте</small>
-            <span class="sr-only">Loading...</span>
+            <span class="visually-hidden">Loading...</span>
             <span class="d-md-none">Зачекайте</span>
          </button>
       </div>

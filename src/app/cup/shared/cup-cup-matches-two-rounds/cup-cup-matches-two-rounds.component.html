@@ -10,15 +10,15 @@
    <div class="card-body p-0">
       <div
          *ngFor="let wrappedCupCupMatch of wrappedCupCupMatches"
-         class="row no-gutters cursor-pointer cup-match-row pt-1 pb-1"
+         class="row g-0 cursor-pointer cup-match-row pt-1 pb-1"
          [routerLink]="'/cup/cup-matches/' + wrappedCupCupMatch.current.id"
       >
          <div class="col-5 d-flex align-items-center justify-content-end">
-            <small *ngIf="wrappedCupCupMatch.current.home_user.hometown" class="d-none d-sm-block text-muted text-truncate pr-1"
+            <small *ngIf="wrappedCupCupMatch.current.home_user.hometown" class="d-none d-sm-block text-muted text-truncate pe-1"
                >({{ wrappedCupCupMatch.current.home_user.hometown }})</small
             >
             <app-cup-cup-match-user-name
-               class="text-right pr-1 overflow-hidden"
+               class="text-end pe-1 overflow-hidden"
                [count]="wrappedCupCupMatch.current.cup_predictions_home_count"
                [user]="wrappedCupCupMatch.current.home_user"
             ></app-cup-cup-match-user-name>
@@ -45,11 +45,11 @@
          <div class="col-5 d-flex align-items-center justify-content-start">
             <app-user-logo [user]="wrappedCupCupMatch.current.away_user"></app-user-logo>
             <app-cup-cup-match-user-name
-               class="text-left pl-1 overflow-hidden"
+               class="text-start ps-1 overflow-hidden"
                [count]="wrappedCupCupMatch.current.cup_predictions_away_count"
                [user]="wrappedCupCupMatch.current.away_user"
             ></app-cup-cup-match-user-name>
-            <small *ngIf="wrappedCupCupMatch.current.away_user.hometown" class="d-none d-sm-block text-muted text-truncate pl-1"
+            <small *ngIf="wrappedCupCupMatch.current.away_user.hometown" class="d-none d-sm-block text-muted text-truncate ps-1"
                >({{ wrappedCupCupMatch.current.away_user.hometown }})</small
             >
          </div>

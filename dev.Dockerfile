@@ -3,7 +3,7 @@ FROM node:14.17.4-alpine as builder
 ENV NG_CLI_ANALYTICS=false
 
 RUN npm install -g npm@8
-RUN npm install -g @angular/cli@12.2.18
+RUN npm install -g @angular/cli@13.3.11
 
 WORKDIR /app
 

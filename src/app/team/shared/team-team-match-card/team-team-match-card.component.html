@@ -1,10 +1,10 @@
 <div class="card cursor-pointer list-group-item-action" (click)="toggleDetailsVisibility()">
    <div class="card-body">
       <div class="row" title="Натисніть для більш детальної інформації">
-         <div class="col-4 col-sm-5 text-right">
+         <div class="col-4 col-sm-5 text-end">
             <strong class="d-none d-sm-inline">{{ teamTeamMatch.home_team.name }}</strong>
             <small class="d-sm-none">{{ teamTeamMatch.home_team.name }}</small>
-            <div class="d-none d-sm-inline ml-1">
+            <div class="d-none d-sm-inline ms-1">
                <app-team-logo [team]="teamTeamMatch.home_team"></app-team-logo>
             </div>
          </div>
@@ -16,8 +16,8 @@
             <i [hidden]="!detailsExpanded || spinnerTeamMatches" class="fa fa-chevron-up fa-lg text-primary d-sm-none"></i>
             <i [hidden]="!spinnerTeamMatches" class="fa fa-spinner fa-spin fa-lg text-primary d-sm-none"></i>
          </div>
-         <div class="col-4 col-sm-5 text-left">
-            <div class="d-none d-sm-inline mr-1">
+         <div class="col-4 col-sm-5 text-start">
+            <div class="d-none d-sm-inline me-1">
                <app-team-logo [team]="teamTeamMatch.away_team"></app-team-logo>
             </div>
             <small class="d-sm-none">{{ teamTeamMatch.away_team.name }}</small>
@@ -31,49 +31,51 @@
                class="pull-right fa fa-chevron-up fa-lg text-primary d-none d-sm-inline"
             ></i>
             <i [hidden]="!spinnerTeamMatches" class="pull-right fa fa-spinner fa-spin fa-lg fa-fw text-primary d-none d-sm-inline"></i>
-            <span class="sr-only">Loading...</span>
+            <span class="visually-hidden">Loading...</span>
          </div>
       </div>
    </div>
 </div>
-<div [hidden]="!detailsExpanded" [ngClass]="{ 'mt-1': teamMatchesForTemplate.length }">
+<div [hidden]="!detailsExpanded">
    <!-- no team matches -->
    <app-info *ngIf="!spinnerTeamMatches && !teamMatchesForTemplate.length" [message]="noTeamMatches"></app-info>
    <div class="row">
       <div *ngIf="teamMatchesForTemplate.length" class="col-12">
          <!-- team-team match details -->
-         <table class="table table-sm table-bordered mb-1">
-            <tr>
-               <td class="text-center align-middle">
-                  {{ teamTeamMatch.home_points ? teamTeamMatch.home_points : 0 }} /
-                  {{ teamTeamMatch.home_dc_sum ? teamTeamMatch.home_dc_sum : '0.000' }}
-               </td>
-               <td class="text-center text-muted">
-                  <small>Очки / <abbr title="Коефіцієнт складноті">КС</abbr> за схемою чемпіонату</small>
-               </td>
-               <td class="text-center align-middle">
-                  {{ teamTeamMatch.away_points ? teamTeamMatch.away_points : 0 }} /
-                  {{ teamTeamMatch.away_dc_sum ? teamTeamMatch.away_dc_sum : '0.000' }}
-               </td>
-            </tr>
-            <tr>
-               <td class="text-center" [ngClass]="{ 'font-weight-bold': teamTeamMatch.home_team_goalkeeper_id }">
-                  <div *ngIf="teamTeamMatch.home_team_goalkeeper_id" class="d-none d-lg-inline">
-                     <!-- check if goalkeeper info is present  -->
-                     <app-user-logo [user]="teamTeamMatch.home_team_goalkeeper"></app-user-logo>
-                  </div>
-                  {{ teamTeamMatch.home_team_goalkeeper_id ? teamTeamMatch.home_team_goalkeeper.name : '-' }}
-               </td>
-               <td class="text-center text-muted align-middle"><small>Воротар</small></td>
-               <td class="text-center" [ngClass]="{ 'font-weight-bold': teamTeamMatch.home_team_goalkeeper_id }">
-                  {{ teamTeamMatch.away_team_goalkeeper_id ? teamTeamMatch.away_team_goalkeeper.name : '-' }}
-                  <div *ngIf="teamTeamMatch.away_team_goalkeeper" class="d-none d-lg-inline">
-                     <app-user-logo [user]="teamTeamMatch.away_team_goalkeeper"></app-user-logo>
-                  </div>
-               </td>
-            </tr>
+         <table class="table table-sm table-bordered mb-0">
+            <tbody>
+               <tr>
+                  <td class="text-center align-middle">
+                     {{ teamTeamMatch.home_points ? teamTeamMatch.home_points : 0 }} /
+                     {{ teamTeamMatch.home_dc_sum ? teamTeamMatch.home_dc_sum : '0.000' }}
+                  </td>
+                  <td class="text-center text-muted">
+                     <small>Очки / <abbr title="Коефіцієнт складноті">КС</abbr> за схемою чемпіонату</small>
+                  </td>
+                  <td class="text-center align-middle">
+                     {{ teamTeamMatch.away_points ? teamTeamMatch.away_points : 0 }} /
+                     {{ teamTeamMatch.away_dc_sum ? teamTeamMatch.away_dc_sum : '0.000' }}
+                  </td>
+               </tr>
+               <tr>
+                  <td class="text-center" [ngClass]="{ 'fw-bold': teamTeamMatch.home_team_goalkeeper_id }">
+                     <div *ngIf="teamTeamMatch.home_team_goalkeeper_id" class="d-none d-lg-inline">
+                        <!-- check if goalkeeper info is present  -->
+                        <app-user-logo [user]="teamTeamMatch.home_team_goalkeeper"></app-user-logo>
+                     </div>
+                     {{ teamTeamMatch.home_team_goalkeeper_id ? teamTeamMatch.home_team_goalkeeper.name : '-' }}
+                  </td>
+                  <td class="text-center text-muted align-middle"><small>Воротар</small></td>
+                  <td class="text-center" [ngClass]="{ 'fw-bold': teamTeamMatch.home_team_goalkeeper_id }">
+                     {{ teamTeamMatch.away_team_goalkeeper_id ? teamTeamMatch.away_team_goalkeeper.name : '-' }}
+                     <div *ngIf="teamTeamMatch.away_team_goalkeeper" class="d-none d-lg-inline">
+                        <app-user-logo [user]="teamTeamMatch.away_team_goalkeeper"></app-user-logo>
+                     </div>
+                  </td>
+               </tr>
+            </tbody>
          </table>
-         <table class="table table-sm table-bordered table-striped table-hover mb-1">
+         <table class="table table-sm table-bordered table-striped table-hover mb-0">
             <thead>
                <tr>
                   <th class="text-muted text-center" title="Прогноз першої команди">
@@ -84,8 +86,8 @@
                      <small class="d-none d-sm-inline">Гравець</small>
                      <small class="d-sm-none">Г.</small>
                   </th>
-                  <th class="text-muted text-right" title="Господарі">
-                     <i class="fa fa-home d-lg-none pr-1" aria-hidden="true"></i>
+                  <th class="text-muted text-end" title="Господарі">
+                     <i class="fa fa-home d-lg-none pe-1" aria-hidden="true"></i>
                      <small class="d-none d-lg-inline">Господарі</small>
                   </th>
                   <th class="text-muted text-center" title="Результат матчу">
@@ -93,8 +95,8 @@
                      <small class="d-none d-lg-inline d-xl-none">Р.</small>
                      <i class="fa fa-soccer-ball-o d-lg-none" aria-hidden="true"></i>
                   </th>
-                  <th class="text-muted text-left" title="Гості">
-                     <i class="fa fa-plane d-lg-none pl-1" aria-hidden="true"></i>
+                  <th class="text-muted text-start" title="Гості">
+                     <i class="fa fa-plane d-lg-none ps-1" aria-hidden="true"></i>
                      <small class="d-none d-lg-inline">Гості</small>
                   </th>
                   <th class="text-muted text-center" title="Прогнозист другої команди">
@@ -120,7 +122,7 @@
                      <app-custom-content-with-tooltip [tooltipText]="teamMatch.homePredictionTitle" [placement]="'right'">
                         <table class="w-100">
                            <tr *ngIf="teamMatch.teamMatch.are_predictions_viewable" class="text-center bg-transparent">
-                              <td class="w-50 border-left-0 border-top-0 border-bottom-0 text-nowrap align-middle">
+                              <td class="w-50 border-end text-nowrap align-middle">
                                  <span class="d-none d-sm-inline">{{
                                     teamMatch.homePrediction.prediction?.predicted_at
                                        ? teamMatch.homePrediction.prediction.home + ' : ' + teamMatch.homePrediction.prediction.away
@@ -132,7 +134,7 @@
                                        : '-'
                                  }}</small>
                               </td>
-                              <td class="w-50 border-right-0 border-top-0 border-bottom-0 align-middle">
+                              <td class="w-50 border-start align-middle">
                                  <span class="d-none d-sm-inline">{{
                                     teamMatch.homePrediction.prediction?.user_id ? teamMatch.homePrediction.prediction.user.name : '-'
                                  }}</span>
@@ -150,7 +152,7 @@
                         </table>
                      </app-custom-content-with-tooltip>
                   </td>
-                  <td class="align-middle text-right">
+                  <td class="align-middle text-end">
                      <span
                         *ngIf="teamMatch.homePrediction.guessed && !teamMatch.homePrediction.blocked"
                         class="pull-left text-success d-none d-lg-inline"
@@ -191,7 +193,7 @@
                         </app-prediction-with-tooltip>
                      </strong>
                   </td>
-                  <td class="align-middle text-left">
+                  <td class="align-middle text-start">
                      <app-club-logo [club]="teamMatch.teamMatch.match.club_away"></app-club-logo>
                      <small class="d-none d-lg-inline d-xl-none">{{ teamMatch.teamMatch.match.club_away.title }}</small>
                      <span class="d-none d-xl-inline">{{ teamMatch.teamMatch.match.club_away.title }}</span>
@@ -228,7 +230,7 @@
                      <app-custom-content-with-tooltip [tooltipText]="teamMatch.awayPredictionTitle" [placement]="'left'">
                         <table class="w-100">
                            <tr *ngIf="teamMatch.teamMatch.are_predictions_viewable" class="text-center bg-transparent">
-                              <td class="w-50 border-left-0 border-top-0 border-bottom-0 align-middle">
+                              <td class="w-50 border-end align-middle">
                                  <span class="d-none d-sm-inline">{{
                                     teamMatch.awayPrediction.prediction?.user_id ? teamMatch.awayPrediction.prediction.user.name : '-'
                                  }}</span>
@@ -236,7 +238,7 @@
                                     <app-user-logo [user]="teamMatch.awayPrediction.prediction.user"></app-user-logo>
                                  </div>
                               </td>
-                              <td class="w-50 border-right-0 border-top-0 border-bottom-0 text-nowrap align-middle">
+                              <td class="w-50 border-start text-nowrap align-middle">
                                  <span class="d-none d-sm-inline">{{
                                     teamMatch.awayPrediction.prediction?.predicted_at
                                        ? teamMatch.awayPrediction.prediction.home + ' : ' + teamMatch.awayPrediction.prediction.away

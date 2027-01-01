@@ -1,9 +1,9 @@
-<div class="card p-2 pl-lg-5 pr-lg-5">
+<div class="card p-2 ps-lg-5 pe-lg-5">
    <form novalidate [formGroup]="matchForm" (ngSubmit)="submitted()">
-      <div class="form-row">
+      <div class="row">
          <div class="col-12 col-md-4 order-5 order-md-1">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(matchForm.get('home_club_id'))">
-               <label [attr.for]="'home_club_id'" class="font-weight-bold">Господарі:</label>
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(matchForm.get('home_club_id'))">
+               <label [attr.for]="'home_club_id'" class="fw-bold form-label">Господарі:</label>
                <app-club-select formControlName="home_club_id" [clubsList]="match ? [match.club_home] : []"></app-club-select>
                <div [hidden]="!showFormErrorMessage(matchForm.get('home_club_id'), 'required')" class="error-message">
                   <small>Вибір першої команди обов'язковий</small>
@@ -11,17 +11,15 @@
             </div>
          </div>
          <div class="col-sm-3 d-none d-sm-flex d-md-none order-1 align-items-center justify-content-end">
-            <label [attr.for]="'home'" class="m-0"
-               ><span class="text-muted">Господарі</span> <span class="font-weight-bold">Голи</span></label
-            >
+            <label [attr.for]="'home'" class="m-0 form-label"><span class="text-muted">Господарі</span> <span class="fw-bold">Голи</span></label>
          </div>
          <div class="col-6 col-sm-3 col-md-1 order-2 order-md-2">
-            <div class="form-group mb-2 mb-sm-0 mb-md-2" [class.form-group-invalid]="showFormInvalidClass(matchForm.get('home'))">
-               <label [attr.for]="'home'" class="d-inline-block d-sm-none d-md-inline-block font-weight-bold">
+            <div class="mb-3 mb-2 mb-sm-0 mb-md-2" [class.form-group-invalid]="showFormInvalidClass(matchForm.get('home'))">
+               <label [attr.for]="'home'" class="d-inline-block d-sm-none d-md-inline-block fw-bold form-label">
                   <span class="d-inline d-sm-none text-muted"><i class="fa fa-home" aria-hidden="true"></i></span>
                   Голи:
                </label>
-               <input type="number" id="home" formControlName="home" class="form-control font-weight-bold text-center" />
+               <input type="number" id="home" formControlName="home" class="form-control fw-bold text-center" />
                <div [hidden]="!showFormErrorMessage(matchForm.get('home'), 'min')" class="error-message">
                   <small>Мінімальне значення: 0</small>
                </div>
@@ -41,18 +39,18 @@
                <i class="fa fa-arrows-h" aria-hidden="true"></i>
             </button>
          </div>
-         <div class="col-12 order-6 d-md-none position-relative">
+         <div class="col-12 order-last d-md-none position-relative">
             <button type="button" class="swap-btn btn btn-outline-primary position-absolute" (click)="swapClubs()">
                <i class="fa fa-arrows-v" aria-hidden="true"></i>
             </button>
          </div>
          <div class="col-6 col-sm-3 col-md-1 order-3 order-md-4">
-            <div class="form-group mb-2 mb-sm-0 mb-md-2" [class.form-group-invalid]="showFormInvalidClass(matchForm.get('away'))">
-               <label [attr.for]="'away'" class="d-inline-block d-sm-none d-md-inline-block font-weight-bold">
+            <div class="mb-3 mb-2 mb-sm-0 mb-md-2" [class.form-group-invalid]="showFormInvalidClass(matchForm.get('away'))">
+               <label [attr.for]="'away'" class="d-inline-block d-sm-none d-md-inline-block fw-bold form-label">
                   <span class="d-inline d-sm-none text-muted"><i class="fa fa-plane" aria-hidden="true"></i></span>
                   Голи:
                </label>
-               <input type="number" id="away" formControlName="away" class="form-control font-weight-bold text-center" />
+               <input type="number" id="away" formControlName="away" class="form-control fw-bold text-center" />
                <div [hidden]="!showFormErrorMessage(matchForm.get('away'), 'min')" class="error-message">
                   <small>Мінімальне значення: 0</small>
                </div>
@@ -68,11 +66,11 @@
             </div>
          </div>
          <div class="col-sm-3 d-none d-sm-flex d-md-none order-4 align-items-center">
-            <label [attr.for]="'away'" class="m-0"><span class="font-weight-bold">Голи</span> <span class="text-muted">Гості</span></label>
+            <label [attr.for]="'away'" class="m-0 form-label"><span class="fw-bold">Голи</span> <span class="text-muted">Гості</span></label>
          </div>
-         <div class="col-12 col-md-4 order-7">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(matchForm.get('away_club_id'))">
-               <label [attr.for]="'away_club_id'" class="font-weight-bold">Гості:</label>
+         <div class="col-12 col-md-4 order-last">
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(matchForm.get('away_club_id'))">
+               <label [attr.for]="'away_club_id'" class="fw-bold form-label">Гості:</label>
                <app-club-select formControlName="away_club_id" [clubsList]="match ? [match.club_away] : []"></app-club-select>
                <div [hidden]="!showFormErrorMessage(matchForm.get('away_club_id'), 'required')" class="error-message">
                   <small>Вибір другої команди обов'язковий</small>
@@ -81,157 +79,133 @@
          </div>
       </div>
       <div [ngClass]="{ 'p-2 border border-danger rounded': startDateFormGroup.invalid }">
-         <div class="start-date form-row" [formGroup]="startDateFormGroup">
+         <div class="start-date row" [formGroup]="startDateFormGroup">
             <div class="d-none d-lg-block col">
-               <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('year'))">
-                  <label for="year" class="font-weight-bold">Рік:</label>
+               <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('year'))">
+                  <label for="year" class="fw-bold form-label">Рік:</label>
                   <div class="input-group">
-                     <div class="input-group-prepend">
-                        <button type="button" class="btn btn-outline-primary" (click)="decreaseTime('year')">
+                     <button type="button" class="btn btn-outline-primary" (click)="decreaseTime('year')">
                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                      <input type="number" id="year" class="form-control text-center" formControlName="year" />
-                     <div class="input-group-append">
-                        <button type="button" class="btn btn-outline-primary" (click)="increaseTime('year')">
+                     <button type="button" class="btn btn-outline-primary" (click)="increaseTime('year')">
                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                   </div>
                </div>
             </div>
             <div class="col">
-               <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('month'))">
-                  <label for="month" class="d-none d-sm-block font-weight-bold">Місяць:</label>
-                  <label for="month" class="d-block d-sm-none font-weight-bold">Міс:</label>
-                  <button type="button" class="d-block d-sm-none btn btn-outline-primary btn-block" (click)="increaseTime('month')">
+               <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('month'))">
+                  <label for="month" class="d-none d-sm-block fw-bold form-label">Місяць:</label>
+                  <label for="month" class="d-block d-sm-none fw-bold form-label">Міс:</label>
+                  <button type="button" class="d-block d-sm-none btn btn-outline-primary w-100" (click)="increaseTime('month')">
                      <i class="fa fa-chevron-up" aria-hidden="true"></i>
                   </button>
                   <div class="input-group">
-                     <div class="d-none d-sm-block input-group-prepend">
-                        <button type="button" class="btn btn-outline-primary" (click)="decreaseTime('month')">
+                     <button type="button" class="d-none d-sm-block btn btn-outline-primary" (click)="decreaseTime('month')">
                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                      <input type="number" id="month" class="form-control text-center" formControlName="month" />
-                     <div class="d-none d-sm-block input-group-append">
-                        <button type="button" class="btn btn-outline-primary" (click)="increaseTime('month')">
+                     <button type="button" class="d-none d-sm-block btn btn-outline-primary" (click)="increaseTime('month')">
                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                   </div>
-                  <button type="button" class="d-block d-sm-none btn btn-outline-primary btn-block" (click)="decreaseTime('month')">
+                  <button type="button" class="d-block d-sm-none btn btn-outline-primary w-100" (click)="decreaseTime('month')">
                      <i class="fa fa-chevron-down" aria-hidden="true"></i>
                   </button>
                </div>
             </div>
             <div class="col">
-               <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('date'))">
-                  <label for="date" class="d-none d-sm-block font-weight-bold">Число:</label>
-                  <label for="date" class="d-block d-sm-none font-weight-bold">Чис:</label>
-                  <button type="button" class="d-block d-sm-none btn btn-outline-primary btn-block" (click)="increaseTime('date')">
+               <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('date'))">
+                  <label for="date" class="d-none d-sm-block fw-bold form-label">Число:</label>
+                  <label for="date" class="d-block d-sm-none fw-bold form-label">Чис:</label>
+                  <button type="button" class="d-block d-sm-none btn btn-outline-primary w-100" (click)="increaseTime('date')">
                      <i class="fa fa-chevron-up" aria-hidden="true"></i>
                   </button>
                   <div class="input-group">
-                     <div class="d-none d-sm-block input-group-prepend">
-                        <button type="button" class="btn btn-outline-primary" (click)="decreaseTime('date')">
+                     <button type="button" class="d-none d-sm-block btn btn-outline-primary" (click)="decreaseTime('date')">
                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                      <input type="number" id="date" class="form-control text-center" formControlName="date" />
-                     <div class="d-none d-sm-block input-group-append">
-                        <button type="button" class="btn btn-outline-primary" (click)="increaseTime('date')">
+                     <button type="button" class="d-none d-sm-block btn btn-outline-primary" (click)="increaseTime('date')">
                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                   </div>
-                  <button type="button" class="d-block d-sm-none btn btn-outline-primary btn-block" (click)="decreaseTime('date')">
+                  <button type="button" class="d-block d-sm-none btn btn-outline-primary w-100" (click)="decreaseTime('date')">
                      <i class="fa fa-chevron-down" aria-hidden="true"></i>
                   </button>
                </div>
             </div>
             <div class="col">
-               <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('hour'))">
-                  <label for="hour" class="d-none d-sm-block font-weight-bold">Година:</label>
-                  <label for="hour" class="d-block d-sm-none font-weight-bold">Год:</label>
-                  <button type="button" class="d-block d-sm-none btn btn-outline-primary btn-block" (click)="increaseTime('hour')">
+               <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('hour'))">
+                  <label for="hour" class="d-none d-sm-block fw-bold form-label">Година:</label>
+                  <label for="hour" class="d-block d-sm-none fw-bold form-label">Год:</label>
+                  <button type="button" class="d-block d-sm-none btn btn-outline-primary w-100" (click)="increaseTime('hour')">
                      <i class="fa fa-chevron-up" aria-hidden="true"></i>
                   </button>
                   <div class="input-group">
-                     <div class="d-none d-sm-block input-group-prepend">
-                        <button type="button" class="btn btn-outline-primary" (click)="decreaseTime('hour')">
+                     <button type="button" class="d-none d-sm-block btn btn-outline-primary" (click)="decreaseTime('hour')">
                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                      <input type="number" id="hour" class="form-control text-center" formControlName="hour" />
-                     <div class="d-none d-sm-block input-group-append">
-                        <button type="button" class="btn btn-outline-primary" (click)="increaseTime('hour')">
+                     <button type="button" class="d-none d-sm-block btn btn-outline-primary" (click)="increaseTime('hour')">
                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                   </div>
-                  <button type="button" class="d-block d-sm-none btn btn-outline-primary btn-block" (click)="decreaseTime('hour')">
+                  <button type="button" class="d-block d-sm-none btn btn-outline-primary w-100" (click)="decreaseTime('hour')">
                      <i class="fa fa-chevron-down" aria-hidden="true"></i>
                   </button>
                </div>
             </div>
             <div class="col">
-               <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('minute'))">
-                  <label for="minute" class="d-none d-sm-block font-weight-bold">Хвилина:</label>
-                  <label for="minute" class="d-block d-sm-none font-weight-bold">Хв:</label>
-                  <button type="button" class="d-block d-sm-none btn btn-outline-primary btn-block" (click)="increaseTime('minute')">
+               <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('minute'))">
+                  <label for="minute" class="d-none d-sm-block fw-bold form-label">Хвилина:</label>
+                  <label for="minute" class="d-block d-sm-none fw-bold form-label">Хв:</label>
+                  <button type="button" class="d-block d-sm-none btn btn-outline-primary w-100" (click)="increaseTime('minute')">
                      <i class="fa fa-chevron-up" aria-hidden="true"></i>
                   </button>
                   <div class="input-group">
-                     <div class="d-none d-sm-block input-group-prepend">
-                        <button type="button" class="btn btn-outline-primary" (click)="decreaseTime('minute')">
+                     <button type="button" class="d-none d-sm-block btn btn-outline-primary" (click)="decreaseTime('minute')">
                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                      <input type="number" id="minute" class="form-control text-center" formControlName="minute" />
-                     <div class="d-none d-sm-block input-group-append">
-                        <button type="button" class="btn btn-outline-primary" (click)="increaseTime('minute')">
+                     <button type="button" class="d-none d-sm-block btn btn-outline-primary" (click)="increaseTime('minute')">
                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                   </div>
-                  <button type="button" class="d-block d-sm-none btn btn-outline-primary btn-block" (click)="decreaseTime('minute')">
+                  <button type="button" class="d-block d-sm-none btn btn-outline-primary w-100" (click)="decreaseTime('minute')">
                      <i class="fa fa-chevron-down" aria-hidden="true"></i>
                   </button>
                </div>
             </div>
          </div>
-         <div class="form-row" [formGroup]="startDateFormGroup">
+         <div class="row" [formGroup]="startDateFormGroup">
             <div class="d-block d-lg-none col-3">
-               <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('year'))">
-                  <label for="year" class="font-weight-bold">Рік:</label>
-                  <button type="button" class="d-block d-sm-none btn btn-outline-primary btn-block" (click)="increaseTime('year')">
+               <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(startDateFormGroup.get('year'))">
+                  <label for="year" class="fw-bold form-label">Рік:</label>
+                  <button type="button" class="d-block d-sm-none btn btn-outline-primary w-100" (click)="increaseTime('year')">
                      <i class="fa fa-chevron-up" aria-hidden="true"></i>
                   </button>
                   <div class="input-group">
-                     <div class="d-none d-sm-block input-group-prepend">
-                        <button type="button" class="btn btn-outline-primary" (click)="decreaseTime('year')">
+                     <button type="button" class="d-none d-sm-block btn btn-outline-primary" (click)="decreaseTime('year')">
                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                      <input type="number" id="year" class="form-control text-center" formControlName="year" />
-                     <div class="d-none d-sm-block input-group-append">
-                        <button type="button" class="btn btn-outline-primary" (click)="increaseTime('year')">
+                     <button type="button" class="d-none d-sm-block btn btn-outline-primary" (click)="increaseTime('year')">
                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                        </button>
-                     </div>
+                     </button>
                   </div>
-                  <button type="button" class="d-block d-sm-none btn btn-outline-primary btn-block" (click)="decreaseTime('year')">
+                  <button type="button" class="d-block d-sm-none btn btn-outline-primary w-100" (click)="decreaseTime('year')">
                      <i class="fa fa-chevron-down" aria-hidden="true"></i>
                   </button>
                </div>
             </div>
             <div class="col">
-               <label class="font-weight-bold d-block">Час початку:</label>
+               <label class="fw-bold d-block form-label">Час початку:</label>
                <button
                   *ngFor="let timeTemplate of timeTemplates"
                   type="button"
-                  class="btn btn-outline-primary mr-xl-1"
+                  class="btn btn-outline-primary me-xl-1"
                   (click)="setTimeTemplateInForm(timeTemplate)"
                >
                   {{ timeTemplate.hour }}:{{ timeTemplate.minute < 10 ? '0' + timeTemplate.minute : timeTemplate.minute }}

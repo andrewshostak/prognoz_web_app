@@ -4,21 +4,23 @@
       {{ competition.title }}
    </div>
    <div class="card-body">
-      <table class="table table-sm table-striped table-bordered mb-0">
-         <tr>
-            <td class="align-middle">Статус</td>
-            <td class="text-center">
-               <ng-container *ngTemplateOutlet="teamCompetitionState; context: { $implicit: competition }"></ng-container>
-            </td>
-         </tr>
-         <tr>
-            <td>Кількість заявлених команд</td>
-            <td class="text-center align-middle">{{ teams.length }}</td>
-         </tr>
-         <tr>
-            <td>Кількість підтверджених команд</td>
-            <td class="text-center align-middle">{{ numberOfConfirmedTeams }}</td>
-         </tr>
+      <table class="table table-sm table-bordered mb-0">
+         <tbody>
+            <tr>
+               <td class="align-middle">Статус</td>
+               <td class="text-center">
+                  <ng-container *ngTemplateOutlet="teamCompetitionState; context: { $implicit: competition }"></ng-container>
+               </td>
+            </tr>
+            <tr>
+               <td>Кількість заявлених команд</td>
+               <td class="text-center align-middle">{{ teams.length }}</td>
+            </tr>
+            <tr>
+               <td>Кількість підтверджених команд</td>
+               <td class="text-center align-middle">{{ numberOfConfirmedTeams }}</td>
+            </tr>
+         </tbody>
       </table>
    </div>
 </div>

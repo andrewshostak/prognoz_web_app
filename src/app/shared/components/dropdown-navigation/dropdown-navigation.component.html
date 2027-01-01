@@ -1,31 +1,27 @@
 <div class="input-group shadow rounded" [formGroup]="form" [ngClass]="formSize ? 'input-group-' + formSize : ''">
-   <div class="input-group-prepend rounded">
-      <button
-         type="button"
-         class="btn"
-         (click)="previous()"
-         [ngClass]="isFirst() ? 'btn-outline-secondary' : 'btn-outline-primary'"
-         [disabled]="isFirst()"
-      >
-         <i class="fa fa-chevron-circle-left" aria-hidden="true"></i>
-         <small [hidden]="formSize === 'sm'" class="d-none d-lg-inline font-weight-bold">Попередній</small>
-      </button>
-   </div>
-   <select class="custom-select border border-primary" [ngClass]="formSize ? 'form-control-' + formSize : ''" id="id" formControlName="id">
+   <button
+      type="button"
+      class="btn rounded-start"
+      (click)="previous()"
+      [ngClass]="isFirst() ? 'btn-outline-secondary' : 'btn-outline-primary'"
+      [disabled]="isFirst()"
+   >
+      <i class="fa fa-chevron-circle-left" aria-hidden="true"></i>
+      <small [hidden]="formSize === 'sm'" class="d-none d-lg-inline fw-bold">Попередній</small>
+   </button>
+   <select class="form-select border border-primary" [ngClass]="formSize ? 'form-control-' + formSize : ''" id="id" formControlName="id">
       <option *ngFor="let dropdownItem of dropdownItems" [ngValue]="dropdownItem.id">
          {{ dropdownItem.title }}
       </option>
    </select>
-   <div class="input-group-append rounded">
-      <button
-         type="button"
-         class="btn"
-         (click)="next()"
-         [ngClass]="isLast() ? 'btn-outline-secondary' : 'btn-outline-primary'"
-         [disabled]="isLast()"
-      >
-         <small [hidden]="formSize === 'sm'" class="d-none d-lg-inline font-weight-bold">Наступний</small>
-         <i class="fa fa-chevron-circle-right" aria-hidden="true"></i>
-      </button>
-   </div>
+   <button
+      type="button"
+      class="btn rounded-end"
+      (click)="next()"
+      [ngClass]="isLast() ? 'btn-outline-secondary' : 'btn-outline-primary'"
+      [disabled]="isLast()"
+   >
+      <small [hidden]="formSize === 'sm'" class="d-none d-lg-inline fw-bold">Наступний</small>
+      <i class="fa fa-chevron-circle-right" aria-hidden="true"></i>
+   </button>
 </div>

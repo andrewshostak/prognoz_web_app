@@ -1,8 +1,15 @@
 @import '../node_modules/bootswatch/dist/sandstone/_variables.scss';
 @import '../node_modules/bootstrap/scss/bootstrap.scss';
 @import '../node_modules/bootswatch/dist/sandstone/_bootswatch.scss';
-// uses bootstrap/bootswatch theme colors ($success/$danger/$info/...), must come after the imports above
-@import '~ngx-toastr/toastr-bs4-alert';
+// Bootstrap 5 shrank card-header/card-footer padding from Bootstrap 4's .75rem/1.25rem
+// to .5rem/1rem. Restore the old values to match the rest of the site's spacing.
+.card {
+   --bs-card-cap-padding-y: calc(var(--bs-card-spacer-y) * 0.75);
+   --bs-card-cap-padding-x: calc(var(--bs-card-spacer-x) * 1.25);
+}
+// TODO: switch back to the theme-aware '~ngx-toastr/toastr-bs5-alert' once ngx-toastr is bumped to v16+ (requires Angular 14+).
+// toastr-bs4-alert's theme-color-level() calls are broken under Bootstrap 5, so using the plain, non-themed styles for now.
+@import '~ngx-toastr/toastr';
 @import '~@ng-select/ng-select/themes/default.theme.css';
 
 html,
@@ -60,7 +67,7 @@ body {
 
    // new styles for form errors
    form {
-      .form-group.form-group-invalid {
+      .form-group-invalid {
          label {
             color: $danger;
          }
@@ -151,7 +158,7 @@ body {
 
    // to make list items look like a table rows
    .cup-match-row:nth-child(odd) {
-      background-color: $table-accent-bg;
+      background-color: $table-striped-bg;
    }
    .cup-match-row:hover {
       background-color: $table-hover-bg;

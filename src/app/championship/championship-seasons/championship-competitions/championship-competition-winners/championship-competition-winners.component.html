@@ -1,17 +1,13 @@
 <div *ngIf="competition && competition.winners.length">
    <h4>Переможці</h4>
-   <div class="container-fluid">
-      <div class="row">
-         <div class="card-group shadow">
-            <div *ngFor="let winner of competition.winners | slice: 0:3" class="card text-center mb-2 mb-sm-0">
-               <div routerLink="../users/{{ winner.user_id }}" class="card-header cursor-pointer">
-                  <app-user-logo [user]="winner.user"></app-user-logo>
-                  <strong class="align-middle ml-2">{{ winner.user.name }}</strong>
-               </div>
-               <div class="card-body">
-                  <img class="img-fluid p-2" src="{{ awardsLogosPath }}/{{ winner.award.image }}" alt="{{ winner.award.title }}" />
-               </div>
-            </div>
+   <div class="card-group shadow">
+      <div *ngFor="let winner of competition.winners | slice : 0 : 3" class="card text-center mb-2 mb-sm-0">
+         <div routerLink="../users/{{ winner.user_id }}" class="card-header cursor-pointer">
+            <app-user-logo [user]="winner.user"></app-user-logo>
+            <strong class="align-middle ms-2">{{ winner.user.name }}</strong>
+         </div>
+         <div class="card-body">
+            <img class="img-fluid p-2" src="{{ awardsLogosPath }}/{{ winner.award.image }}" alt="{{ winner.award.title }}" />
          </div>
       </div>
    </div>

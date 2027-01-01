@@ -56,9 +56,9 @@
                      </div>
                   </div>
                </div>
-               <div class="carousel-caption d-none d-md-block">
-                  <h3 class="bg-dark p-2 rounded">{{ championshipMatch.match.started_at | time: 'calendar' }}</h3>
-               </div>
+            </div>
+            <div class="carousel-caption d-none d-md-block">
+               <h3 class="bg-dark p-2 rounded">{{ championshipMatch.match.started_at | time : 'calendar' }}</h3>
             </div>
          </div>
       </ng-template>
@@ -74,17 +74,19 @@
    <!-- last 3 news -->
    <div *ngIf="news" class="row">
       <div class="col">
-         <div class="card-deck">
-            <div *ngFor="let one of news | slice: 0:3" class="card shadow">
-               <img class="card-img-top img-fluid p-3" src="{{ newsImagesUrl }}/{{ one.image }}" alt="{{ one.title }}" />
-               <div class="card-body">
-                  <h4 class="card-title">{{ one.title }}</h4>
-                  <a routerLink="/news/{{ one.id }}" class="btn btn-outline-primary">Читати далі</a>
-               </div>
-               <div class="card-footer">
-                  <p class="card-text">
-                     <small class="text-muted">{{ one.created_at | time: 'fromNow' }}</small>
-                  </p>
+         <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div *ngFor="let one of news | slice : 0 : 3" class="col">
+               <div class="card shadow h-100">
+                  <img class="card-img-top img-fluid p-3" src="{{ newsImagesUrl }}/{{ one.image }}" alt="{{ one.title }}" />
+                  <div class="card-body">
+                     <h4 class="card-title">{{ one.title }}</h4>
+                     <a routerLink="/news/{{ one.id }}" class="btn btn-outline-primary">Читати далі</a>
+                  </div>
+                  <div class="card-footer">
+                     <p class="card-text">
+                        <small class="text-muted">{{ one.created_at | time : 'fromNow' }}</small>
+                     </p>
+                  </div>
                </div>
             </div>
          </div>

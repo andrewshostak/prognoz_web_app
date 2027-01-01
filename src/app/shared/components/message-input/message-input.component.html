@@ -1,6 +1,6 @@
 <ng-container [formGroup]="fGroup">
-   <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(fGroup.get('body'))">
-      <label *ngIf="showLabel" class="form-control-label" for="body"><strong>Ваше повідомлення:</strong></label>
+   <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(fGroup.get('body'))">
+      <label *ngIf="showLabel" class="form-control-label form-label" for="body"><strong>Ваше повідомлення:</strong></label>
       <textarea id="body" placeholder="Напишіть щось..." class="form-control" rows="3" formControlName="body"> </textarea>
       <div [hidden]="!showFormErrorMessage(fGroup.get('body'), 'required')" class="error-message">
          <small>Повідомлення обов'язковe</small>

@@ -3,7 +3,7 @@
    <thead>
       <tr>
          <th scope="col" class="d-none d-lg-table-cell">ID</th>
-         <th scope="col" colspan="2" class="text-right">Команда 1</th>
+         <th scope="col" colspan="2" class="text-end">Команда 1</th>
          <th scope="col" colspan="2">Команда 2</th>
          <th scope="col" colspan="3" class="d-none d-sm-table-cell">Результат</th>
          <th scope="col" class="d-none d-lg-table-cell">Час Початку</th>
@@ -16,42 +16,44 @@
       <tr *ngFor="let match of matches">
          <th scope="row" class="align-middle d-none d-lg-table-cell">{{ match.id }}</th>
          <td colspan="4" class="text-center d-table-cell d-lg-none pt-1 pb-1">
-            <table align="center" class="table-sm">
-               <tr class="d-table-row d-lg-none">
-                  <td colspan="4" class="text-nowrap">{{ match.started_at | time: 'YYYY-MM-DD HH:mm' }}</td>
-               </tr>
-               <tr>
-                  <td class="text-uppercase text-right d-table-cell d-lg-none font-weight-bold">
-                     {{ match.club_home.title | slice: 0:3 }}
-                  </td>
-                  <td class="text-center">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + match.club_home.image" />
-                  </td>
-                  <td class="text-center">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + match.club_away.image" />
-                  </td>
-                  <td class="text-uppercase d-table-cell d-lg-none font-weight-bold">{{ match.club_away.title | slice: 0:3 }}</td>
-               </tr>
-               <tr class="d-table-row d-sm-none">
-                  <td class="result-table-cell pl-1 pr-1">
-                     <ng-container [ngTemplateOutlet]="homeResultInput" [ngTemplateOutletContext]="{ match: match }"></ng-container>
-                  </td>
-                  <td class="result-table-cell pl-1 pr-1">
-                     <ng-container [ngTemplateOutlet]="awayResultInput" [ngTemplateOutletContext]="{ match: match }"></ng-container>
-                  </td>
-                  <td colspan="2">
-                     <ng-container [ngTemplateOutlet]="updateResultButton" [ngTemplateOutletContext]="{ match: match }"></ng-container>
-                  </td>
-               </tr>
-               <tr class="d-table-row d-md-none">
-                  <td><ng-container [ngTemplateOutlet]="matchStatusIcon" [ngTemplateOutletContext]="{ match: match }"></ng-container></td>
-                  <td colspan="3">
-                     <ng-container [ngTemplateOutlet]="updatedAtText" [ngTemplateOutletContext]="{ match: match }"></ng-container>
-                  </td>
-               </tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr class="d-table-row d-lg-none">
+                     <td colspan="4" class="text-nowrap">{{ match.started_at | time: 'YYYY-MM-DD HH:mm' }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-uppercase text-center d-table-cell d-lg-none fw-bold">
+                        {{ match.club_home.title | slice: 0:3 }}
+                     </td>
+                     <td class="text-center">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + match.club_home.image" />
+                     </td>
+                     <td class="text-center">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + match.club_away.image" />
+                     </td>
+                     <td class="text-uppercase d-table-cell d-lg-none fw-bold">{{ match.club_away.title | slice: 0:3 }}</td>
+                  </tr>
+                  <tr class="d-table-row d-sm-none">
+                     <td class="result-table-cell ps-1 pe-1">
+                        <ng-container [ngTemplateOutlet]="homeResultInput" [ngTemplateOutletContext]="{ match: match }"></ng-container>
+                     </td>
+                     <td class="result-table-cell ps-1 pe-1">
+                        <ng-container [ngTemplateOutlet]="awayResultInput" [ngTemplateOutletContext]="{ match: match }"></ng-container>
+                     </td>
+                     <td colspan="2">
+                        <ng-container [ngTemplateOutlet]="updateResultButton" [ngTemplateOutletContext]="{ match: match }"></ng-container>
+                     </td>
+                  </tr>
+                  <tr class="d-table-row d-md-none">
+                     <td><ng-container [ngTemplateOutlet]="matchStatusIcon" [ngTemplateOutletContext]="{ match: match }"></ng-container></td>
+                     <td colspan="3">
+                        <ng-container [ngTemplateOutlet]="updatedAtText" [ngTemplateOutletContext]="{ match: match }"></ng-container>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
-         <td class="text-right align-middle d-none d-lg-table-cell">{{ match.club_home.title }}</td>
+         <td class="text-end align-middle d-none d-lg-table-cell">{{ match.club_home.title }}</td>
          <td class="text-center align-middle d-none d-lg-table-cell">
             <img class="small-image" [attr.src]="clubsLogosPath + '/' + match.club_home.image" />
          </td>
@@ -59,10 +61,10 @@
             <img class="small-image" [attr.src]="clubsLogosPath + '/' + match.club_away.image" />
          </td>
          <td class="d-none align-middle d-lg-table-cell">{{ match.club_away.title }}</td>
-         <td class="result-table-cell align-middle d-none d-sm-table-cell pl-1 pr-1">
+         <td class="result-table-cell align-middle d-none d-sm-table-cell ps-1 pe-1">
             <ng-container [ngTemplateOutlet]="homeResultInput" [ngTemplateOutletContext]="{ match: match }"></ng-container>
          </td>
-         <td class="result-table-cell align-middle d-none d-sm-table-cell pl-1 pr-1">
+         <td class="result-table-cell align-middle d-none d-sm-table-cell ps-1 pe-1">
             <ng-container [ngTemplateOutlet]="awayResultInput" [ngTemplateOutletContext]="{ match: match }"></ng-container>
          </td>
          <td class="text-center align-middle d-none d-sm-table-cell">
@@ -111,7 +113,7 @@
       maxlength="2"
       [(ngModel)]="match.home"
       [disabled]="match.state === matchStates.Ended"
-      class="form-control form-control-sm font-weight-bold text-center result-input"
+      class="form-control form-control-sm fw-bold text-center result-input"
    />
 </ng-template>
 <ng-template #awayResultInput let-match="match">
@@ -122,7 +124,7 @@
       maxlength="2"
       [(ngModel)]="match.away"
       [disabled]="match.state === matchStates.Ended"
-      class="form-control form-control-sm font-weight-bold text-center result-input"
+      class="form-control form-control-sm fw-bold text-center result-input"
    />
 </ng-template>
 <ng-template #updateResultButton let-match="match">
@@ -137,7 +139,7 @@
    </button>
 </ng-template>
 <ng-template #updatedAtText let-match="match">
-   <span class="text-muted">{{ match.updated_at | time: 'fromNow' }}</span>
+   <span class="opacity-75">{{ match.updated_at | time: 'fromNow' }}</span>
 </ng-template>
 <ng-template #confirmModal let-c="close">
    <app-confirmation-modal

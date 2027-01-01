@@ -10,7 +10,7 @@
 </ul>
 <ng-container *ngIf="!groupedCupCupMatches.length && !isLoading">
    <div class="alert alert-info mb-0">
-      <i class="fa fa-info-circle mr-1"></i>
+      <i class="fa fa-info-circle me-1"></i>
       {{ tab === cupRatingGroupTab.Active ? 'Матчів не знайдено' : 'Результатів не знайдено' }}
    </div>
 </ng-container>
@@ -18,22 +18,22 @@
    <div class="card-body p-0">
       <div *ngFor="let cupCupMatchesInOneGroup of groupedCupCupMatches">
          <div
-            class="table-secondary cursor-pointer font-italic pl-2 pr-2"
+            class="bg-secondary-subtle cursor-pointer fst-italic ps-2 pe-2"
             [routerLink]="['/cup', 'cup-matches', { cup_stage_id: cupCupMatchesInOneGroup[0].cup_stage_id }]"
          >
             {{ cupCupMatchesInOneGroup[0].cup_stage.title }}
          </div>
          <div
             *ngFor="let cupCupMatch of cupCupMatchesInOneGroup"
-            class="row no-gutters cursor-pointer cup-match-row pt-1 pb-1"
+            class="row g-0 cursor-pointer cup-match-row pt-1 pb-1"
             [routerLink]="'/cup/cup-matches/' + cupCupMatch.id"
          >
             <div class="col-5 d-flex align-items-center justify-content-end">
-               <small *ngIf="cupCupMatch.home_user.hometown" class="d-none d-sm-block text-muted text-truncate pr-1"
+               <small *ngIf="cupCupMatch.home_user.hometown" class="d-none d-sm-block text-muted text-truncate pe-1"
                   >({{ cupCupMatch.home_user.hometown }})</small
                >
                <app-cup-cup-match-user-name
-                  class="text-right pr-1 overflow-hidden"
+                  class="text-end pe-1 overflow-hidden"
                   [count]="cupCupMatch.cup_predictions_home_count"
                   [user]="cupCupMatch.home_user"
                ></app-cup-cup-match-user-name>
@@ -53,11 +53,11 @@
             <div class="col-5 d-flex align-items-center justify-content-start">
                <app-user-logo [user]="cupCupMatch.away_user"></app-user-logo>
                <app-cup-cup-match-user-name
-                  class="text-left pl-1 overflow-hidden"
+                  class="text-start ps-1 overflow-hidden"
                   [count]="cupCupMatch.cup_predictions_away_count"
                   [user]="cupCupMatch.away_user"
                ></app-cup-cup-match-user-name>
-               <small *ngIf="cupCupMatch.away_user.hometown" class="d-none d-sm-block text-muted text-truncate pl-1"
+               <small *ngIf="cupCupMatch.away_user.hometown" class="d-none d-sm-block text-muted text-truncate ps-1"
                   >({{ cupCupMatch.away_user.hometown }})</small
                >
             </div>

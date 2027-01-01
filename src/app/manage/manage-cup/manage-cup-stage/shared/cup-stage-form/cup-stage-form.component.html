@@ -1,10 +1,10 @@
-<div class="card p-2 pl-lg-5 pr-lg-5">
+<div class="card p-2 ps-lg-5 pe-lg-5">
    <form novalidate [formGroup]="cupStageForm" (ngSubmit)="onSubmit()">
-      <div class="form-row">
+      <div class="row">
          <div class="col-12 col-md-6 col-lg-4 offset-0 offset-lg-2">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('competition_id'))">
-               <label for="competition_id" class="font-weight-bold">Змагання:</label>
-               <select id="competition_id" class="form-control" formControlName="competition_id">
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('competition_id'))">
+               <label for="competition_id" class="fw-bold form-label">Змагання:</label>
+               <select id="competition_id" class="form-select" formControlName="competition_id">
                   <option *ngFor="let competition of competitions" [value]="competition.id">{{ competition.title }}</option>
                </select>
                <div [hidden]="!showFormErrorMessage(cupStageForm.get('competition_id'), 'required')" class="error-message">
@@ -13,8 +13,8 @@
             </div>
          </div>
          <div class="col-12 col-md-6 col-lg-4">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('cup_stage_type_id'))">
-               <label for="'cup_stage_type_id'" class="font-weight-bold">Тип кубкової стадії:</label>
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('cup_stage_type_id'))">
+               <label for="'cup_stage_type_id'" class="fw-bold form-label">Тип кубкової стадії:</label>
                <div>
                   <div *ngFor="let cupStageType of cupStageTypes" class="form-check form-check-inline">
                      <input
@@ -36,10 +36,10 @@
             </div>
          </div>
       </div>
-      <div class="form-row">
+      <div class="row">
          <div class="col-12 col-md-4 col-lg-3 offset-0 offset-lg-2">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('state'))">
-               <label [attr.for]="'state'" class="font-weight-bold">Статус:</label>
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('state'))">
+               <label [attr.for]="'state'" class="fw-bold form-label">Статус:</label>
                <div>
                   <div class="form-check form-check-inline">
                      <input
@@ -50,7 +50,9 @@
                         [id]="cupStageStates.NotStarted"
                         [value]="cupStageStates.NotStarted"
                      />
-                     <label class="form-check-label cursor-pointer mr-2" [for]="cupStageStates.NotStarted"> Не почата </label>
+                     <label class="form-check-label cursor-pointer me-2" [for]="cupStageStates.NotStarted"> Не почата </label>
+                  </div>
+                  <div class="form-check form-check-inline">
                      <input
                         class="form-check-input cursor-pointer"
                         formControlName="state"
@@ -59,7 +61,9 @@
                         [id]="cupStageStates.Active"
                         [value]="cupStageStates.Active"
                      />
-                     <label class="form-check-label cursor-pointer mr-2" [for]="cupStageStates.Active"> Активна </label>
+                     <label class="form-check-label cursor-pointer me-2" [for]="cupStageStates.Active"> Активна </label>
+                  </div>
+                  <div class="form-check form-check-inline">
                      <input
                         class="form-check-input cursor-pointer"
                         formControlName="state"
@@ -68,7 +72,7 @@
                         [id]="cupStageStates.Ended"
                         [value]="cupStageStates.Ended"
                      />
-                     <label class="form-check-label cursor-pointer mr-2" [for]="cupStageStates.Ended"> Завершена </label>
+                     <label class="form-check-label cursor-pointer me-2" [for]="cupStageStates.Ended"> Завершена </label>
                   </div>
                </div>
                <div [hidden]="!showFormErrorMessage(cupStageForm.get('state'), 'required')" class="error-message">
@@ -77,8 +81,8 @@
             </div>
          </div>
          <div class="col-12 col-md-4 col-lg-3">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('title'))">
-               <label for="title" class="font-weight-bold">Назва</label>
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('title'))">
+               <label for="title" class="fw-bold form-label">Назва</label>
                <input type="text" id="title" class="form-control" formControlName="title" />
                <div [hidden]="!showFormErrorMessage(cupStageForm.get('title'), 'required')" class="error-message">
                   <small>Назва обов'язкова</small>
@@ -86,8 +90,8 @@
             </div>
          </div>
          <div class="col-12 col-md-4 col-lg-2">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('round'))">
-               <label for="round" class="font-weight-bold">Раунд:</label>
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('round'))">
+               <label for="round" class="fw-bold form-label">Раунд:</label>
                <input type="number" id="round" class="form-control" formControlName="round" min="1" />
                <div [hidden]="!showFormErrorMessage(cupStageForm.get('round'), 'required')" class="error-message">
                   <small>Раунд обов'язковий</small>
@@ -95,11 +99,11 @@
             </div>
          </div>
       </div>
-      <div class="form-row">
+      <div class="row">
          <div class="col-12 col-md-6 col-lg-4 offset-0 offset-lg-2">
-            <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('relegation_to_competition_id'))">
-               <label for="relegation_to_competition_id" class="font-weight-bold">Змагання для вилетівших зі стадії:</label>
-               <select id="relegation_to_competition_id" class="form-control" formControlName="relegation_to_competition_id">
+            <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(cupStageForm.get('relegation_to_competition_id'))">
+               <label for="relegation_to_competition_id" class="fw-bold form-label">Змагання для вилетівших зі стадії:</label>
+               <select id="relegation_to_competition_id" class="form-select" formControlName="relegation_to_competition_id">
                   <option [ngValue]="null">Немає</option>
                   <option *ngFor="let competition of competitions" [value]="competition.id">{{ competition.title }}</option>
                </select>
@@ -110,7 +114,7 @@
          </div>
          <div class="col-12 col-md-6 col-lg-4 offset-0">
             <div formArrayName="cup_matches" class="mb-2">
-               <label class="font-weight-bold">Кубкові матчі ({{ cupMatchesFormArray.controls.length }}):</label>
+               <label class="fw-bold form-label">Кубкові матчі ({{ cupMatchesFormArray.controls.length }}):</label>
                <div [hidden]="cupStageForm.disabled" class="mb-2">
                   <button type="button" class="btn btn-outline-success" (click)="addCupMatch()">
                      <i class="fa fa-plus-circle"></i>
@@ -120,12 +124,12 @@
                <div
                   *ngFor="let cupMatchFormGroup of cupMatchesFormArray.controls; let i = index"
                   [formGroup]="cupMatchFormGroup"
-                  class="form-row mb-2"
+                  class="row mb-2"
                >
                   <div class="col d-flex align-items-center justify-content-end">{{ i + 1 }}.</div>
                   <div class="col-9">
-                     <div class="form-group mb-0" [class.form-group-invalid]="showFormInvalidClass(cupMatchFormGroup.get('id'))">
-                        <select id="id" class="form-control" formControlName="id">
+                     <div class="mb-0" [class.form-group-invalid]="showFormInvalidClass(cupMatchFormGroup.get('id'))">
+                        <select id="id" class="form-select" formControlName="id">
                            <option *ngFor="let cupMatch of cupMatches" [value]="cupMatch.id">
                               {{ cupMatch.match.club_home.title }} - {{ cupMatch.match.club_away.title }}
                            </option>
@@ -150,7 +154,7 @@
             </div>
          </div>
       </div>
-      <div [hidden]="cupStageForm.disabled" class="form-row">
+      <div [hidden]="cupStageForm.disabled" class="row">
          <div class="col-6 col-lg-4 offset-0 offset-lg-2">
             <button type="button" class="btn btn-outline-danger" (click)="openConfirmModal(confirmModal, null, resetCupStageForm)">
                <i class="fa fa-refresh"></i>

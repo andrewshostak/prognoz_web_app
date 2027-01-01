@@ -1,8 +1,8 @@
 <div class="card shadow p-3 mb-2">
    <form novalidate [formGroup]="cupStageSelectForm">
-      <div class="form-row">
-         <div class="form-group col-12 col-md-6 col-lg-4 col-xl-3">
-            <label for="season_id" class="font-weight-bold">Сезон:</label>
+      <div class="row">
+         <div class="mb-3 col-12 col-md-6 col-lg-4 col-xl-3">
+            <label for="season_id" class="fw-bold form-label">Сезон:</label>
             <ng-select
                id="season_id"
                placeholder="Оберіть сезон"
@@ -15,8 +15,8 @@
             >
             </ng-select>
          </div>
-         <div *ngIf="competitionsBySeasonId[seasonIdFormValue]" class="form-group col-12 col-md-6 col-lg-4 col-xl-3">
-            <label for="competition_id" class="font-weight-bold">Змагання:</label>
+         <div *ngIf="competitionsBySeasonId[seasonIdFormValue]" class="mb-3 col-12 col-md-6 col-lg-4 col-xl-3">
+            <label for="competition_id" class="fw-bold form-label">Змагання:</label>
             <ng-select
                id="competition_id"
                placeholder="Оберіть змагання"
@@ -30,8 +30,8 @@
             >
             </ng-select>
          </div>
-         <div *ngIf="cupStagesByCompetitionId[competitionIdFormValue]" class="form-group col-12 col-md-6 col-lg-4 col-xl-3">
-            <label for="cup_stage_id" class="font-weight-bold">Стадія:</label>
+         <div *ngIf="cupStagesByCompetitionId[competitionIdFormValue]" class="mb-3 col-12 col-md-6 col-lg-4 col-xl-3">
+            <label for="cup_stage_id" class="fw-bold form-label">Стадія:</label>
             <ng-select
                id="cup_stage_id"
                formControlName="cup_stage_id"
@@ -47,7 +47,7 @@
          </div>
          <div
             *ngIf="cupStageIdFormValue"
-            class="form-group d-flex align-items-end col-12 col-md-6 col-lg-4 col-xl-3 offset-0 offset-lg-8 offset-xl-0"
+            class="mb-3 d-flex align-items-end col-12 col-md-6 col-lg-4 col-xl-3 offset-0 offset-lg-8 offset-xl-0"
          ></div>
       </div>
    </form>

@@ -1,7 +1,7 @@
 <div class="d-flex justify-content-between">
    <div>
       <app-team-logo [team]="team"></app-team-logo>
-      <span class="font-weight-bold">{{ team.name }}</span>
+      <span class="fw-bold">{{ team.name }}</span>
    </div>
    <div class="text-nowrap">
       <button
@@ -28,54 +28,56 @@
 </div>
 <div [ngbCollapse]="!isExpanded">
    <table *ngIf="teamParticipants" class="table table-sm table-bordered mb-0">
-      <tr *ngFor="let participant of teamParticipants">
-         <td class="align-middle">
-            <ng-container [ngTemplateOutlet]="userInfo" [ngTemplateOutletContext]="{ item: participant }"></ng-container>
-         </td>
-         <td class="d-none d-sm-table-cell text-center align-middle">
-            <span [hidden]="!participant.captain">Капітан</span>
-         </td>
-         <td class="d-none d-sm-table-cell text-center text-nowrap align-middle">
-            {{ participant.created_at | time: 'YYYY-MM-DD HH:mm' }}
-         </td>
-         <td class="text-center align-middle">
-            <div
-               *ngIf="showCaptainButtons && !participant.refused && !participant.confirmed; else teamParticipantStatusWrapper"
-               class="btn-group btn-group-sm"
-            >
-               <button
-                  class="btn btn-success"
-                  (click)="
-                     openConfirmModal(
-                        confirmationModal,
-                        { message: 'Прийняти заявку ' + participant.user.name + '?', teamParticipant: participant },
-                        confirmTeamParticipant
-                     )
-                  "
+      <tbody>
+         <tr *ngFor="let participant of teamParticipants">
+            <td class="align-middle">
+               <ng-container [ngTemplateOutlet]="userInfo" [ngTemplateOutletContext]="{ item: participant }"></ng-container>
+            </td>
+            <td class="d-none d-sm-table-cell text-center align-middle">
+               <span [hidden]="!participant.captain">Капітан</span>
+            </td>
+            <td class="d-none d-sm-table-cell text-center text-nowrap align-middle">
+               {{ participant.created_at | time : 'YYYY-MM-DD HH:mm' }}
+            </td>
+            <td class="text-center align-middle">
+               <div
+                  *ngIf="showCaptainButtons && !participant.refused && !participant.confirmed; else teamParticipantStatusWrapper"
+                  class="btn-group btn-group-sm"
                >
-                  <i class="fa fa-check-circle"></i> <span class="d-none d-lg-inline">Прийняти</span>
-               </button>
-               <button
-                  class="btn btn-danger"
-                  (click)="
-                     openConfirmModal(
-                        confirmationModal,
-                        { message: 'Відхилити заявку ' + participant.user.name + '?', teamParticipant: participant },
-                        refuseTeamParticipant
-                     )
-                  "
-               >
-                  <i class="fa fa-times-circle"></i> <span class="d-none d-lg-inline">Відхилити</span>
-               </button>
-            </div>
-            <ng-template #teamParticipantStatusWrapper>
-               <ng-container *ngTemplateOutlet="teamParticipantStatus; context: { $implicit: participant }"></ng-container>
-            </ng-template>
-            <div class="d-block d-sm-none">
-               <small class="text-nowrap text-muted">{{ participant.created_at | time: 'YYYY-MM-DD HH:mm' }}</small>
-            </div>
-         </td>
-      </tr>
+                  <button
+                     class="btn btn-success"
+                     (click)="
+                        openConfirmModal(
+                           confirmationModal,
+                           { message: 'Прийняти заявку ' + participant.user.name + '?', teamParticipant: participant },
+                           confirmTeamParticipant
+                        )
+                     "
+                  >
+                     <i class="fa fa-check-circle"></i> <span class="d-none d-lg-inline">Прийняти</span>
+                  </button>
+                  <button
+                     class="btn btn-danger"
+                     (click)="
+                        openConfirmModal(
+                           confirmationModal,
+                           { message: 'Відхилити заявку ' + participant.user.name + '?', teamParticipant: participant },
+                           refuseTeamParticipant
+                        )
+                     "
+                  >
+                     <i class="fa fa-times-circle"></i> <span class="d-none d-lg-inline">Відхилити</span>
+                  </button>
+               </div>
+               <ng-template #teamParticipantStatusWrapper>
+                  <ng-container *ngTemplateOutlet="teamParticipantStatus; context: { $implicit: participant }"></ng-container>
+               </ng-template>
+               <div class="d-block d-sm-none">
+                  <small class="text-nowrap text-muted">{{ participant.created_at | time : 'YYYY-MM-DD HH:mm' }}</small>
+               </div>
+            </td>
+         </tr>
+      </tbody>
    </table>
 </div>
 <ng-template #teamParticipantStatus let-participant>
@@ -109,8 +111,8 @@
 <ng-template #userInfo let-item="item">
    <div class="d-flex flex-row align-items-center">
       <app-user-logo [user]="item.user"></app-user-logo>
-      <div class="ml-1 d-flex flex-column">
-         <span [ngClass]="{ 'font-weight-bold': item.confirmed }">{{ item.user.name }}</span>
+      <div class="ms-1 d-flex flex-column">
+         <span [ngClass]="{ 'fw-bold': item.confirmed }">{{ item.user.name }}</span>
          <small [hidden]="!item.user.hometown" class="text-muted break-word">({{ item.user.hometown }})</small>
       </div>
    </div>

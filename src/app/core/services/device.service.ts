@@ -5,27 +5,6 @@ import { Device } from '@models/device.model';
 declare const Fingerprint2: any;
 declare const UAParser: any;
 
-type RequestIdleCallbackHandle = any;
-// tslint:disable-next-line:interface-over-type-literal
-type RequestIdleCallbackOptions = {
-   timeout: number;
-};
-// tslint:disable-next-line:interface-over-type-literal
-type RequestIdleCallbackDeadline = {
-   readonly didTimeout: boolean;
-   timeRemaining: () => number;
-};
-
-declare global {
-   // tslint:disable-next-line:interface-name
-   interface Window {
-      requestIdleCallback: (
-         callback: (deadline: RequestIdleCallbackDeadline) => void,
-         opts?: RequestIdleCallbackOptions
-      ) => RequestIdleCallbackHandle;
-   }
-}
-
 @Injectable()
 export class DeviceService {
    public static readonly emptyDevice: Device = { fingerprint: 'unknown', info: {} };

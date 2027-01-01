@@ -2,10 +2,10 @@
    <div class="row">
       <div class="col-12">
          <form novalidate [formGroup]="newsForm" (ngSubmit)="onSubmit()">
-            <div class="form-row">
+            <div class="row">
                <div class="col-12 col-md-4">
-                  <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(newsForm.get('title'))">
-                     <label class="font-weight-bold" for="title">Заголовок:</label>
+                  <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(newsForm.get('title'))">
+                     <label class="fw-bold form-label" for="title">Заголовок:</label>
                      <input type="text" id="title" class="form-control" autocomplete="off" formControlName="title" />
                      <div [hidden]="!showFormErrorMessage(newsForm.get('title'), 'required')" class="error-message">
                         <small>Заголовок обов'язковий</small>
@@ -19,9 +19,9 @@
                   </div>
                </div>
                <div class="col-12 col-md-4">
-                  <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(newsForm.get('tournament_id'))">
-                     <label class="font-weight-bold" for="tournament_id">Категорія:</label>
-                     <select id="tournament_id" class="form-control" formControlName="tournament_id">
+                  <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(newsForm.get('tournament_id'))">
+                     <label class="fw-bold form-label" for="tournament_id">Категорія:</label>
+                     <select id="tournament_id" class="form-select" formControlName="tournament_id">
                         <option [ngValue]="null">Інше</option>
                         <option value="1">Чемпіонат</option>
                         <option value="2">Кубок</option>
@@ -33,8 +33,8 @@
                   </div>
                </div>
                <div class="col-12 col-md-4">
-                  <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(newsForm.get('image'))">
-                     <label [for]="'image'" class="font-weight-bold">
+                  <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(newsForm.get('image'))">
+                     <label [for]="'image'" class="fw-bold form-label">
                         <app-news-logo *ngIf="news" [news]="news"></app-news-logo>
                         Зображення:
                         <i
@@ -55,10 +55,10 @@
                   </div>
                </div>
             </div>
-            <div class="form-row">
+            <div class="row">
                <div class="col-12">
-                  <div class="form-group" [class.form-group-invalid]="showFormInvalidClass(newsForm.get('body'))">
-                     <label class="font-weight-bold" for="body">Текст:</label>
+                  <div class="mb-3" [class.form-group-invalid]="showFormInvalidClass(newsForm.get('body'))">
+                     <label class="fw-bold form-label" for="body">Текст:</label>
                      <quill-editor
                         #editor
                         id="body"

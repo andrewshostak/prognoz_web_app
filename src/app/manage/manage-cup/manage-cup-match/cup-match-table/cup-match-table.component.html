@@ -3,7 +3,7 @@
    <thead>
       <tr>
          <th scope="col" class="text-center">ID</th>
-         <th scope="col" colspan="2" class="text-right">Команда 1</th>
+         <th scope="col" colspan="2" class="text-end">Команда 1</th>
          <th scope="col" colspan="2">Команда 2</th>
          <th scope="col">Стадії</th>
          <th scope="col" title="Результат" class="text-center">Рез</th>
@@ -18,58 +18,66 @@
       <tr *ngFor="let cupMatch of cupMatches">
          <th scope="row" class="text-center align-middle">{{ cupMatch.id }}</th>
          <td colspan="4" class="align-middle">
-            <table align="center" class="table-sm">
-               <tr>
-                  <td colspan="4" class="text-nowrap align-middle text-center">
-                     {{ cupMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-right align-middle">{{ cupMatch.match.club_home.title }}</td>
-                  <td class="align-middle text-center">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_home.image" />
-                  </td>
-                  <td class="align-middle text-center">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_away.image" />
-                  </td>
-                  <td class="align-middle">{{ cupMatch.match.club_away.title }}</td>
-               </tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr>
+                     <td colspan="4" class="text-nowrap align-middle text-center">
+                        {{ cupMatch.match.started_at | time : 'YYYY-MM-DD HH:mm' }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-end align-middle">{{ cupMatch.match.club_home.title }}</td>
+                     <td class="align-middle text-center">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_home.image" />
+                     </td>
+                     <td class="align-middle text-center">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_away.image" />
+                     </td>
+                     <td class="align-middle">{{ cupMatch.match.club_away.title }}</td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td class="align-middle">
-            <table *ngIf="cupMatch.cup_stages" class="table-sm">
-               <tr *ngFor="let cupStage of cupMatch.cup_stages">
-                  <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
-                  <td>
-                     <small>{{ cupStage.competition.title }}</small>
-                  </td>
-               </tr>
+            <table *ngIf="cupMatch.cup_stages" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr *ngFor="let cupStage of cupMatch.cup_stages">
+                     <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
+                     <td>
+                        <small>{{ cupStage.competition.title }}</small>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
-         <td class="text-center text-nowrap align-middle font-weight-bold">{{ cupMatch.match.home }} : {{ cupMatch.match.away }}</td>
+         <td class="text-center text-nowrap align-middle fw-bold">{{ cupMatch.match.home }} : {{ cupMatch.match.away }}</td>
          <td class="text-center text-nowrap align-middle">{{ cupMatch.predictions }}</td>
          <td class="text-center text-nowrap align-middle" [ngClass]="{ 'text-danger': cupMatch.guessed === 0 }">{{ cupMatch.guessed }}</td>
          <td class="text-center text-nowrap align-middle" [ngClass]="{ 'text-danger': cupMatch.points === 0 }">{{ cupMatch.points }}</td>
          <td class="text-center text-nowrap align-middle" [ngClass]="{ 'text-danger': cupMatch.dc_sum >= 1 }">{{ cupMatch.dc_sum }}</td>
          <td class="text-center align-middle">
-            <table align="center" class="table-sm">
-               <tr *ngIf="cupMatch.match.state === matchStates.Active">
-                  <td class="text-nowrap">
-                     <a routerLink="/manage/cup/matches/{{ cupMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
-                        <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                     </a>
-                     <button
-                        type="button"
-                        class="btn btn-sm btn-outline-danger"
-                        (click)="openConfirmModal(confirmModal, cupMatch, deleteCupMatch)"
-                     >
-                        <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
-                     </button>
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-muted">{{ cupMatch.updated_at | time: 'fromNow' }}</td>
-               </tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr *ngIf="cupMatch.match.state === matchStates.Active">
+                     <td class="text-nowrap">
+                        <a routerLink="/manage/cup/matches/{{ cupMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
+                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                        </a>
+                        <button
+                           type="button"
+                           class="btn btn-sm btn-outline-danger"
+                           (click)="openConfirmModal(confirmModal, cupMatch, deleteCupMatch)"
+                        >
+                           <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
+                        </button>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>
+                        <span class="opacity-75">{{ cupMatch.updated_at | time : 'fromNow' }}</span>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
       </tr>
@@ -79,7 +87,7 @@
    <thead>
       <tr>
          <th scope="col" class="align-middle">ID</th>
-         <th scope="col" colspan="2" class="text-right">Команда 1</th>
+         <th scope="col" colspan="2" class="text-end">Команда 1</th>
          <th scope="col" colspan="2">Команда 2</th>
          <th scope="col">Стадії</th>
          <th scope="col" title="Результат" class="text-center">Рез</th>
@@ -90,54 +98,66 @@
       <tr *ngFor="let cupMatch of cupMatches">
          <th scope="row" class="text-center align-middle">{{ cupMatch.id }}</th>
          <td colspan="4" class="align-middle">
-            <table align="center" class="table-sm">
-               <tr>
-                  <td colspan="4" class="text-center text-nowrap align-middle">
-                     {{ cupMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-center text-uppercase font-weight-bold align-middle">
-                     {{ cupMatch.match.club_home.title | slice: 0:3 }}
-                  </td>
-                  <td class="text-center align-middle">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_home.image" />
-                  </td>
-                  <td class="text-center align-middle">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_away.image" />
-                  </td>
-                  <td class="text-center text-uppercase font-weight-bold align-middle">
-                     {{ cupMatch.match.club_away.title | slice: 0:3 }}
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="4" class="text-center text-nowrap align-middle text-muted">{{ cupMatch.updated_at | time: 'fromNow' }}</td>
-               </tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr>
+                     <td colspan="4" class="text-center text-nowrap align-middle">
+                        {{ cupMatch.match.started_at | time : 'YYYY-MM-DD HH:mm' }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-center text-uppercase fw-bold align-middle">
+                        {{ cupMatch.match.club_home.title | slice : 0 : 3 }}
+                     </td>
+                     <td class="text-center align-middle">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_home.image" />
+                     </td>
+                     <td class="text-center align-middle">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_away.image" />
+                     </td>
+                     <td class="text-center text-uppercase fw-bold align-middle">
+                        {{ cupMatch.match.club_away.title | slice : 0 : 3 }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="4" class="text-center text-nowrap align-middle">
+                        <span class="opacity-75">{{ cupMatch.updated_at | time : 'fromNow' }}</span>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td class="align-middle">
-            <table *ngIf="cupMatch.cup_stages" class="table-sm">
-               <tr *ngFor="let cupStage of cupMatch.cup_stages">
-                  <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
-                  <td>
-                     <small>{{ cupStage.competition.title }}</small>
-                  </td>
-               </tr>
+            <table *ngIf="cupMatch.cup_stages" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr *ngFor="let cupStage of cupMatch.cup_stages">
+                     <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
+                     <td>
+                        <small>{{ cupStage.competition.title }}</small>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
-         <td class="text-center text-nowrap align-middle font-weight-bold">{{ cupMatch.match.home }}:{{ cupMatch.match.away }}</td>
+         <td class="text-center text-nowrap align-middle fw-bold">{{ cupMatch.match.home }}:{{ cupMatch.match.away }}</td>
          <td class="text-center text-nowrap align-middle">
-            <table *ngIf="cupMatch.match.state === matchStates.Ended" align="center" class="table-sm">
-               <tr>
-                  <td class="text-center">{{ cupMatch.predictions }}</td>
-                  <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.guessed === 0 }">{{ cupMatch.guessed }}</td>
-               </tr>
-               <tr>
-                  <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.points === 0 }">{{ cupMatch.points }}</td>
-                  <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.dc_sum >= 1 }">
-                     <small>{{ cupMatch.dc_sum }}</small>
-                  </td>
-               </tr>
+            <table
+               *ngIf="cupMatch.match.state === matchStates.Ended"
+               align="center"
+               class="table table-dark table-sm table-bordered w-auto mb-0"
+            >
+               <tbody>
+                  <tr>
+                     <td class="text-center">{{ cupMatch.predictions }}</td>
+                     <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.guessed === 0 }">{{ cupMatch.guessed }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.points === 0 }">{{ cupMatch.points }}</td>
+                     <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.dc_sum >= 1 }">
+                        <small>{{ cupMatch.dc_sum }}</small>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
 
             <span *ngIf="cupMatch.match.state === matchStates.Active">
@@ -167,82 +187,100 @@
    <tbody>
       <tr *ngFor="let cupMatch of cupMatches">
          <td class="align-middle">
-            <table align="center">
-               <tr>
-                  <td colspan="4" class="text-center">
-                     ID: <span class="font-weight-bold">{{ cupMatch.id }}</span>
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="4" class="text-center text-nowrap align-middle">
-                     {{ cupMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-center text-uppercase font-weight-bold align-middle">
-                     {{ cupMatch.match.club_home.title | slice: 0:3 }}
-                  </td>
-                  <td class="text-center align-middle">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_home.image" />
-                  </td>
-                  <td class="text-center align-middle">
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_away.image" />
-                  </td>
-                  <td class="text-center text-uppercase font-weight-bold align-middle">
-                     {{ cupMatch.match.club_away.title | slice: 0:3 }}
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="4" class="text-center text-nowrap align-middle text-muted">{{ cupMatch.updated_at | time: 'fromNow' }}</td>
-               </tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr>
+                     <td colspan="4" class="text-center">
+                        ID: <span class="fw-bold">{{ cupMatch.id }}</span>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="4" class="text-center text-nowrap align-middle">
+                        {{ cupMatch.match.started_at | time : 'YYYY-MM-DD HH:mm' }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-center text-uppercase fw-bold align-middle">
+                        {{ cupMatch.match.club_home.title | slice : 0 : 3 }}
+                     </td>
+                     <td class="text-center align-middle">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_home.image" />
+                     </td>
+                     <td class="text-center align-middle">
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_away.image" />
+                     </td>
+                     <td class="text-center text-uppercase fw-bold align-middle">
+                        {{ cupMatch.match.club_away.title | slice : 0 : 3 }}
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="4" class="text-center text-nowrap align-middle">
+                        <span class="opacity-75">{{ cupMatch.updated_at | time : 'fromNow' }}</span>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td class="align-middle">
-            <table *ngIf="cupMatch.cup_stages">
-               <tr *ngFor="let cupStage of cupMatch.cup_stages">
-                  <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
-                  <td>
-                     <small>{{ cupStage.competition.title }}</small>
-                  </td>
-               </tr>
+            <table *ngIf="cupMatch.cup_stages" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr *ngFor="let cupStage of cupMatch.cup_stages">
+                     <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
+                     <td>
+                        <small>{{ cupStage.competition.title }}</small>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td class="align-middle">
-            <table *ngIf="cupMatch.match.state === matchStates.Ended" align="center">
-               <tr>
-                  <td colspan="2" class="text-center font-weight-bold">{{ cupMatch.match.home }} : {{ cupMatch.match.away }}</td>
-               </tr>
-               <tr>
-                  <td class="text-center">{{ cupMatch.predictions }}</td>
-                  <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.guessed === 0 }">{{ cupMatch.guessed }}</td>
-               </tr>
-               <tr>
-                  <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.points === 0 }">{{ cupMatch.points }}</td>
-                  <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.dc_sum >= 1 }">
-                     <small>{{ cupMatch.dc_sum }}</small>
-                  </td>
-               </tr>
+            <table
+               *ngIf="cupMatch.match.state === matchStates.Ended"
+               align="center"
+               class="table table-dark table-sm table-bordered w-auto mb-0"
+            >
+               <tbody>
+                  <tr>
+                     <td colspan="2" class="text-center fw-bold">{{ cupMatch.match.home }} : {{ cupMatch.match.away }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-center">{{ cupMatch.predictions }}</td>
+                     <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.guessed === 0 }">{{ cupMatch.guessed }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.points === 0 }">{{ cupMatch.points }}</td>
+                     <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.dc_sum >= 1 }">
+                        <small>{{ cupMatch.dc_sum }}</small>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
 
-            <table *ngIf="cupMatch.match.state === matchStates.Active" align="center">
-               <tr>
-                  <td class="text-center">
-                     <a routerLink="/manage/cup/matches/{{ cupMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
-                        <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                     </a>
-                  </td>
-               </tr>
-               <tr>
-                  <td class="text-center">
-                     <button
-                        type="button"
-                        class="btn btn-sm btn-outline-danger"
-                        (click)="openConfirmModal(confirmModal, cupMatch, deleteCupMatch)"
-                     >
-                        <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
-                     </button>
-                  </td>
-               </tr>
+            <table
+               *ngIf="cupMatch.match.state === matchStates.Active"
+               align="center"
+               class="table table-dark table-sm table-bordered w-auto mb-0"
+            >
+               <tbody>
+                  <tr>
+                     <td class="text-center">
+                        <a routerLink="/manage/cup/matches/{{ cupMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
+                           <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                        </a>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td class="text-center">
+                        <button
+                           type="button"
+                           class="btn btn-sm btn-outline-danger"
+                           (click)="openConfirmModal(confirmModal, cupMatch, deleteCupMatch)"
+                        >
+                           <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
+                        </button>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
       </tr>
@@ -252,92 +290,110 @@
    <tbody>
       <tr *ngFor="let cupMatch of cupMatches">
          <td class="align-middle">
-            <table align="center">
-               <tr>
-                  <td class="align-middle">
-                     <table align="center">
-                        <tr>
-                           <td colspan="4" class="text-center">
-                              ID: <span class="font-weight-bold">{{ cupMatch.id }}</span>
-                           </td>
-                        </tr>
-                        <tr>
-                           <td colspan="4" class="text-center text-nowrap align-middle">
-                              {{ cupMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}
-                           </td>
-                        </tr>
-                        <tr>
-                           <td class="text-center text-uppercase font-weight-bold align-middle">
-                              {{ cupMatch.match.club_home.title | slice: 0:3 }}
-                           </td>
-                           <td class="text-center align-middle">
-                              <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_home.image" />
-                           </td>
-                           <td class="text-center align-middle">
-                              <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_away.image" />
-                           </td>
-                           <td class="text-center text-uppercase font-weight-bold align-middle">
-                              {{ cupMatch.match.club_away.title | slice: 0:3 }}
-                           </td>
-                        </tr>
-                        <tr>
-                           <td colspan="4" class="text-center text-nowrap align-middle text-muted">
-                              {{ cupMatch.updated_at | time: 'fromNow' }}
-                           </td>
-                        </tr>
-                     </table>
-                  </td>
-                  <td class="align-middle">
-                     <table *ngIf="cupMatch.match.state === matchStates.Ended" align="center">
-                        <tr>
-                           <td colspan="2" class="text-center font-weight-bold">{{ cupMatch.match.home }} : {{ cupMatch.match.away }}</td>
-                        </tr>
-                        <tr>
-                           <td class="text-center">{{ cupMatch.predictions }}</td>
-                           <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.guessed === 0 }">{{ cupMatch.guessed }}</td>
-                        </tr>
-                        <tr>
-                           <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.points === 0 }">{{ cupMatch.points }}</td>
-                           <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.dc_sum >= 1 }">
-                              <small>{{ cupMatch.dc_sum }}</small>
-                           </td>
-                        </tr>
-                     </table>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr>
+                     <td class="align-middle">
+                        <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+                           <tbody>
+                              <tr>
+                                 <td colspan="4" class="text-center">
+                                    ID: <span class="fw-bold">{{ cupMatch.id }}</span>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td colspan="4" class="text-center text-nowrap align-middle">
+                                    {{ cupMatch.match.started_at | time : 'YYYY-MM-DD HH:mm' }}
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td class="text-center text-uppercase fw-bold align-middle">
+                                    {{ cupMatch.match.club_home.title | slice : 0 : 3 }}
+                                 </td>
+                                 <td class="text-center align-middle">
+                                    <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_home.image" />
+                                 </td>
+                                 <td class="text-center align-middle">
+                                    <img class="small-image" [attr.src]="clubsLogosPath + '/' + cupMatch.match.club_away.image" />
+                                 </td>
+                                 <td class="text-center text-uppercase fw-bold align-middle">
+                                    {{ cupMatch.match.club_away.title | slice : 0 : 3 }}
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td colspan="4" class="text-center text-nowrap align-middle">
+                                    <span class="opacity-75">{{ cupMatch.updated_at | time : 'fromNow' }}</span>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </td>
+                     <td class="align-middle">
+                        <table
+                           *ngIf="cupMatch.match.state === matchStates.Ended"
+                           align="center"
+                           class="table table-dark table-sm table-bordered w-auto mb-0"
+                        >
+                           <tbody>
+                              <tr>
+                                 <td colspan="2" class="text-center fw-bold">{{ cupMatch.match.home }} : {{ cupMatch.match.away }}</td>
+                              </tr>
+                              <tr>
+                                 <td class="text-center">{{ cupMatch.predictions }}</td>
+                                 <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.guessed === 0 }">{{ cupMatch.guessed }}</td>
+                              </tr>
+                              <tr>
+                                 <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.points === 0 }">{{ cupMatch.points }}</td>
+                                 <td class="text-center" [ngClass]="{ 'text-danger': cupMatch.dc_sum >= 1 }">
+                                    <small>{{ cupMatch.dc_sum }}</small>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
 
-                     <table *ngIf="cupMatch.match.state === matchStates.Active" align="center">
-                        <tr>
-                           <td class="text-center">
-                              <a routerLink="/manage/cup/matches/{{ cupMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
-                                 <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
-                              </a>
-                           </td>
-                        </tr>
-                        <tr>
-                           <td class="text-center">
-                              <button
-                                 type="button"
-                                 class="btn btn-sm btn-outline-danger"
-                                 (click)="openConfirmModal(confirmModal, cupMatch, deleteCupMatch)"
-                              >
-                                 <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
-                              </button>
-                           </td>
-                        </tr>
-                     </table>
-                  </td>
-               </tr>
-               <tr>
-                  <td colspan="2">
-                     <table *ngIf="cupMatch.cup_stages">
-                        <tr *ngFor="let cupStage of cupMatch.cup_stages">
-                           <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
-                           <td>
-                              <small>{{ cupStage.competition.title }}</small>
-                           </td>
-                        </tr>
-                     </table>
-                  </td>
-               </tr>
+                        <table
+                           *ngIf="cupMatch.match.state === matchStates.Active"
+                           align="center"
+                           class="table table-dark table-sm table-bordered w-auto mb-0"
+                        >
+                           <tbody>
+                              <tr>
+                                 <td class="text-center">
+                                    <a routerLink="/manage/cup/matches/{{ cupMatch.id }}/edit" class="btn btn-sm btn-outline-warning">
+                                       <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
+                                    </a>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td class="text-center">
+                                    <button
+                                       type="button"
+                                       class="btn btn-sm btn-outline-danger"
+                                       (click)="openConfirmModal(confirmModal, cupMatch, deleteCupMatch)"
+                                    >
+                                       <i class="fa fa-trash-o fa-lg" aria-hidden="true"></i>
+                                    </button>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td colspan="2">
+                        <table *ngIf="cupMatch.cup_stages" class="table table-dark table-sm table-bordered w-auto mb-0">
+                           <tbody>
+                              <tr *ngFor="let cupStage of cupMatch.cup_stages">
+                                 <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
+                                 <td>
+                                    <small>{{ cupStage.competition.title }}</small>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
       </tr>

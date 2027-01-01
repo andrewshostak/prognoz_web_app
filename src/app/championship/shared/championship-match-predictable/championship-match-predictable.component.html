@@ -16,7 +16,7 @@
    <div class="col-12 col-md-8 bg-dark rounded">
       <div class="row">
          <div class="col-12 text-center text-light">
-            {{ championshipMatch.match.started_at | time: 'DD MMMM HH:mm' }}
+            {{ championshipMatch.match.started_at | time : 'DD MMMM HH:mm' }}
          </div>
       </div>
       <div class="row align-items-center mb-2">
@@ -102,13 +102,13 @@
    >
       <div class="row">
          <div class="col-12 text-center text-light">
-            {{ championshipMatch.match.started_at | time: 'DD MMMM HH:mm' }}
+            {{ championshipMatch.match.started_at | time : 'DD MMMM HH:mm' }}
          </div>
       </div>
       <div class="row align-items-center">
-         <div class="col-6 col-sm-3 col-lg-4 order-1 order-sm-1 text-right text-light text-sm-center">
+         <div class="col-6 col-sm-3 col-lg-4 order-1 order-sm-1 text-end text-light text-sm-center">
             <strong
-               ><label [attr.for]="championshipMatch.id + '_home'">{{ championshipMatch.match.club_home.title }}</label></strong
+               ><label class="form-label" [attr.for]="championshipMatch.id + '_home'">{{ championshipMatch.match.club_home.title }}</label></strong
             >
          </div>
          <div class="col-12 col-sm-6 col-lg-4 order-3 order-sm-2 text-center text-light mb-2">
@@ -142,9 +142,9 @@
                title="{{ championshipMatch.match.club_away.title }}"
             />
          </div>
-         <div class="col-6 col-sm-3 col-lg-4 order-2 order-sm-3 text-left text-light text-sm-center">
+         <div class="col-6 col-sm-3 col-lg-4 order-2 order-sm-3 text-start text-light text-sm-center">
             <strong
-               ><label [attr.for]="championshipMatch.id + '_away'">{{ championshipMatch.match.club_away.title }}</label></strong
+               ><label class="form-label" [attr.for]="championshipMatch.id + '_away'">{{ championshipMatch.match.club_away.title }}</label></strong
             >
          </div>
          <!-- expandable statistic -->

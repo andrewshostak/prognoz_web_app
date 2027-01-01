@@ -72,6 +72,18 @@ export class TeamGoalkeeperFormComponent implements OnChanges {
       );
    }
 
+   onRowClick(i: number, event: Event) {
+      if ((event.target as HTMLElement).tagName === 'INPUT') {
+         return;
+      }
+
+      const control = this.predictionsFormArray.at(i);
+      if (control.enabled) {
+         control.setValue(!control.value);
+         this.updateDisabledStatus();
+      }
+   }
+
    updateDisabledStatus() {
       const currentlyBlocked = this.numberOfCurrentlyBlocked;
       // disable all checkboxes except checked
