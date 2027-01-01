@@ -40,7 +40,7 @@
       <tr>
          <th scope="col" class="text-center"><span class="opacity-75">ID</span></th>
          <th scope="col" class="text-center">
-            <table align="center" class="table-sm">
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <th>Змагання</th>
@@ -62,7 +62,7 @@
             <span class="opacity-75">{{ cupStage.id }}</span>
          </th>
          <td class="align-middle text-center">
-            <table align="center" class="table-sm">
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <td>{{ cupStage.competition.title }}</td>
@@ -95,7 +95,7 @@
       <tr>
          <th scope="col" class="text-center"><span class="opacity-75">ID</span></th>
          <th scope="col" class="text-center">
-            <table align="center" class="table-sm">
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <th colspan="2">Змагання</th>
@@ -119,7 +119,7 @@
             <span class="opacity-75">{{ cupStage.id }}</span>
          </th>
          <td class="text-center align-middle">
-            <table align="center" class="table-sm">
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <td colspan="2">{{ cupStage.competition.title }}</td>
@@ -155,7 +155,7 @@
    <tbody>
       <tr *ngFor="let cupStage of cupStages">
          <td class="text-center align-middle">
-            <table align="center" class="table-sm">
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <td colspan="2">{{ cupStage.competition.title }}</td>
@@ -190,7 +190,7 @@
          </td>
          <td class="text-center align-middle">
             <ng-container [ngSwitch]="cupStage.state">
-               <table *ngSwitchCase="cupStageStates.NotStarted" align="center" class="table-sm">
+               <table *ngSwitchCase="cupStageStates.NotStarted" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                   <tbody>
                      <tr>
                         <td>
@@ -223,7 +223,7 @@
                      </tr>
                   </tbody>
                </table>
-               <table *ngSwitchCase="cupStageStates.Active" align="center" class="table-sm">
+               <table *ngSwitchCase="cupStageStates.Active" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                   <tbody>
                      <tr>
                         <td>
@@ -260,7 +260,7 @@
 </ng-template>
 <ng-template #smMdLgActionColumn let-cupStage="cupStage">
    <ng-container [ngSwitch]="cupStage.state">
-      <table *ngSwitchCase="cupStageStates.NotStarted" align="center" class="table-sm">
+      <table *ngSwitchCase="cupStageStates.NotStarted" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
          <tbody>
             <tr>
                <td>
@@ -289,7 +289,7 @@
             </tr>
          </tbody>
       </table>
-      <table *ngSwitchCase="cupStageStates.Active" align="center" class="table-sm">
+      <table *ngSwitchCase="cupStageStates.Active" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
          <tbody>
             <tr>
                <td>

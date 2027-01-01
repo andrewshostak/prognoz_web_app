@@ -3,17 +3,13 @@
    <div class="row">
       <div class="col-12 col-md-6 col-lg-3">
          <div class="input-group" [formGroup]="searchForm">
-            <div class="input-group-prepend">
-               <span class="input-group-text">
-                  <i class="fa fa-search"></i>
-               </span>
-            </div>
+            <span class="input-group-text">
+               <i class="fa fa-search"></i>
+            </span>
             <input type="text" class="form-control" placeholder="Пошук" formControlName="search" autocomplete="off" />
-            <div class="input-group-append">
-               <button class="btn btn-outline-secondary" type="button" (click)="searchForm.get('search').reset()">
-                  <i class="fa fa-times"></i>
-               </button>
-            </div>
+            <button class="btn btn-outline-secondary" type="button" (click)="searchForm.get('search').reset()">
+               <i class="fa fa-times"></i>
+            </button>
          </div>
       </div>
    </div>
@@ -68,7 +64,7 @@
          <th>Назви</th>
          <th>Країна</th>
          <th>
-            <table class="table-sm">
+            <table class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <td>Створено</td>
@@ -86,7 +82,7 @@
       <tr *ngFor="let club of clubs">
          <th scope="row" class="text-end align-middle">{{ club.id }}</th>
          <td>
-            <table class="table-sm w-100">
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
                <tbody>
                   <tr>
                      <td rowspan="2" class="text-center align-middle w-25">
@@ -109,7 +105,7 @@
             </ng-container>
          </td>
          <td class="align-middle">
-            <table class="table-sm">
+            <table class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <td class="text-nowrap">
@@ -140,7 +136,7 @@
       <tr>
          <th class="text-end">№</th>
          <th>
-            <table class="table-sm">
+            <table class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <td>Назви</td>
@@ -152,7 +148,7 @@
             </table>
          </th>
          <th>
-            <table class="table-sm" align="center">
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
                <tbody>
                   <tr>
                      <td>Створено</td>
@@ -170,7 +166,7 @@
       <tr *ngFor="let club of clubs">
          <th scope="row" class="text-end align-middle">{{ club.id }}</th>
          <td>
-            <table class="table-sm w-100">
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
                <tbody>
                   <tr>
                      <td rowspan="2" class="text-center align-middle w-25">
@@ -191,7 +187,7 @@
             </table>
          </td>
          <td class="align-middle">
-            <table class="table-sm" align="center">
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
                <tbody>
                   <tr>
                      <td class="text-nowrap">
@@ -221,7 +217,7 @@
    <tbody>
       <tr *ngFor="let club of clubs">
          <td class="align-middle">
-            <table class="table-sm w-100">
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
                <tbody>
                   <tr>
                      <td colspan="2" class="text-center">ID: {{ club.id }}</td>
@@ -245,7 +241,7 @@
             </table>
          </td>
          <td class="text-center align-middle text-nowrap">
-            <table class="table-sm" align="center">
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
                <tbody>
                   <tr>
                      <td class="text-nowrap">

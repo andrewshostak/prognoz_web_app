@@ -18,7 +18,7 @@
       <tr *ngFor="let cupMatch of cupMatches">
          <th scope="row" class="text-center align-middle">{{ cupMatch.id }}</th>
          <td colspan="4" class="align-middle">
-            <table align="center" class="table-sm">
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <td colspan="4" class="text-nowrap align-middle text-center">
@@ -39,7 +39,7 @@
             </table>
          </td>
          <td class="align-middle">
-            <table *ngIf="cupMatch.cup_stages" class="table-sm">
+            <table *ngIf="cupMatch.cup_stages" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr *ngFor="let cupStage of cupMatch.cup_stages">
                      <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
@@ -56,7 +56,7 @@
          <td class="text-center text-nowrap align-middle" [ngClass]="{ 'text-danger': cupMatch.points === 0 }">{{ cupMatch.points }}</td>
          <td class="text-center text-nowrap align-middle" [ngClass]="{ 'text-danger': cupMatch.dc_sum >= 1 }">{{ cupMatch.dc_sum }}</td>
          <td class="text-center align-middle">
-            <table align="center" class="table-sm">
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr *ngIf="cupMatch.match.state === matchStates.Active">
                      <td class="text-nowrap">
@@ -98,7 +98,7 @@
       <tr *ngFor="let cupMatch of cupMatches">
          <th scope="row" class="text-center align-middle">{{ cupMatch.id }}</th>
          <td colspan="4" class="align-middle">
-            <table align="center" class="table-sm">
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <td colspan="4" class="text-center text-nowrap align-middle">
@@ -128,7 +128,7 @@
             </table>
          </td>
          <td class="align-middle">
-            <table *ngIf="cupMatch.cup_stages" class="table-sm">
+            <table *ngIf="cupMatch.cup_stages" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr *ngFor="let cupStage of cupMatch.cup_stages">
                      <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
@@ -141,7 +141,11 @@
          </td>
          <td class="text-center text-nowrap align-middle fw-bold">{{ cupMatch.match.home }}:{{ cupMatch.match.away }}</td>
          <td class="text-center text-nowrap align-middle">
-            <table *ngIf="cupMatch.match.state === matchStates.Ended" align="center" class="table-sm">
+            <table
+               *ngIf="cupMatch.match.state === matchStates.Ended"
+               align="center"
+               class="table table-dark table-sm table-bordered w-auto mb-0"
+            >
                <tbody>
                   <tr>
                      <td class="text-center">{{ cupMatch.predictions }}</td>
@@ -183,7 +187,7 @@
    <tbody>
       <tr *ngFor="let cupMatch of cupMatches">
          <td class="align-middle">
-            <table align="center" class="table-sm">
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <td colspan="4" class="text-center">
@@ -218,7 +222,7 @@
             </table>
          </td>
          <td class="align-middle">
-            <table *ngIf="cupMatch.cup_stages" class="table-sm">
+            <table *ngIf="cupMatch.cup_stages" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr *ngFor="let cupStage of cupMatch.cup_stages">
                      <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
@@ -230,7 +234,11 @@
             </table>
          </td>
          <td class="align-middle">
-            <table *ngIf="cupMatch.match.state === matchStates.Ended" align="center" class="table-sm">
+            <table
+               *ngIf="cupMatch.match.state === matchStates.Ended"
+               align="center"
+               class="table table-dark table-sm table-bordered w-auto mb-0"
+            >
                <tbody>
                   <tr>
                      <td colspan="2" class="text-center fw-bold">{{ cupMatch.match.home }} : {{ cupMatch.match.away }}</td>
@@ -248,7 +256,11 @@
                </tbody>
             </table>
 
-            <table *ngIf="cupMatch.match.state === matchStates.Active" align="center" class="table-sm">
+            <table
+               *ngIf="cupMatch.match.state === matchStates.Active"
+               align="center"
+               class="table table-dark table-sm table-bordered w-auto mb-0"
+            >
                <tbody>
                   <tr>
                      <td class="text-center">
@@ -278,11 +290,11 @@
    <tbody>
       <tr *ngFor="let cupMatch of cupMatches">
          <td class="align-middle">
-            <table align="center" class="table-sm">
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                <tbody>
                   <tr>
                      <td class="align-middle">
-                        <table align="center" class="table-sm">
+                        <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
                            <tbody>
                               <tr>
                                  <td colspan="4" class="text-center">
@@ -317,7 +329,11 @@
                         </table>
                      </td>
                      <td class="align-middle">
-                        <table *ngIf="cupMatch.match.state === matchStates.Ended" align="center" class="table-sm">
+                        <table
+                           *ngIf="cupMatch.match.state === matchStates.Ended"
+                           align="center"
+                           class="table table-dark table-sm table-bordered w-auto mb-0"
+                        >
                            <tbody>
                               <tr>
                                  <td colspan="2" class="text-center fw-bold">{{ cupMatch.match.home }} : {{ cupMatch.match.away }}</td>
@@ -335,7 +351,11 @@
                            </tbody>
                         </table>
 
-                        <table *ngIf="cupMatch.match.state === matchStates.Active" align="center" class="table-sm">
+                        <table
+                           *ngIf="cupMatch.match.state === matchStates.Active"
+                           align="center"
+                           class="table table-dark table-sm table-bordered w-auto mb-0"
+                        >
                            <tbody>
                               <tr>
                                  <td class="text-center">
@@ -361,7 +381,7 @@
                   </tr>
                   <tr>
                      <td colspan="2">
-                        <table *ngIf="cupMatch.cup_stages" class="table-sm">
+                        <table *ngIf="cupMatch.cup_stages" class="table table-dark table-sm table-bordered w-auto mb-0">
                            <tbody>
                               <tr *ngFor="let cupStage of cupMatch.cup_stages">
                                  <td class="align-middle text-nowrap">{{ cupStage.title }}</td>
