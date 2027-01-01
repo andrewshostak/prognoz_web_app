@@ -131,40 +131,46 @@
             <span class="opacity-75">{{ championshipMatch.number_in_competition }}</span>
          </th>
          <td>
-            <table align="center" class="table-sm">
-               <tr>
-                  <td colspan="4">{{ championshipMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}</td>
-               </tr>
-               <tr>
-                  <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_home.title | slice: 0:3 }}</td>
-                  <td>
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_home.image" />
-                  </td>
-                  <td>
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_away.image" />
-                  </td>
-                  <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_away.title | slice: 0:3 }}</td>
-               </tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr>
+                     <td colspan="4">{{ championshipMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_home.title | slice: 0:3 }}</td>
+                     <td>
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_home.image" />
+                     </td>
+                     <td>
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_away.image" />
+                     </td>
+                     <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_away.title | slice: 0:3 }}</td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td>
-            <table align="center" class="table-sm">
-               <tr>
-                  <td><span class="opacity-75">{{ championshipMatch.updated_at | time: 'fromNow' }}</span></td>
-               </tr>
-               <tr>
-                  <td class="text-center fw-bold">{{ championshipMatch.match.home }} : {{ championshipMatch.match.away }}</td>
-               </tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr>
+                     <td><span class="opacity-75">{{ championshipMatch.updated_at | time: 'fromNow' }}</span></td>
+                  </tr>
+                  <tr>
+                     <td class="text-center fw-bold">{{ championshipMatch.match.home }} : {{ championshipMatch.match.away }}</td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td class="text-center text-nowrap align-middle">
-            <table [hidden]="championshipMatch.match.state === matchStates.Active" align="center" class="table-sm">
-               <tr>
-                  <td>{{ championshipMatch.predicts }} / {{ championshipMatch.points }}</td>
-               </tr>
-               <tr>
-                  <td class="text-center">{{ championshipMatch.dc }}</td>
-               </tr>
+            <table [hidden]="championshipMatch.match.state === matchStates.Active" align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr>
+                     <td>{{ championshipMatch.predicts }} / {{ championshipMatch.points }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-center">{{ championshipMatch.dc }}</td>
+                  </tr>
+               </tbody>
             </table>
 
             <a
@@ -190,62 +196,68 @@
    <tbody>
       <tr *ngFor="let championshipMatch of championshipMatches">
          <td>
-            <table align="center" class="table-sm">
-               <tr>
-                  <td colspan="2" class="fw-bold">{{ championshipMatch.id }}</td>
-                  <td colspan="2"><span class="opacity-75">{{ championshipMatch.number_in_competition }}</span></td>
-               </tr>
-               <tr>
-                  <td colspan="4">{{ championshipMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}</td>
-               </tr>
-               <tr>
-                  <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_home.title | slice: 0:3 }}</td>
-                  <td>
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_home.image" />
-                  </td>
-                  <td>
-                     <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_away.image" />
-                  </td>
-                  <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_away.title | slice: 0:3 }}</td>
-               </tr>
-               <tr>
-                  <td colspan="4"><span class="opacity-75">{{ championshipMatch.updated_at | time: 'fromNow' }}</span></td>
-               </tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr>
+                     <td colspan="2" class="fw-bold">{{ championshipMatch.id }}</td>
+                     <td colspan="2"><span class="opacity-75">{{ championshipMatch.number_in_competition }}</span></td>
+                  </tr>
+                  <tr>
+                     <td colspan="4">{{ championshipMatch.match.started_at | time: 'YYYY-MM-DD HH:mm' }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_home.title | slice: 0:3 }}</td>
+                     <td>
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_home.image" />
+                     </td>
+                     <td>
+                        <img class="small-image" [attr.src]="clubsLogosPath + '/' + championshipMatch.match.club_away.image" />
+                     </td>
+                     <td class="text-uppercase fw-bold">{{ championshipMatch.match.club_away.title | slice: 0:3 }}</td>
+                  </tr>
+                  <tr>
+                     <td colspan="4"><span class="opacity-75">{{ championshipMatch.updated_at | time: 'fromNow' }}</span></td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td [hidden]="championshipMatch.match.state === matchStates.Ended" class="align-middle">
-            <table align="center" class="table-sm">
-               <tr>
-                  <td>
-                     <a class="btn btn-outline-warning" [routerLink]="['/', 'manage', 'championship', 'matches', championshipMatch.id]">
-                        <i class="fa fa-cogs" aria-hidden="true"></i>
-                     </a>
-                  </td>
-               </tr>
-               <tr>
-                  <td>
-                     <button
-                        type="button"
-                        class="btn btn-outline-danger"
-                        (click)="openConfirmModal(confirmModal, championshipMatch, deleteChampionshipMatch)"
-                     >
-                        <i class="fa fa-trash" aria-hidden="true"></i>
-                     </button>
-                  </td>
-               </tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr>
+                     <td>
+                        <a class="btn btn-outline-warning" [routerLink]="['/', 'manage', 'championship', 'matches', championshipMatch.id]">
+                           <i class="fa fa-cogs" aria-hidden="true"></i>
+                        </a>
+                     </td>
+                  </tr>
+                  <tr>
+                     <td>
+                        <button
+                           type="button"
+                           class="btn btn-outline-danger"
+                           (click)="openConfirmModal(confirmModal, championshipMatch, deleteChampionshipMatch)"
+                        >
+                           <i class="fa fa-trash" aria-hidden="true"></i>
+                        </button>
+                     </td>
+                  </tr>
+               </tbody>
             </table>
          </td>
          <td [hidden]="championshipMatch.match.state === matchStates.Active">
-            <table align="center" class="table-sm">
-               <tr>
-                  <td>{{ championshipMatch.predicts }} / {{ championshipMatch.points }}</td>
-               </tr>
-               <tr>
-                  <td>{{ championshipMatch.dc }}</td>
-               </tr>
-               <tr>
-                  <td class="text-center fw-bold">{{ championshipMatch.match.home }}:{{ championshipMatch.match.away }}</td>
-               </tr>
+            <table align="center" class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody>
+                  <tr>
+                     <td>{{ championshipMatch.predicts }} / {{ championshipMatch.points }}</td>
+                  </tr>
+                  <tr>
+                     <td>{{ championshipMatch.dc }}</td>
+                  </tr>
+                  <tr>
+                     <td class="text-center fw-bold">{{ championshipMatch.match.home }}:{{ championshipMatch.match.away }}</td>
+                  </tr>
+               </tbody>
             </table>
          </td>
       </tr>
