@@ -68,8 +68,8 @@
       <tr *ngFor="let team of teams">
          <th scope="row" class="text-center align-middle">{{ team.id }}</th>
          <td class="text-nowrap align-middle">
-            <table class="table-sm w-100">
-               <tr>
+            <table class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td class="text-nowrap">
                      <app-team-logo [team]="team"></app-team-logo>
                      <span class="fw-bold">{{ team.name }}</span>
@@ -79,7 +79,7 @@
                      {{ team.captain.name }}
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="text-nowrap align-middle">
             <app-club-logo *ngIf="team.club" [club]="team.club"></app-club-logo>
@@ -116,8 +116,8 @@
    <tbody>
       <tr *ngFor="let team of teams">
          <td class="align-middle">
-            <table align="center" class="w-100">
-               <tr>
+            <table align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td><small>Створено:</small></td>
                   <td class="text-end">
                      <small>{{ team.created_at | time: 'YYYY-MM-DD HH:mm' }}</small>
@@ -146,7 +146,7 @@
                      <small class="opacity-75">{{ team.updated_at | time: 'fromNow' }}</small>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="align-middle">
             <app-true-false-icons [value]="team.stated"></app-true-false-icons>
@@ -169,8 +169,8 @@
    <tbody>
       <tr *ngFor="let team of teams">
          <td class="align-middle">
-            <table align="center">
-               <tr>
+            <table align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td class="text-nowrap">ID: {{ team.id }}</td>
                   <td class="text-end"><app-club-logo *ngIf="team.club" [club]="team.club"></app-club-logo></td>
                </tr>
@@ -208,11 +208,11 @@
                      <small class="opacity-75">{{ team.updated_at | time: 'fromNow' }}</small>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="align-middle">
-            <table align="center">
-               <tr>
+            <table align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td>
                      <a routerLink="/manage/team/teams/{{ team.id }}/edit" class="btn btn-sm btn-outline-warning">
                         <i class="fa fa-pencil-square-o fa-lg" aria-hidden="true"></i>
@@ -226,7 +226,7 @@
                      </button>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
       </tr>
    </tbody>

@@ -6,14 +6,14 @@
          <th scope="col">Заявник</th>
          <th scope="col" title="Капітан">К</th>
          <th scope="col">
-            <table class="table-sm" align="center">
-               <tr>
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
+               <tbody><tr>
                   <td>Команда</td>
                </tr>
                <tr>
                   <td>Змагання</td>
                </tr>
-            </table>
+            </tbody></table>
          </th>
          <th scope="col" title="Підтверджено">П</th>
          <th scope="col" title="Відхилено">В</th>
@@ -33,8 +33,8 @@
             <ng-container [ngTemplateOutlet]="isCaptain" [ngTemplateOutletContext]="{ teamParticipant: teamParticipant }"></ng-container>
          </td>
          <td class="text-nowrap align-middle">
-            <table class="table-sm" align="center">
-               <tr>
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
+               <tbody><tr>
                   <td>
                      <app-team-logo [team]="teamParticipant.team"></app-team-logo>
                      {{ teamParticipant.team.name }}
@@ -45,7 +45,7 @@
                      <small>{{ teamParticipant.competition.title }}</small>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="text-center align-middle">
             <app-true-false-icons [value]="teamParticipant.confirmed"></app-true-false-icons>
@@ -81,8 +81,8 @@
       <tr>
          <th scope="col" class="text-center align-middle">ID</th>
          <th scope="col">
-            <table class="table-sm" align="center">
-               <tr>
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
+               <tbody><tr>
                   <th>Заявник (К)</th>
                </tr>
                <tr>
@@ -91,7 +91,7 @@
                <tr>
                   <th>Змагання</th>
                </tr>
-            </table>
+            </tbody></table>
          </th>
          <th scope="col" title="Підтверджено">П</th>
          <th scope="col" title="Відхилено">В</th>
@@ -104,8 +104,8 @@
       <tr *ngFor="let teamParticipant of teamParticipants">
          <th scope="row" class="text-center align-middle">{{ teamParticipant.id }}</th>
          <td>
-            <table class="table-sm">
-               <tr>
+            <table class="table table-dark table-sm table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td>
                      <app-user-logo [user]="teamParticipant.user"></app-user-logo>
                      <strong>{{ teamParticipant.user.name }}</strong>
@@ -124,7 +124,7 @@
                <tr>
                   <td>{{ teamParticipant.competition.title }}</td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="text-center align-middle">
             <app-true-false-icons [value]="teamParticipant.confirmed"></app-true-false-icons>
@@ -133,14 +133,14 @@
             <app-true-false-icons [value]="teamParticipant.refused"></app-true-false-icons>
          </td>
          <td class="align-middle">
-            <table class="table-sm" align="middle">
-               <tr>
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="middle">
+               <tbody><tr>
                   <td class="text-nowrap">{{ teamParticipant.created_at | time: 'YYYY-MM-DD HH:mm' }}</td>
                </tr>
                <tr>
                   <td class="text-nowrap"><span class="opacity-75">{{ teamParticipant.updated_at | time: 'fromNow' }}</span></td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="text-center align-middle">
             <app-true-false-icons [value]="teamParticipant.ended"></app-true-false-icons>
@@ -164,8 +164,8 @@
    <thead>
       <tr>
          <th scope="col">
-            <table align="center">
-               <tr>
+            <table align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <th>ID</th>
                   <th>Заявник</th>
                </tr>
@@ -175,11 +175,11 @@
                <tr>
                   <th colspan="3">Змагання</th>
                </tr>
-            </table>
+            </tbody></table>
          </th>
          <th scope="col">
-            <table align="center">
-               <tr>
+            <table align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <th colspan="2">Створено</th>
                </tr>
                <tr>
@@ -189,25 +189,25 @@
                   <th class="text-center" title="Підтверджено">П</th>
                   <th class="text-center" title="Відхилено">В</th>
                </tr>
-            </table>
+            </tbody></table>
          </th>
          <th scope="col">
-            <table align="center">
-               <tr>
+            <table align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <th class="text-center" colspan="2">Завершено</th>
                </tr>
                <tr>
                   <th class="text-center" colspan="2">Дія</th>
                </tr>
-            </table>
+            </tbody></table>
          </th>
       </tr>
    </thead>
    <tbody>
       <tr *ngFor="let teamParticipant of teamParticipants">
          <td>
-            <table class="table-sm" align="center">
-               <tr>
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
+               <tbody><tr>
                   <th>ID: {{ teamParticipant.id }}</th>
                   <td colspan="2">
                      <app-user-logo [user]="teamParticipant.user"></app-user-logo>
@@ -229,11 +229,11 @@
                      <small class="opacity-75">{{ teamParticipant.competition.title }}</small>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td>
-            <table align="center">
-               <tr>
+            <table align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td colspan="2" class="text-nowrap">{{ teamParticipant.created_at | time: 'YYYY-MM-DD HH:mm' }}</td>
                </tr>
                <tr>
@@ -243,11 +243,11 @@
                   <td class="text-center"><app-true-false-icons [value]="teamParticipant.confirmed"></app-true-false-icons></td>
                   <td class="text-center"><app-true-false-icons [value]="teamParticipant.refused"></app-true-false-icons></td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="align-middle">
-            <table align="center">
-               <tr>
+            <table align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td class="text-center" colspan="2">
                      <app-true-false-icons [value]="teamParticipant.ended"></app-true-false-icons>
                   </td>
@@ -268,7 +268,7 @@
                      </button>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
       </tr>
    </tbody>
@@ -277,8 +277,8 @@
    <tbody>
       <tr *ngFor="let teamParticipant of teamParticipants">
          <td>
-            <table class="table-sm" align="center">
-               <tr>
+            <table class="table table-dark table-sm table-bordered w-auto mb-0" align="center">
+               <tbody><tr>
                   <td>ID: {{ teamParticipant.id }}</td>
                   <td>
                      <app-user-logo [user]="teamParticipant.user"></app-user-logo>
@@ -320,11 +320,11 @@
                      <small class="opacity-75">{{ teamParticipant.updated_at | time: 'fromNow' }}</small>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
          <td class="align-middle">
-            <table align="center">
-               <tr>
+            <table align="center" class="table table-dark table-bordered w-auto mb-0">
+               <tbody><tr>
                   <td class="text-center" colspan="2">
                      <app-true-false-icons [value]="teamParticipant.ended"></app-true-false-icons>
                   </td>
@@ -347,7 +347,7 @@
                      </button>
                   </td>
                </tr>
-            </table>
+            </tbody></table>
          </td>
       </tr>
    </tbody>
